@@ -367,3 +367,5 @@ def main() -> int:
 
 if __name__=="__main__":
     raise SystemExit(main())
+
+# formal-val-trigger: 2026-12-23
