@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP18 — 2026-12-23**
+**CP19 — 2026-12-23**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-23_CP18.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-23_CP19.md`
 
 Checkpoint anterior:
 
-`CP17`
+`CP18`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -78,4 +78,6 @@ em **Modo Continuidade**.
 - **CP16 — 2026-12-23:** HOLDOUT quantitativo concluído, pacote de revisão de oito casos verificado; retomada na Etapa 51 — Human Review HOLDOUT. Decisão P1 ainda não emitida.
 - **CP17 — 2026-12-23:** Etapa 51 concluída, HOLDOUT Human Review e adjudicação completas, decisão P1-REVISE; retomada na Etapa 52 — pós-mortem P1, sem retuning ou nova execução.
 
-- **CP18 — 2026-12-23:** checkpoint vigente. Direção da Etapa 52 aprovada, proposta Etapa 53 apresentada para revisão; novo desenho experimental ainda não congelado.
+- **CP18 — 2026-12-23:** Direção da Etapa 52 aprovada, proposta Etapa 53 apresentada para revisão; novo desenho experimental ainda não congelado.
+
+- **CP19 — 2026-12-23:** checkpoint vigente. Etapa 53 aprovada como direção, proposta de novo experimento Etapa 54 elaborada; ficha de critérios, fixtures e elegibilidade pendentes antes de Design Freeze.
