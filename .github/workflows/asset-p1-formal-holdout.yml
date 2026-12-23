@@ -1,0 +1,186 @@
+name: ASSET-P1-D1-001 formal HOLDOUT quantitative
+on:
+  workflow_dispatch:
+    inputs:
+      authorize_holdout:
+        description: "Explicit authorized execution token: ASSET-P1-D1-001/HOLDOUT"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify-locks:
+    if: inputs.authorize_holdout == 'ASSET-P1-D1-001/HOLDOUT'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/checkout@v4
+        with:
+          ref: d3c5c21a6a8aae6bdb3255535fcde11a213bd70f
+          path: suite-locks
+      - uses: actions/checkout@v4
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: suite-code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify chained locks and synthetic preflight
+        env:
+          PYTHONPATH: ${{ github.workspace }}/suite-code/03-componentes/24-asset/experimental/P1/code
+        run: |
+          set -euo pipefail
+          p=03-componentes/24-asset/experimental/P1
+          python "$p/execution/holdout_preflight.py" --dev-lock "suite-locks/$p/P1_DEV_CANDIDATE_LOCK.json" --val-lock "suite-locks/$p/P1_VAL_PROVISIONAL_LOCK.json"
+          python "$p/execution/holdout_orchestration_preflight.py" --dev-lock "suite-locks/$p/P1_DEV_CANDIDATE_LOCK.json" --val-lock "suite-locks/$p/P1_VAL_PROVISIONAL_LOCK.json"
+  prepare-holdout:
+    needs: verify-locks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: f8d85435516d1eeb42085f7622296abfa4ea2ee2
+          path: datafeed-code
+      - uses: actions/checkout@v4
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 64b6489eda3b6a4e706f46dd18ed5d65d8991810
+          path: datafeed-manifests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild frozen HOLDOUT datasets only
+        working-directory: datafeed-code/src/experimental/asset_p1
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/p1-holdout-data /tmp/p1-holdout-cache
+          for segment in HOLD-01 HOLD-02; do
+            for asset in BTCUSDT ETHUSDT SOLUSDT XRPUSDT; do
+              python build_datasets.py --output /tmp/p1-holdout-data --cache /tmp/p1-holdout-cache --asset "$asset" --segment "$segment"
+            done
+          done
+      - name: Verify rebuilt HOLDOUT data against frozen manifests
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          generated=Path("/tmp/p1-holdout-data/holdout")
+          frozen=Path("datafeed-manifests/data/experimental/asset-p1/manifests/holdout")
+          checked=0
+          for segment in ("HOLD-01","HOLD-02"):
+              for asset in ("BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT"):
+                  g=json.loads((generated/segment/asset/"dataset_manifest.json").read_text())
+                  f=json.loads((frozen/segment/f"{asset}.json").read_text())
+                  for key in ("dataset_id","dataset_version","phase","segment_id","instrument","registered_gap_open_times_us","gap_policy_id","analytical_records","incomplete_derived_records","analysis_islands","hashes","validated_record_count"):
+                      assert g[key]==f[key],(segment,asset,key)
+                  assert g["analytical_access"]==f["analytical_access"]=="LOCKED"
+                  checked+=1
+          assert checked==8
+          print("formal_holdout_dataset_verification=PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asset-p1-formal-holdout-data
+          path: /tmp/p1-holdout-data/holdout
+          if-no-files-found: error
+          retention-days: 30
+  holdout-cell:
+    needs: [verify-locks,prepare-holdout]
+    strategy:
+      fail-fast: false
+      matrix:
+        asset: [BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT]
+        timeframe: [4h,1d]
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/checkout@v4
+        with:
+          ref: d3c5c21a6a8aae6bdb3255535fcde11a213bd70f
+          path: suite-locks
+      - uses: actions/checkout@v4
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: suite-code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: asset-p1-formal-holdout-data
+          path: /tmp/p1-holdout-data/holdout
+      - name: Run HOLDOUT locked candidate in cell
+        env:
+          PYTHONPATH: ${{ github.workspace }}/suite-code/03-componentes/24-asset/experimental/P1/code
+        run: |
+          set -euo pipefail
+          p=03-componentes/24-asset/experimental/P1
+          python "$p/execution/holdout_orchestrator.py" cell --data-root /tmp/p1-holdout-data --dev-lock "suite-locks/$p/P1_DEV_CANDIDATE_LOCK.json" --val-lock "suite-locks/$p/P1_VAL_PROVISIONAL_LOCK.json" --asset "${{ matrix.asset }}" --timeframe "${{ matrix.timeframe }}" --output "/tmp/holdout-cell-${{ matrix.asset }}-${{ matrix.timeframe }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asset-p1-holdout-cell-${{ matrix.asset }}-${{ matrix.timeframe }}
+          path: /tmp/holdout-cell-${{ matrix.asset }}-${{ matrix.timeframe }}.json
+          if-no-files-found: error
+          retention-days: 90
+  aggregate:
+    needs: [verify-locks,prepare-holdout,holdout-cell]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/checkout@v4
+        with:
+          ref: d3c5c21a6a8aae6bdb3255535fcde11a213bd70f
+          path: suite-locks
+      - uses: actions/checkout@v4
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: suite-code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asset-p1-holdout-cell-*
+          path: /tmp/holdout-cells
+          merge-multiple: true
+      - name: Aggregate HOLDOUT diagnostics and prepare review
+        env:
+          PYTHONPATH: ${{ github.workspace }}/suite-code/03-componentes/24-asset/experimental/P1/code
+        run: |
+          set -euo pipefail
+          p=03-componentes/24-asset/experimental/P1
+          python "$p/execution/holdout_orchestrator.py" aggregate --dev-lock "suite-locks/$p/P1_DEV_CANDIDATE_LOCK.json" --val-lock "suite-locks/$p/P1_VAL_PROVISIONAL_LOCK.json" --cell-root /tmp/holdout-cells --output-root /tmp/holdout-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asset-p1-holdout-quantitative-results
+          path: |
+            /tmp/holdout-output/HOLDOUT_QUANTITATIVE_SUMMARY.json
+            /tmp/holdout-output/HOLDOUT_SINGLE_FLAGS.json
+            /tmp/holdout-output/HOLDOUT_PAIR_FLAGS.json
+            /tmp/holdout-output/HOLDOUT_HUMAN_REVIEW_MANIFEST.json
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asset-p1-holdout-review-packages
+          path: /tmp/holdout-output/human_review/packages
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asset-p1-holdout-review-mappings
+          path: /tmp/holdout-output/human_review/mappings
+          if-no-files-found: error
+          retention-days: 90
