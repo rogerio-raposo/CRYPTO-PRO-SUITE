@@ -1,0 +1,376 @@
+{
+  "id": "ASSET-P1-D1-002-SYNTH-R01",
+  "status": "PROPOSED_PRE_FREEZE",
+  "tick": "0.01",
+  "origin_utc": "2000-01-01T00:00:00Z",
+  "warmup_bars": 48,
+  "variants": [
+    {
+      "id": "A",
+      "leg_bars": 12,
+      "amplitude_num": 1,
+      "amplitude_den": 1,
+      "wick_ticks": 15
+    },
+    {
+      "id": "B",
+      "leg_bars": 24,
+      "amplitude_num": 3,
+      "amplitude_den": 2,
+      "wick_ticks": 23
+    }
+  ],
+  "families": [
+    {
+      "id": "S1",
+      "anchors": [
+        10000,
+        11000,
+        10400,
+        11600,
+        10900,
+        12200,
+        11400,
+        12800,
+        11900,
+        13400,
+        12500,
+        14000,
+        13100
+      ],
+      "mode": "CLEAR",
+      "expected": "UPTREND",
+      "regime_deadline_anchor": 11
+    },
+    {
+      "id": "S2",
+      "anchors": [
+        10000,
+        9000,
+        9600,
+        8400,
+        9100,
+        7800,
+        8600,
+        7200,
+        8100,
+        6600,
+        7500,
+        6000,
+        6900
+      ],
+      "mode": "CLEAR",
+      "expected": "DOWNTREND",
+      "regime_deadline_anchor": 11
+    },
+    {
+      "id": "S3",
+      "anchors": [
+        10000,
+        11000,
+        10000,
+        11000,
+        10000,
+        11000,
+        10000,
+        11000,
+        10000
+      ],
+      "mode": "CLEAR",
+      "expected": "RANGE",
+      "regime_deadline_anchor": 6
+    },
+    {
+      "id": "S4",
+      "anchors": [
+        10000,
+        11000,
+        10400,
+        11600,
+        10900,
+        12200,
+        11400,
+        12800,
+        11900,
+        13400,
+        12500,
+        14000,
+        13100,
+        14700,
+        13800,
+        15400,
+        14600
+      ],
+      "mode": "CLEAR",
+      "expected": "UPTREND_CONTINUATION_PROTECTED",
+      "regime_deadline_anchor": 11
+    },
+    {
+      "id": "S5",
+      "anchors": [
+        10000,
+        11000,
+        10400,
+        11600,
+        10900,
+        12200,
+        11400,
+        12800,
+        11900,
+        13400,
+        12500,
+        14000,
+        12600,
+        13300,
+        11500,
+        12400,
+        10800,
+        11700,
+        10000,
+        10900,
+        9200,
+        10100,
+        8400,
+        9300
+      ],
+      "mode": "CLEAR",
+      "expected": "UPTREND_TRANSITION_DOWNTREND",
+      "regime_deadline_anchor": 11,
+      "opposite_deadline_anchor": 22
+    },
+    {
+      "id": "S6",
+      "anchors": [
+        10000,
+        11000,
+        10000,
+        11000,
+        10000,
+        11000,
+        10000,
+        11200,
+        10600,
+        11000,
+        10500,
+        11400,
+        10600
+      ],
+      "mode": "EVENT_DIAGNOSTIC",
+      "expected": "REFERENCE_LIFECYCLE"
+    },
+    {
+      "id": "S7",
+      "anchors": [
+        10000,
+        10020,
+        9980,
+        10020,
+        9980,
+        10020,
+        9980,
+        10020,
+        9980,
+        10020,
+        9980
+      ],
+      "mode": "AMBIGUOUS",
+      "expected": "RANGE_OR_INDETERMINATE"
+    },
+    {
+      "id": "S8",
+      "anchors": [
+        10000,
+        11000,
+        10400,
+        11600,
+        10900,
+        12200,
+        11400,
+        12800,
+        11900,
+        13400,
+        12500,
+        14000,
+        13100
+      ],
+      "mode": "GAP",
+      "expected": "RESET_NO_BRIDGE",
+      "gap_leg": 5
+    }
+  ],
+  "generator": {
+    "price_ticks": "A[j]=10000+(anchor[j]-10000)*amplitude_num/amplitude_den; all integral. warmup closes t=0..47 at A[0]. anchor j at t=48+j*leg_bars. For each t>=48 through last anchor, interpolate exact rational close, floor(value+1/2). O[0]=C[0]; O[t]=floor((C[t-1]+C[t])/2+1/2) for t>0. H=max(O,C)+wick; L=min(O,C)-wick. Volume 1. No random seed. S8 remove t=48+5*leg_bars+floor(leg_bars/2) after constructing bars. Each variant is separately interpreted at 4h and 1d with interval boundaries UTC [origin+t*interval, origin+(t+1)*interval). No mixed timestamps; prices in integer ticks converted to decimal.",
+    "target": "CLEAR: internal local alternating anchor extrema j=1..len-2; H or L from produced candle at t=48+j*leg_bars; same type, extremum index exact or adjacent ±1 physical bar, abs price difference <= wick_ticks. One-to-one chronologically monotonic maximum-cardinality then minimum index/price difference. Deadline next anchor close t=48+(j+1)*leg_bars; no confirmation before extremum close. Any required miss fails clear fixture; terminal anchor censored. S7 no mandatory swing matches. S8 no bridge, reset and causal integrity only. S6 integrated events audited against causally active reference; direct required event oracle in unit fixtures.",
+    "static_geometry_checks": [
+      {
+        "id": "S1-A",
+        "bars": 193,
+        "anchors": 11,
+        "clear": true
+      },
+      {
+        "id": "S1-B",
+        "bars": 337,
+        "anchors": 11,
+        "clear": true
+      },
+      {
+        "id": "S2-A",
+        "bars": 193,
+        "anchors": 11,
+        "clear": true
+      },
+      {
+        "id": "S2-B",
+        "bars": 337,
+        "anchors": 11,
+        "clear": true
+      },
+      {
+        "id": "S3-A",
+        "bars": 145,
+        "anchors": 7,
+        "clear": true
+      },
+      {
+        "id": "S3-B",
+        "bars": 241,
+        "anchors": 7,
+        "clear": true
+      },
+      {
+        "id": "S4-A",
+        "bars": 241,
+        "anchors": 15,
+        "clear": true
+      },
+      {
+        "id": "S4-B",
+        "bars": 433,
+        "anchors": 15,
+        "clear": true
+      },
+      {
+        "id": "S5-A",
+        "bars": 325,
+        "anchors": 22,
+        "clear": true
+      },
+      {
+        "id": "S5-B",
+        "bars": 601,
+        "anchors": 22,
+        "clear": true
+      },
+      {
+        "id": "S6-A",
+        "bars": 193,
+        "anchors": 11,
+        "clear": false
+      },
+      {
+        "id": "S6-B",
+        "bars": 337,
+        "anchors": 11,
+        "clear": false
+      },
+      {
+        "id": "S7-A",
+        "bars": 169,
+        "anchors": 9,
+        "clear": false
+      },
+      {
+        "id": "S7-B",
+        "bars": 289,
+        "anchors": 9,
+        "clear": false
+      },
+      {
+        "id": "S8-A",
+        "bars": 192,
+        "anchors": 11,
+        "clear": false
+      },
+      {
+        "id": "S8-B",
+        "bars": 336,
+        "anchors": 11,
+        "clear": false
+      }
+    ]
+  },
+  "unit_fixtures": {
+    "units": "price in decimal units, comparator ATR frozen=1; b ranges 0,.25,.50; q/m tested independently; references pre-injected as valid at preceding close; no future observation",
+    "F1": {
+      "initial": "UPTREND/INTACT, active confirmed high=110, confirmed correction low=105 after high",
+      "candles": [
+        {
+          "o": 109,
+          "h": 111.3,
+          "l": 108.9,
+          "c": 111
+        },
+        {
+          "o": 111,
+          "h": 111.2,
+          "l": 104,
+          "c": 104.2
+        }
+      ],
+      "expect": [
+        "first close PCSB and CONTINUATION_BREAK, PROMOTE low=105 same timestamp",
+        "second close counter-structural break and TRANSITION, no direct DOWNTREND"
+      ]
+    },
+    "F2": {
+      "initial": "active high=110, no prior PCSB",
+      "candles": [
+        {
+          "o": 109,
+          "h": 110.8,
+          "l": 108.9,
+          "c": 109.5
+        },
+        {
+          "o": 109.5,
+          "h": 111.5,
+          "l": 109.4,
+          "c": 111
+        },
+        {
+          "o": 111,
+          "h": 111.1,
+          "l": 108.7,
+          "c": 109
+        }
+      ],
+      "expect": [
+        "BREACH only for this reference",
+        "PCSB on close, not breach on same reference",
+        "RECLAIM after PCSB at same reference, not D3 acceptance"
+      ]
+    },
+    "F3": {
+      "initial": "DOWNTREND/INTACT, active confirmed low=90, confirmed correction high=95 after low",
+      "candles": [
+        {
+          "o": 91,
+          "h": 91.1,
+          "l": 88.7,
+          "c": 89
+        },
+        {
+          "o": 89,
+          "h": 96,
+          "l": 88.8,
+          "c": 95.8
+        }
+      ],
+      "expect": [
+        "first close PCSB and CONTINUATION_BREAK, PROMOTE high=95 same timestamp",
+        "second close counter-structural break and TRANSITION, no direct UPTREND"
+      ]
+    }
+  }
+}

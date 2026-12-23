@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP19 — 2026-12-23**
+**CP20 — 2026-12-23**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-23_CP19.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-23_CP20.md`
 
 Checkpoint anterior:
 
-`CP18`
+`CP19`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -80,4 +80,6 @@ em **Modo Continuidade**.
 
 - **CP18 — 2026-12-23:** Direção da Etapa 52 aprovada, proposta Etapa 53 apresentada para revisão; novo desenho experimental ainda não congelado.
 
-- **CP19 — 2026-12-23:** checkpoint vigente. Etapa 53 aprovada como direção, proposta de novo experimento Etapa 54 elaborada; ficha de critérios, fixtures e elegibilidade pendentes antes de Design Freeze.
+- **CP19 — 2026-12-23:** Etapa 53 aprovada como direção, proposta de novo experimento Etapa 54 elaborada; ficha de critérios, fixtures e elegibilidade pendentes antes de Design Freeze.
+
+- **CP20 — 2026-12-23:** checkpoint vigente. Etapa 54 critérios operacionais e fixtures propostos, preflight HEAD-only PASS, Design Freeze pendente de revisão final.
