@@ -1,0 +1,228 @@
+name: ASSET-P1-D1-001 formal VAL quantitative
+
+on:
+  push:
+    branches:
+      - execution/asset-p1-val
+    paths:
+      - ".github/workflows/asset-p1-formal-val.yml"
+      - "03-componentes/24-asset/experimental/P1/execution/val_orchestrator.py"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-dev-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main lock
+        uses: actions/checkout@v4
+        with:
+          ref: 2cb9c6325f0d5ff1d50db16b066ebabc4e064ce3
+
+      - name: Checkout corrected frozen code
+        uses: actions/checkout@v4
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: suite-code
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify DEV Candidate Lock
+        env:
+          PYTHONPATH: ${{ github.workspace }}/suite-code/03-componentes/24-asset/experimental/P1/code
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          from phase_gate import authorize_phase, read_lock
+          p=Path("03-componentes/24-asset/experimental/P1/P1_DEV_CANDIDATE_LOCK.json")
+          ids=authorize_phase("VAL",dev_lock_path=p)
+          lock=read_lock(p,"DEV_CANDIDATE_LOCK")
+          expected="39a664062ffed6414e517ea0146fc2d2e95cf89eecef70bb996306988bb0b01a"
+          assert lock.payload_sha256==expected, (lock.payload_sha256,expected)
+          assert len(ids)==18
+          print("dev_candidate_lock_verification=PASS")
+          print(f"candidate_count={len(ids)}")
+          print(f"payload_sha256={lock.payload_sha256}")
+          PY
+
+  prepare-val:
+    needs: verify-dev-lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout frozen Data Feed build code
+        uses: actions/checkout@v4
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: f8d85435516d1eeb42085f7622296abfa4ea2ee2
+          path: datafeed-code
+
+      - name: Checkout frozen Data Feed manifests
+        uses: actions/checkout@v4
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 64b6489eda3b6a4e706f46dd18ed5d65d8991810
+          path: datafeed-manifests
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild frozen VAL datasets only
+        working-directory: datafeed-code/src/experimental/asset_p1
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/p1-val-data /tmp/p1-val-cache
+          for segment in VAL-01 VAL-02; do
+            for asset in BTCUSDT ETHUSDT SOLUSDT XRPUSDT; do
+              python build_datasets.py --output /tmp/p1-val-data --cache /tmp/p1-val-cache --asset "$asset" --segment "$segment"
+            done
+          done
+
+      - name: Verify rebuilt VAL data against frozen manifests
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          generated=Path("/tmp/p1-val-data/val")
+          frozen=Path("datafeed-manifests/data/experimental/asset-p1/manifests/val")
+          assets=("BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT")
+          segments=("VAL-01","VAL-02")
+          checked=0
+          for segment in segments:
+              for asset in assets:
+                  g=json.loads((generated/segment/asset/"dataset_manifest.json").read_text())
+                  f=json.loads((frozen/segment/f"{asset}.json").read_text())
+                  for key in (
+                      "dataset_id","dataset_version","phase","segment_id","instrument",
+                      "registered_gap_open_times_us","gap_policy_id",
+                      "analytical_records","incomplete_derived_records",
+                      "analysis_islands","hashes","validated_record_count",
+                  ):
+                      assert g[key]==f[key], (segment,asset,key,g[key],f[key])
+                  assert f["analytical_access"]=="PRE_EXECUTION_ONLY"
+                  checked += 1
+          assert checked==8
+          print("formal_val_dataset_verification=PASS")
+          PY
+
+      - name: Upload reconstructed VAL data
+        uses: actions/upload-artifact@v4
+        with:
+          name: asset-p1-formal-val-data
+          path: /tmp/p1-val-data/val
+          if-no-files-found: error
+          retention-days: 30
+
+  val-cell:
+    needs: [verify-dev-lock, prepare-val]
+    strategy:
+      fail-fast: false
+      matrix:
+        asset: [BTCUSDT, ETHUSDT, SOLUSDT, XRPUSDT]
+        timeframe: [4h, 1d]
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Checkout VAL orchestration
+        uses: actions/checkout@v4
+        with:
+          ref: execution/asset-p1-val
+
+      - name: Checkout corrected frozen code
+        uses: actions/checkout@v4
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: suite-code
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: asset-p1-formal-val-data
+          path: /tmp/p1-val-data/val
+
+      - name: Execute locked candidates on VAL cell
+        env:
+          PYTHONPATH: ${{ github.workspace }}/suite-code/03-componentes/24-asset/experimental/P1/code
+        run: |
+          set -euo pipefail
+          python 03-componentes/24-asset/experimental/P1/execution/val_orchestrator.py cell             --data-root /tmp/p1-val-data             --dev-lock 03-componentes/24-asset/experimental/P1/P1_DEV_CANDIDATE_LOCK.json             --asset "${{ matrix.asset }}"             --timeframe "${{ matrix.timeframe }}"             --output "/tmp/val-cell-${{ matrix.asset }}-${{ matrix.timeframe }}.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asset-p1-val-cell-${{ matrix.asset }}-${{ matrix.timeframe }}
+          path: /tmp/val-cell-${{ matrix.asset }}-${{ matrix.timeframe }}.json
+          if-no-files-found: error
+          retention-days: 90
+
+  aggregate:
+    needs: [prepare-val, val-cell]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout VAL orchestration
+        uses: actions/checkout@v4
+        with:
+          ref: execution/asset-p1-val
+
+      - name: Checkout corrected frozen code
+        uses: actions/checkout@v4
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: suite-code
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asset-p1-val-cell-*
+          path: /tmp/val-cells
+          merge-multiple: true
+
+      - name: Aggregate VAL diagnostics and build blinded Human Review
+        env:
+          PYTHONPATH: ${{ github.workspace }}/suite-code/03-componentes/24-asset/experimental/P1/code
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/val-output
+          mkdir -p /tmp/val-output
+          python 03-componentes/24-asset/experimental/P1/execution/val_orchestrator.py aggregate             --dev-lock 03-componentes/24-asset/experimental/P1/P1_DEV_CANDIDATE_LOCK.json             --cell-root /tmp/val-cells             --output-root /tmp/val-output
+
+      - name: Upload VAL quantitative results
+        uses: actions/upload-artifact@v4
+        with:
+          name: asset-p1-val-quantitative-results
+          path: |
+            /tmp/val-output/VAL_QUANTITATIVE_SUMMARY.json
+            /tmp/val-output/VAL_SINGLE_FLAGS.json
+            /tmp/val-output/VAL_PAIR_FLAGS.json
+            /tmp/val-output/VAL_HUMAN_REVIEW_MANIFEST.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload blinded VAL review packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: asset-p1-val-human-review-packages
+          path: /tmp/val-output/human_review/packages
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload separate VAL alias mappings
+        uses: actions/upload-artifact@v4
+        with:
+          name: asset-p1-val-human-review-mappings
+          path: /tmp/val-output/human_review/mappings
+          if-no-files-found: error
+          retention-days: 90
