@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP15 — 2026-12-23**
+**CP16 — 2026-12-23**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-23_CP15.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-23_CP16.md`
 
 Checkpoint anterior:
 
-`CP14`
+`CP15`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -74,4 +74,5 @@ em **Modo Continuidade**.
 - **CP12 — 2026-12-23:** registrou DEV formal completo, Human Review/adjudicação concluídos, DEV Candidate Lock com 18 candidatos e retomada na Etapa 46 — execução formal VAL.
 - **CP13 — 2026-12-23:** Registra VAL quantitativo completo, 0 hard blockers, 32 casos de Human Review congelados e retomada na Etapa 47 — Human Review VAL.
 - **CP14 — 2026-12-23:** Registra conclusão da Human Review e adjudicação VAL, 16 removidos, VAL Provisional Lock com dois candidatos e retomada na Etapa 49 — preflight offline HOLDOUT, sem acesso a dados Holdout.
-- **CP15 — 2026-12-23:** checkpoint vigente. Preflight offline HOLDOUT PASS, amostragem aprovada, branch de preparação preservada e retomada na Etapa 50 — execução formal HOLDOUT após autorização operacional. Nenhum dado HOLDOUT acessado.
+- **CP15 — 2026-12-23:** Preflight offline HOLDOUT PASS, amostragem aprovada, branch de preparação preservada e retomada na Etapa 50 — execução formal HOLDOUT após autorização operacional. Nenhum dado HOLDOUT acessado.
+- **CP16 — 2026-12-23:** checkpoint vigente. HOLDOUT quantitativo concluído, pacote de revisão de oito casos verificado; retomada na Etapa 51 — Human Review HOLDOUT. Decisão P1 ainda não emitida.
