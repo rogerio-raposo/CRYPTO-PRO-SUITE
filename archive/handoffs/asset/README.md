@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP21 — 2026-12-23**
+**CP22 — 2026-12-23**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-23_CP21.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-23_CP22.md`
 
 Checkpoint anterior:
 
-`CP20`
+`CP21`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -84,4 +84,6 @@ em **Modo Continuidade**.
 
 - **CP20 — 2026-12-23:** Etapa 54 critérios operacionais e fixtures propostos, preflight HEAD-only PASS, Design Freeze pendente de revisão final.
 
-- **CP21 — 2026-12-23:** checkpoint vigente. Design Freeze ASSET-P1-D1-002 aprovado; retomada na Etapa 55, implementação e validação técnica; Execution Freeze e execução formal pendentes.
+- **CP21 — 2026-12-23:** Design Freeze ASSET-P1-D1-002 aprovado; retomada na Etapa 55, implementação e validação técnica; Execution Freeze e execução formal pendentes.
+
+- **CP22 — 2026-12-23:** checkpoint vigente. Etapa 55 incremento técnico sintético 01 registrado na branch isolada; validação parcial, sem Execution Freeze.
