@@ -1,6 +1,6 @@
 # Asset PRO — P1 / D1 Structural Validation
 
-**Status:** DEV CANDIDATE LOCK CREATED / NON-NORMATIVE  
+**Status:** VAL QUANTITATIVE COMPLETE / AWAITING HUMAN REVIEW / NON-NORMATIVE  
 **Experiment:** ASSET-P1-D1-001  
 **P0 dependency:** SATISFIED — ASSET-P0-001 PASS  
 **Implementation status:** VALIDATED  
@@ -8,7 +8,9 @@
 **Formal DEV execution:** COMPLETE  
 **DEV Human Review:** COMPLETE — single-human-reviewer mode  
 **DEV Candidate Lock:** CREATED — 18 candidates  
-**VAL:** AUTHORIZED SUBJECT TO DEV LOCK VERIFICATION  
+**Formal VAL quantitative execution:** COMPLETE  
+**VAL Human Review:** PENDING  
+**VAL Provisional Lock:** NOT CREATED  
 **HOLDOUT:** LOCKED
 
 ---
@@ -38,21 +40,7 @@ Active execution identity:
 
 ## DEV closeout
 
-Formal DEV completed the frozen sequence:
-
-1. Execution Freeze verification;
-2. M3 estimator screen;
-3. full DEV grids;
-4. metrics/plateau computation;
-5. quantitative candidate proposal;
-6. DEV reference-band freeze;
-7. corrected blinded Human Review;
-8. adjudication;
-9. final DEV Candidate Lock.
-
-No candidate was removed during Human Review adjudication.
-
-Locked candidates: **18**
+Formal DEV completed the frozen sequence and locked **18** candidates.
 
 DEV Candidate Lock:
 
@@ -66,9 +54,33 @@ Metrics-reference SHA-256:
 
 `280dd3554cf567c14dc305c4d6b37be63af4489f168b3763693d2cc3b97cd494`
 
-Human Review SHA-256:
+DEV Human Review SHA-256:
 
 `34c7ac9dfb0f31aa30f380d8668983761eb9ecb3ed12d68e42508c5cc39bcc9e`
+
+## VAL quantitative execution
+
+Formal VAL run `51402656821` completed successfully.
+
+- DEV Candidate Lock verification: PASS;
+- VAL-01 / VAL-02 frozen data verification: PASS;
+- 8 asset×timeframe cells: PASS;
+- hard blockers: **0**;
+- single-profile out-of-band observations: **210**;
+- pairwise out-of-band observations: **282**;
+- recurrent single-profile degradation signals: **94**, affecting **16/18** candidates;
+- blinded Human Review sets: **8**;
+- Human Review cases: **32**.
+
+Quantitative result SHA-256:
+
+`8b8ab45794efb70d19807ffd155af1e58cf730db88843adf209669e2ceb0c06d`
+
+VAL Human Review Manifest SHA-256:
+
+`6d857eb8c5ca6bf13c6650fb974e840227b148330dc0d7290f4b3dc17f7334f6`
+
+These degradation observations are diagnostic and do not remove candidates automatically.
 
 ## Package
 
@@ -94,11 +106,16 @@ Human Review SHA-256:
 - `P1_DEV_HUMAN_REVIEW_ADJUDICATION.md`
 - `P1_DEV_CANDIDATE_LOCK.json`
 - `P1_DEV_CANDIDATE_LOCK_RECORD.md`
+- `P1_VAL_QUANTITATIVE_RECORD.md`
 
 ## Next gate
 
-Formal VAL may start only after verifying the DEV Candidate Lock payload and may consume only the 18 locked candidate identities and frozen DEV reference bands.
+Complete the blinded **VAL Human Review** using only the 32 frozen review cases.
+
+Then adjudicate reproducible rule-level defects against the frozen quantitative diagnostics.
+
+Only after that may a `VAL_PROVISIONAL_LOCK` be created.
 
 No candidate addition, parameter change, replacement or in-place retuning is permitted.
 
-HOLDOUT remains locked until a valid VAL Provisional Lock is chained to the DEV lock.
+HOLDOUT remains locked.
