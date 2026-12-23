@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP13 — 2026-12-23**
+**CP14 — 2026-12-23**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-23_CP13.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-23_CP14.md`
 
 Checkpoint anterior:
 
-`CP12`
+`CP13`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -72,4 +72,5 @@ em **Modo Continuidade**.
 - **CP10 — 2026-10-03:** registrou o Design Freeze de ASSET-P1-D1-001 e a retomada na Etapa 44.
 - **CP11 — 2026-10-03:** registrou o P1 Execution Freeze completo e a retomada na Etapa 45 — execução formal DEV.
 - **CP12 — 2026-12-23:** registrou DEV formal completo, Human Review/adjudicação concluídos, DEV Candidate Lock com 18 candidatos e retomada na Etapa 46 — execução formal VAL.
-- **CP13 — 2026-12-23:** checkpoint vigente. Registra VAL quantitativo completo, 0 hard blockers, 32 casos de Human Review congelados e retomada na Etapa 47 — Human Review VAL.
+- **CP13 — 2026-12-23:** Registra VAL quantitativo completo, 0 hard blockers, 32 casos de Human Review congelados e retomada na Etapa 47 — Human Review VAL.
+- **CP14 — 2026-12-23:** checkpoint vigente. Registra conclusão da Human Review e adjudicação VAL, 16 removidos, VAL Provisional Lock com dois candidatos e retomada na Etapa 49 — preflight offline HOLDOUT, sem acesso a dados Holdout.
