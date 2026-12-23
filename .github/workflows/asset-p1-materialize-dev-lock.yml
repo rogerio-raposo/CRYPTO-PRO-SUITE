@@ -1,0 +1,53 @@
+name: Materialize ASSET P1 DEV candidate lock
+
+on:
+  push:
+    branches:
+      - record/asset-p1-dev-candidate-lock
+    paths:
+      - '03-componentes/24-asset/experimental/P1/.tmp/P1_DEV_CANDIDATE_LOCK.json.xz.b64'
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: record/asset-p1-dev-candidate-lock
+          fetch-depth: 0
+
+      - name: Materialize and verify lock
+        shell: python
+        run: |
+          import base64, hashlib, json, lzma
+          from pathlib import Path
+
+          src = Path('03-componentes/24-asset/experimental/P1/.tmp/P1_DEV_CANDIDATE_LOCK.json.xz.b64')
+          dst = Path('03-componentes/24-asset/experimental/P1/P1_DEV_CANDIDATE_LOCK.json')
+          raw = lzma.decompress(base64.b64decode(src.read_text(encoding='ascii')))
+          dst.write_bytes(raw)
+
+          lock = json.loads(raw.decode('utf-8'))
+          supplied = lock['payload_sha256']
+          body = {k:v for k,v in lock.items() if k != 'payload_sha256'}
+          canonical = (json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(',',':')) + '\n').encode('utf-8')
+          calculated = hashlib.sha256(canonical).hexdigest()
+          expected = '39a664062ffed6414e517ea0146fc2d2e95cf89eecef70bb996306988bb0b01a'
+          if supplied != expected or calculated != expected:
+              raise SystemExit(f'LOCK HASH MISMATCH supplied={supplied} calculated={calculated} expected={expected}')
+          print(f'LOCK PASS {calculated}')
+
+      - name: Commit canonical lock and remove transient materializer
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 03-componentes/24-asset/experimental/P1/P1_DEV_CANDIDATE_LOCK.json
+          git rm 03-componentes/24-asset/experimental/P1/.tmp/P1_DEV_CANDIDATE_LOCK.json.xz.b64
+          git rm .github/workflows/asset-p1-materialize-dev-lock.yml
+          git commit -m 'Materialize ASSET-P1 DEV candidate lock'
+          git push origin record/asset-p1-dev-candidate-lock
