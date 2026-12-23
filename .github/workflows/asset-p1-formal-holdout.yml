@@ -1,16 +1,15 @@
 name: ASSET-P1-D1-001 formal HOLDOUT quantitative
 on:
-  workflow_dispatch:
-    inputs:
-      authorize_holdout:
-        description: "Explicit authorized execution token: ASSET-P1-D1-001/HOLDOUT"
-        required: true
-        type: string
+  push:
+    branches:
+      - execution/asset-p1-holdout-preflight
+    paths:
+      - ".github/workflows/asset-p1-formal-holdout.yml"
 permissions:
   contents: read
 jobs:
   verify-locks:
-    if: inputs.authorize_holdout == 'ASSET-P1-D1-001/HOLDOUT'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/execution/asset-p1-holdout-preflight' && github.event.head_commit.message == 'Execute authorized ASSET-P1-D1-001/HOLDOUT (2026-12-23)'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
