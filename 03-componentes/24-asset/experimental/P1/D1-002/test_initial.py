@@ -5,7 +5,8 @@ from itertools import product
 from synthetic_gate import *
 from robust_reference import Cell, ASSETS, DEV_SEGMENTS, reference, excess
 
-SPEC=Path(__file__).parent.parent/"spec"/"P1_D1_002_SYNTHETIC_FIXTURE_SPEC.json"
+SPEC=Path(__file__).parent.parent/"P1_D1_002_SYNTHETIC_FIXTURE_SPEC.json"
+if not SPEC.is_file(): SPEC=SPEC.parent/"spec"/SPEC.name
 class TestInitial(unittest.TestCase):
     def test_geometry(self):
         spec=read_spec(SPEC)
