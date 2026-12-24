@@ -46,17 +46,17 @@ class TestStructural(unittest.TestCase):
         x=copy.deepcopy(i);x["events"][0]["timestamp_us"]+=1
         self.assertIn("EVENT_TIMESTAMP",audit(f.candles,x,"0")["issues"])
 
-    def test_range_exit_return_observed_diagnostic(self):
+    def test_range_exit_return_required(self):
         spec=read_spec(SPEC);fam=next(x for x in spec["families"] if x["id"]=="S6")
         f=generate(spec,fam,spec["variants"][0],"4h")
         i=run_integrated(f.candles,next(detectors("4h")),".25","0",2)["islands"][0]
         returns=[d for d in audit(f.candles,i,"0")["diagnostics"] if d["kind"]=="POST_RANGE_EXIT_RETURN"]
         self.assertTrue(returns)
         for d in returns:
-            self.assertFalse(any(e["reference_id"]==d["reference_id"] and e["event_type"]=="RECLAIM" for e in i["events"]))
-        # Characterization only: the missing post-exit range reclaim is NOT approved.
+            self.assertEqual([e["bar_index"] for e in i["events"] if e["reference_id"]==d["reference_id"] and e["event_type"]=="RECLAIM"],[d["bar"]])
 
-    def test_protected_wick_and_return_characterization(self):
+
+    def test_protected_wick_and_return_required(self):
         spec=read_spec(SPEC)
         for fid in ("F1","F3"):
             for b in B:
@@ -69,9 +69,9 @@ class TestStructural(unittest.TestCase):
                 r=run(rows,swings,".25",b,2)
                 corr=swings[-1];rid=f"PROTECTED-{corr.kind}-{corr.extremum_index}-{start}"
                 out=[(e.bar_index-start,e.event_type) for e in r.events if e.reference_id==rid]
-                self.assertEqual(out,[(2,"COUNTER_STRUCTURAL_BREAK")])
+                self.assertEqual(out,[(1,"BREACH"),(2,"COUNTER_STRUCTURAL_BREAK"),(3,"RECLAIM")])
                 self.assertEqual(r.regime_by_bar[start+1],r.regime_by_bar[start])
                 self.assertEqual(r.regime_by_bar[start+2],"TRANSITION")
-                # Characterizes the absence of BREACH and RECLAIM, not an acceptance rule.
+                self.assertEqual(r.regime_by_bar[start+3],"TRANSITION")
 
 if __name__=="__main__": unittest.main()

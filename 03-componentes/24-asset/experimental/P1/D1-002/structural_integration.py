@@ -6,12 +6,13 @@ from pathlib import Path
 from itertools import product
 from collections import Counter
 from synthetic_gate import read_spec,generate,detectors,TF_US,evaluate
-from structural_units import Q,B,M
+from structural_units import Q,B,M,ENGINE_ID
 from reference_audit import audit
 from d1_runner import run_profile,assert_no_cross_island_objects,split_analysis_islands
 from causal_validation import _objects_visible_through,assert_future_timestamp_audit
 
 def run(f,d,q,b,m):
+    if ENGINE_ID!="ASSET-P1-D1-002-STRUCTURE-DF01-LIFECYCLE-R01": raise RuntimeError("D1-002 engine identity mismatch")
     return run_profile(f,profile_id="SYNTHETIC_INTEGRATION",detector=d,structural={"q":q,"b":b,"m":str(m)})
 
 def case(spec,tf,d,fam,var,q,b,m):
@@ -52,10 +53,8 @@ def case(spec,tf,d,fam,var,q,b,m):
         for idx,(iid,bars) in enumerate(split_analysis_islands(f.candles)):
             separate=run(bars,d,q,b,m)["islands"][0]
             if separate!=islands[idx]:issues.append("ISLAND_STATE_BRIDGE")
-    details=None
-    if k=="S6":
-        details=audit(f.candles,i,b)
-        if details["missing"] or details["extra"] or details["issues"]:issues.append("REFERENCE_AUDIT")
+    details=[audit(bars,part,b) for part,(_,bars) in zip(islands,split_analysis_islands(f.candles))]
+    if any(a["missing"] or a["extra"] or a["issues"] for a in details):issues.append("REFERENCE_AUDIT")
     return dict(tf=tf,detector=d,fixture=f.name,q=q,b=b,m=m,issues=issues,reference_audit=details,run_sha256=r["run_sha256"])
 
 def main():
@@ -68,7 +67,8 @@ def main():
             records.append(case(spec,tf,d,fam,var,q,b,m))
     Path(a.output).write_text(json.dumps(records,indent=2,sort_keys=True)+"\n")
     print("runs",len(records),"issues",sum(bool(r["issues"]) for r in records),"counts",Counter(x for r in records for x in r["issues"]))
-    print("S6 counts",Counter(x["kind"] for r in records if r["reference_audit"] for x in r["reference_audit"]["diagnostics"]))
+    audits=[a for r in records for a in r["reference_audit"]]
+    print("audit islands",len(audits),"expected",sum(a["expected"] for a in audits),"actual",sum(a["actual"] for a in audits),"lifecycle",Counter(x["kind"] for a in audits for x in a["diagnostics"]))
     for r in records:
         if r["issues"]:
             print("first issue",r["tf"],r["detector"],r["fixture"],r["q"],r["b"],r["m"],r["issues"],r["reference_audit"]);break

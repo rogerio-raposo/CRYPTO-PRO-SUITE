@@ -9,7 +9,7 @@ from itertools import product
 from pathlib import Path
 from unittest.mock import patch
 import argparse,json
-from d1_structure import build_structure
+from d1_structure import build_structure, ENGINE_ID
 from d1_swings import Swing,assert_swing_invariants
 from synthetic_gate import read_spec,TF_US,ORIGIN
 
@@ -52,6 +52,7 @@ def causal_prefix(tf,fid):
     return rows,swings
 
 def run(rows,swings,q,b,m):
+    if ENGINE_ID!="ASSET-P1-D1-002-STRUCTURE-DF01-LIFECYCLE-R01": raise RuntimeError("D1-002 engine identity mismatch")
     visible=[s for s in swings if s.confirmation_index<len(rows)]
     with patch("d1_structure.wilder_atr",side_effect=lambda bars,n:[D(1)]*len(bars)):
         return build_structure(rows,visible,equality_q=q,break_b=b,trend_m=m)

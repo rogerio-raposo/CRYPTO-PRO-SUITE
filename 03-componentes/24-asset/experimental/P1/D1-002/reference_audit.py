@@ -1,8 +1,7 @@
-"""Independent conditional audit of active swing and range references.
+"""Independent conditional audit of SWING/RANGE/PROTECTED lifecycle.
 
-Uses confirmed swings, prior regime, and protected snapshots as input; does NOT
-certify those inputs as true. Range/protected lifecycle after structural exit is
-reported separately because the inherited contract does not specify retention.
+Uses confirmed swings, prior regime and protected snapshots as input; does NOT
+certify those inputs as true. Approved special reference returns are required.
 """
 from collections import defaultdict,Counter
 from decimal import Decimal as D
@@ -32,6 +31,7 @@ def audit(candles,island,b):
     def buffer(i):return D(0) if b==0 else None if atr[i] is None else b*atr[i]
     def note_reentry(r,i,c,label):
         if r.broken_at is not None and i>r.broken_at and return_cross(r,c):
+            expected.append(token(i,r,"RECLAIM"))
             diagnostics.append(dict(bar=i,reference_id=r.rid,kind=label))
             return True
         return False
@@ -43,8 +43,7 @@ def audit(candles,island,b):
                 actual.append((i,e["reference_id"],e["event_type"],e["reference_kind"],D(e["reference_price"]),D(e["buffer"])))
             else: issues.append("UNKNOWN_REFERENCE")
         prior=island["regime_by_bar"][i-1] if i else "INDETERMINATE"
-        # After exit, a later return is a diagnostic only: legacy range/PS
-        # history retention is not specified explicitly by reference class.
+        # A later strict close through a broken special reference is required once.
         pending_range=[r for r in pending_range if not note_reentry(r,i,c,"POST_RANGE_EXIT_RETURN")]
         pending_ps=[r for r in pending_ps if not note_reentry(r,i,c,"POST_PROTECTED_BREAK_RETURN")]
         protected_broken=False
@@ -54,10 +53,11 @@ def audit(candles,island,b):
                 expected.append(token(i,ps,"COUNTER_STRUCTURAL_BREAK")); ps.broken_at=i
                 pending_ps.append(ps); protected_broken=True
                 for r in refs.values():
-                    if (r.kind,r.rid.split("-")[2])==protected_swing:
+                    if (r.kind,r.rid.split("-")[2])==protected_swing and r.broken_at is None:
                         r.state="RETIRED"
                 ps=None; prior="TRANSITION"
-            elif wick(ps,h,l):
+            elif wick(ps,h,l) and not ps.breached:
+                expected.append(token(i,ps,"BREACH"));ps.breached=True
                 diagnostics.append(dict(bar=i,reference_id=ps.rid,kind="PROTECTED_WICK_ONLY"))
         for r in refs.values():
             if r.state=="BROKEN" and i>r.broken_at and return_cross(r,c):
