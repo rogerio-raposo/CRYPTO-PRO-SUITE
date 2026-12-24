@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP23 — 2026-12-24**
+**CP24 — 2026-12-24**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-24_CP23.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-24_CP24.md`
 
 Checkpoint anterior:
 
-`CP22`
+`CP23`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -88,4 +88,6 @@ em **Modo Continuidade**.
 
 - **CP22 — 2026-12-23:** Etapa 55 incremento técnico sintético 01 registrado na branch isolada; validação parcial, sem Execution Freeze.
 
-- **CP23 — 2026-12-24:** checkpoint vigente. Etapa 55 incremento técnico 02; casos unitários e provas integração parciais, lacuna de lifecycle especial exige interpretação prospectiva; Execution Freeze pendente.
+- **CP23 — 2026-12-24:** Etapa 55 incremento técnico 02; casos unitários e provas integração parciais, lacuna de lifecycle especial exige interpretação prospectiva; Execution Freeze pendente.
+
+- **CP24 — 2026-12-24:** checkpoint vigente. DF-01-CL01 aprovado, correção isolada testada, HOLD de lifecycle resolvido no escopo testado; continuar Etapa 55, Execution Freeze pendente.
