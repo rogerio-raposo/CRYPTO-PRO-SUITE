@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP29 — 2026-12-25**
+**CP30 — 2026-12-25**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-25_CP29.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-25_CP30.md`
 
 Checkpoint anterior:
 
-`CP28`
+`CP29`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -100,4 +100,6 @@ em **Modo Continuidade**.
 
 - **CP28 — 2026-12-25:** DF-01-CL03 aprovado; incremento 07 integra seleção, matching PS, gate sintético parametrizável e sampler; controles de fase, execução e preparação real pendentes.
 
-- **CP29 — 2026-12-25:** checkpoint vigente. Incremento 08, ensaio integração offline, controle de fase simulado, PDF candles e parser de revisão; persistência, controles formais e preparação real pendentes.
+- **CP29 — 2026-12-25:** Incremento 08, ensaio integração offline, controle de fase simulado, PDF candles e parser de revisão; persistência, controles formais e preparação real pendentes.
+
+- **CP30 — 2026-12-25:** checkpoint vigente. Incremento 09, persistência autenticada de ensaio, contrato Data Feed offline e validação independente; aquisição real, autoridade operacional e Execution Freeze pendentes.
