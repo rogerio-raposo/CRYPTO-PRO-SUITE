@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP31 — 2026-12-25**
+**CP32 — 2026-12-25**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-25_CP31.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-25_CP32.md`
 
 Checkpoint anterior:
 
-`CP30`
+`CP31`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -104,4 +104,6 @@ em **Modo Continuidade**.
 
 - **CP30 — 2026-12-25:** Incremento 09, persistência autenticada de ensaio, contrato Data Feed offline e validação independente; aquisição real, autoridade operacional e Execution Freeze pendentes.
 
-- **CP31 — 2026-12-25:** checkpoint vigente. Incremento 10, ensaio DEV-only de aquisição, grant/recibo assinado e verificação independente; decisão sobre infraestrutura privada e autoridade operacional pendente. Sem aquisição de mercado.
+- **CP31 — 2026-12-25:** Incremento 10, ensaio DEV-only de aquisição, grant/recibo assinado e verificação independente; decisão sobre infraestrutura privada e autoridade operacional pendente. Sem aquisição de mercado.
+
+- **CP32 — 2026-12-25:** checkpoint vigente. Diagnóstico de infraestrutura GitHub concluído; arquitetura privada control/DEV recomendada, provisionamento sujeito a aprovação e verificação; aquisição real e Execution Freeze bloqueados.
