@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP27 — 2026-12-25**
+**CP28 — 2026-12-25**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-25_CP27.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-25_CP28.md`
 
 Checkpoint anterior:
 
-`CP26`
+`CP27`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -96,4 +96,6 @@ em **Modo Continuidade**.
 
 - **CP26 — 2026-12-25:** DF-01-CL02 aprovado; incremento 05 métricas PS, recorrência, relógio independente e primitivas de seleção; Execution Freeze pendente.
 
-- **CP27 — 2026-12-25:** checkpoint vigente. Incremento 06, protótipo de seleção offline, contraprova de matching PS, propostas de agregação e matching a aprovar, Execution Freeze pendente.
+- **CP27 — 2026-12-25:** Incremento 06, protótipo de seleção offline, contraprova de matching PS, propostas de agregação e matching a aprovar, Execution Freeze pendente.
+
+- **CP28 — 2026-12-25:** checkpoint vigente. DF-01-CL03 aprovado; incremento 07 integra seleção, matching PS, gate sintético parametrizável e sampler; controles de fase, execução e preparação real pendentes.
