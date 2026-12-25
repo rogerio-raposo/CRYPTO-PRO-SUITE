@@ -1,6 +1,6 @@
 """Offline stage adapters for DF01. No acquisition, phase execution or lock.
-Aggregation choices not explicitly frozen are exposed as a PROPOSAL; these
-functions compute technical evidence only and cannot authorize selection.
+DF-01-CL03 aggregation; these functions compute technical evidence only
+and cannot authorize formal selection or lock.
 """
 from dataclasses import dataclass
 from decimal import Decimal as D
@@ -18,7 +18,7 @@ from selection_core import Candidate,pareto,detector_neighbors,detector_plateau,
 
 CELLS=tuple(product(ASSETS,DEV_SEGMENTS))
 GRID=tuple(product(Q_VALUES,B_VALUES,M_VALUES))
-PROPOSAL="CP27-AGGREGATION-PROPOSED-NOT-FROZEN"
+RULE_ID="DF-01-CL03"
 
 def key(d):
     return tuple(d[k] for k in (("window",) if d["method"]=="M1" else ("percentage",) if d["method"]=="M2" else ("estimator","window","multiplier")))
@@ -65,8 +65,7 @@ def detector_edge(rows,w,a,b):
             "delay_change":delta,"stability":stability,"counts":(m,na,nb)}
 
 def aggregate_metric(cells):
-    """Candidate policy: median valid cells; minimum 8/3, borrowed from DEV
-    reference coverage (not automatically adopted for selection)."""
+    """Approved policy: median valid cells; minimum 8/3."""
     if not set(cells)<=set(CELLS):raise ValueError("out-of-scope cell")
     valid={k:v for k,v in cells.items() if v is not None}
     if any(not v.is_finite() for v in valid.values()):raise ValueError("invalid metric")
@@ -92,9 +91,9 @@ def edge_population(tf,method,observations):
         for v in data.values():
             if len(v)!=2 or any(x is not None and (not x.is_finite() or x<0) for x in v) or (v[0] is not None and v[0]>1):raise ValueError("invalid edge metric")
         edges[e]=tuple(aggregate_metric({c:v[j] for c,v in data.items()}) for j in range(2))
-    return {"status":PROPOSAL,"edges":edges,"coordinates":ds,"axes":axes}
+    return {"status":RULE_ID,"edges":edges,"coordinates":ds,"axes":axes}
 
-def proposed_plateau(tf,method,admissible,observations):
+def selection_plateau(tf,method,admissible,observations):
     ds=registry(tf,method)
     if not set(admissible)<=set(ds):raise ValueError("unknown detector")
     r=edge_population(tf,method,observations)
@@ -115,7 +114,7 @@ class StructuralEvidence:
 
 def structural_front(tf,method,retained,evidence,objective_names):
     """No weighted score. All 18 configs/detector required; no selection from
-    a partial grid. Objective directions/aggregation must be approved upstream.
+    a partial grid. Objective directions/aggregation per CL03; wrapper verifies availability.
     The output remains diagnostic (not a formal lock)."""
     if not objective_names or len(set(objective_names))!=len(objective_names):raise ValueError("objective registry")
     if any(n not in ("worst_deadline","verified_defects","adjacent_churn_change","adjacent_event_disagreement","adjacent_ps_disagreement") for n in objective_names):raise ValueError("unjustified objective")
@@ -155,10 +154,10 @@ def detector_fixture_summary(spec,tf,d):
     return {"gate":"PASS" if not missed and not forbidden else "FAIL","missed":missed,
             "forbidden":forbidden,"extra":extra,"worst_deadline":max(delays) if delays else None,"cases":tuple(cases)}
 
-def proposed_detector_stage(tf,method,evidence,observations):
+def detector_stage(tf,method,evidence,observations):
     """Evidence per full original grid. Each item holds synthetic gate summary,
     complete 16 named cell observations and integrity status.
-    'PROPOSED' result is never a lock; unresolved candidates block output."""
+    Result is technical only, never a lock; unresolved candidates block output."""
     ds=registry(tf,method)
     if set(evidence)!=set(ds):return {"status":"INCONCLUSIVE","reason":"INCOMPLETE_DETECTOR_GRID","selected":()}
     by_detector={};admissible=[];unresolved=[]
@@ -175,7 +174,7 @@ def proposed_detector_stage(tf,method,evidence,observations):
             unresolved.append(d);continue
         admissible.append(d);by_detector[d]={"density":density,"delay":delay}
     if unresolved:return {"status":"INCONCLUSIVE","reason":"UNRESOLVED_DETECTORS","unresolved":tuple(unresolved),"selected":()}
-    plate=proposed_plateau(tf,method,admissible,observations)
+    plate=selection_plateau(tf,method,admissible,observations)
     if method!="M2" and (plate["plateau"]["status"]=="INCONCLUSIVE" or plate["plateau"].get("unresolved_edges")):
         return {"status":"INCONCLUSIVE","reason":"UNRESOLVED_ADJACENCY","plateau":plate,"selected":()}
     profile=[];objective=[]
@@ -193,7 +192,7 @@ def proposed_detector_stage(tf,method,evidence,observations):
         profile.append(DensityCandidate(cid,r["density"]["value"],D(g["worst_deadline"]),g["forbidden"]+g["extra"],adjacent,r["delay"]["value"],equivalence))
     nd=pareto(objective)
     reps=density_representatives([c for c in profile if c.id in nd])
-    return {"status":PROPOSAL if reps["status"]=="REPRESENTATIVES_IDENTIFIED" else reps["status"],
+    return {"status":"DIAGNOSTIC_REPRESENTATIVES" if reps["status"]=="REPRESENTATIVES_IDENTIFIED" else reps["status"],"rule":RULE_ID,
             "diagnostic":reps,"non_dominated":nd,"plateau":plate,"selected":reps["selected"] if reps["status"]=="REPRESENTATIVES_IDENTIFIED" else ()}
 
 def structural_edge(rows,w,run_a,run_b):
@@ -210,12 +209,102 @@ def structural_edge(rows,w,run_a,run_b):
     a,b=single(rows,run_a,w),single(rows,run_b,w)
     cmp=safe_pair(rows,run_a,run_b,w)
     def valid(m):return m.value if m.support=="VALID" else None
-    ca,cb=(valid(x["metrics"]["RegimeChurn"]) for x in (a,b))
+    churn_a,churn_b=(x["metrics"]["RegimeChurn"] for x in (a,b))
+    ca,cb=valid(churn_a),valid(churn_b)
+    churn=Observation(abs(ca-cb),"VALID") if ca is not None and cb is not None else Observation(None,"INCONCLUSIVE")
     def disagreement(k):
-        if cmp["status"]!="COMPUTED":return None
-        z=valid(cmp["result"]["metrics"][k]);return None if z is None else D(1)-z
-    return {"churn_change":None if ca is None or cb is None else abs(ca-cb),
-            "event_disagreement":disagreement("EventStability"),
-            "ps_disagreement":disagreement("ProtectedSwingStability"),
+        if cmp["status"]!="COMPUTED":return Observation(None,"INCONCLUSIVE")
+        m=cmp["result"]["metrics"][k]
+        if m.support=="VALID":return Observation(D(1)-m.value,"VALID")
+        # Only pair denominator zero is genuine non-applicability.
+        if m.support=="NA" and m.denominator==0:return Observation(None,"NA")
+        return Observation(None,"INCONCLUSIVE")
+    event,ps=disagreement("EventStability"),disagreement("ProtectedSwingStability")
+    return {"churn_change":churn.value,"event_disagreement":event.value,"ps_disagreement":ps.value,
+            "observations":(churn,event,ps),
             "coverage":tuple(x["metrics"]["IndeterminateRate"] for x in (a,b)),
             "pair_status":cmp["status"],"hard_blocker":a["hard_blocker"] or b["hard_blocker"]}
+
+# Each structural edge has 16 named cells. Explicit NA requires affirmative
+# eligibility evidence, not a missing cell or an unavailable computation.
+@dataclass(frozen=True)
+class Observation:
+    value:D|None
+    support:str
+    def __post_init__(self):
+        if self.support not in ("VALID","INCONCLUSIVE","NA"):raise ValueError("bad support")
+        if self.support=="VALID":
+            if self.value is None or not self.value.is_finite() or self.value<0:raise ValueError("invalid observation")
+        elif self.value is not None:raise ValueError("unsupported observation not a selection value")
+
+STRUCTURAL_COMPONENTS=("adjacent_churn_change","adjacent_event_disagreement","adjacent_ps_disagreement")
+
+def structural_neighbors():
+    axes=[Q_VALUES,B_VALUES,M_VALUES]
+    return tuple((a,b) for i,a in enumerate(GRID) for b in GRID[i+1:] if detector_neighbors(a,b,axes))
+
+def aggregate_structural_edge(cells):
+    if not set(cells)<=set(CELLS):raise ValueError("invalid cell")
+    for row in cells.values():
+        if len(row)!=3 or any(not isinstance(v,Observation) for v in row):raise ValueError("bad component")
+        if any(v.value is not None and v.value>1 for v in row[1:]):raise ValueError("disagreement outside domain")
+    out=[]
+    for j in range(3):
+        obs={c:r[j] for c,r in cells.items()}
+        agg=aggregate_metric({c:v.value for c,v in obs.items() if v.support=="VALID"})
+        na=tuple(c for c,v in obs.items() if v.support=="NA")
+        status="VALID" if agg["value"] is not None else "NA" if j!=0 and len(na)==len(CELLS) else "INCONCLUSIVE"
+        out.append(agg|{"status":status,"na_cells":na,"unavailable_cells":tuple(c for c in CELLS if c not in obs or obs[c].support=="INCONCLUSIVE")})
+    return tuple(out)
+
+@dataclass(frozen=True)
+class StructuralAssessment:
+    detector:tuple
+    parameters:tuple
+    status:str # mandatory gate and coverage adjudication; not a rank
+    worst_deadline:D|None
+    verified_defects:int|None
+
+def structural_stage(tf,method,retained,assessments,edge_cells):
+    """Approved CL03 structural composition. No real dataset or lock.
+    All original edges incident to an admissible candidate are considered.
+    Within a supported edge, cell-level NA may coexist with >=8 valid / >=3
+    assets; mixed applicability across compared candidate/edge medians HOLD.
+    Globally NA event/PS component can be explicitly excluded; churn cannot."""
+    ds=registry(tf,method)
+    if len(set(retained))!=len(retained) or len(retained)>3 or not set(retained)<=set(ds):raise ValueError("invalid retained detectors")
+    expected=set(product(retained,GRID));by={}
+    for a in assessments:
+        k=(a.detector,a.parameters)
+        if k not in expected or k in by or a.status not in ("ADMISSIBLE","REJECTED","INCONCLUSIVE"):raise ValueError("invalid assessment")
+        if a.status=="ADMISSIBLE" and (a.worst_deadline is None or not a.worst_deadline.is_finite() or type(a.verified_defects)!=int or a.verified_defects<0):raise ValueError("invalid adequacy")
+        by[k]=a
+    if set(by)!=expected or any(a.status=="INCONCLUSIVE" for a in by.values()):
+        return {"status":"INCONCLUSIVE","reason":"INCOMPLETE_OR_UNRESOLVED_ASSESSMENT","selected":()}
+    adj=structural_neighbors();all_edges={(d,a,b) for d in retained for a,b in adj}
+    if set(edge_cells)-all_edges:raise ValueError("not a structural edge")
+    live={k for k,a in by.items() if a.status=="ADMISSIBLE"}
+    active_edges=tuple(sorted((d,a,b) for d,a,b in all_edges if (d,a) in live or (d,b) in live))
+    aggs={e:aggregate_structural_edge(edge_cells.get(e,{})) for e in active_edges}
+    use=[];excluded=[];unresolved=[]
+    for j,name in enumerate(STRUCTURAL_COMPONENTS):
+        states=[a[j]["status"] for a in aggs.values()]
+        if not states:continue
+        if all(s=="VALID" for s in states):use.append(j)
+        elif j!=0 and all(s=="NA" for s in states):excluded.append(name)
+        else:unresolved.append(name)
+    if unresolved:return {"status":"INCONCLUSIVE","reason":"INSUFFICIENT_OR_MIXED_APPLICABILITY","components":tuple(unresolved),"edge_support":aggs,"selected":()}
+    ev=[]
+    for k,a in sorted(by.items()):
+        d,p=k
+        if a.status!="ADMISSIBLE":
+            ev.append(StructuralEvidence(d,p,a.status,()));continue
+        values=(a.worst_deadline,D(a.verified_defects))
+        for j in use:
+            vs=[av[j]["value"] for (dd,x,y),av in aggs.items() if dd==d and p in (x,y)]
+            if not vs:raise ValueError("missing incident edge")
+            values+=(type7_quantile(vs,D(".5")),)
+        ev.append(StructuralEvidence(d,p,a.status,values))
+    names=("worst_deadline","verified_defects")+tuple(STRUCTURAL_COMPONENTS[j] for j in use)
+    front=structural_front(tf,method,retained,ev,names)
+    return front|{"rule":RULE_ID,"objectives":names,"excluded_na":tuple(excluded),"edge_support":aggs,"vectors":tuple(ev)}

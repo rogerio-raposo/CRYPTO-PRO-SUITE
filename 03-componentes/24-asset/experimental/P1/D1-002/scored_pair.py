@@ -5,7 +5,7 @@ from collections import Counter
 from dataclasses import replace
 from decimal import Decimal as D
 from d1_metrics import _eligible_event_tokens,_lcs_length,type7_quantile
-from d1_matching import match_protected_promotions
+from protected_matching_probe import monotonic_protected
 from iterative_matching import match_swings,match_events
 from d1_swings import Swing
 from d1_structure import StructuralEvent,ProtectedSwingSnapshot
@@ -43,9 +43,9 @@ def pair(rows,run_a,run_b,w):
         # Full-context BASE for eligible *scored promotions*: a prefix
         # underlying swing is state evidence, not a scored swing count.
         context=match_swings(all_a,all_b,bars,timeframe=w.timeframe)
-        pm=match_protected_promotions(pa,pb,context,timeframe=w.timeframe)
+        pm=monotonic_protected(pa,pb,context,timeframe=w.timeframe)
         if any(x.b_index>=y.b_index for x,y in zip(pm.matched_pairs,pm.matched_pairs[1:])):
-            raise MetricError("legacy PS matching violates monotonicity; HOLD")
+            raise MetricError("PS matching violates monotonicity; HOLD")
         em=match_events(ea,eb,bars,timeframe=w.timeframe)
         for prefix,mat in (("PS",pm),("EV",em)):
             for k,v in (("m",mat.match_count),("a",mat.eligible_count_a),("b",mat.eligible_count_b),("warmup_a",len(mat.comparison_ineligible_a)),("warmup_b",len(mat.comparison_ineligible_b))):totals[prefix+"_"+k]+=v

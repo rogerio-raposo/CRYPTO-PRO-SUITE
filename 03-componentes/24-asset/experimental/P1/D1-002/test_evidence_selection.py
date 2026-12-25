@@ -43,4 +43,4 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual(density_representatives([x,c])["selected"],("a",))
         self.assertEqual(density_representatives([x,replace(c,equivalence=("different",))])["status"],"INCONCLUSIVE")
         self.assertEqual(density_representatives([x,replace(c,worst_deadline=D(-3))])["selected"],("a",))
-        self.assertEqual(density_representatives([replace(c,id=str(i),density=D(i)) for i in range(4)])["reason"],"AMBIGUOUS_MEDIAN_STRATUM")
+        self.assertEqual(density_representatives([replace(c,id=str(i),density=D(i)) for i in range(4)])["selected"],("0","1","3"))

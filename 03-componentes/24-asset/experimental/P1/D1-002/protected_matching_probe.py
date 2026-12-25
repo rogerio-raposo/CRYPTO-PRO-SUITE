@@ -1,6 +1,6 @@
-"""Candidate monotonic PS matcher for prospective review; not wired to scoring.
+"""Monotonic PS matcher approved in DF-01-CL03, integrated in scored_pair.
 DF01 explicitly requires PS alignment monotonic, legacy greedy can cross.
-Candidate optimization: max cardinality, min total promotion bar distance,
+Approved optimization: max cardinality, min total promotion bar distance,
 earliest index sequence. Underlying BASE comparison unchanged.
 """
 from decimal import Decimal as D

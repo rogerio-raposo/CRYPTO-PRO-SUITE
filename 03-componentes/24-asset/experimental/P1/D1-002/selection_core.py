@@ -88,7 +88,7 @@ class DensityCandidate:
     equivalence:tuple  # complete required metrics supplied by caller
 
 def density_representatives(candidates):
-    """No ranking by density quality. Even central stratum ambiguity is HOLD.
+    """No ranking by density quality. DF-01-CL03 chooses lower central stratum.
     Missing adjacent comparison is never replaced with a numeric value.
     """
     if len({c.id for c in candidates})!=len(candidates):raise ValueError("duplicate candidate")
@@ -97,9 +97,8 @@ def density_representatives(candidates):
         if not all(v.is_finite() for v in (c.density,c.worst_deadline,c.dev_delay)) or c.density<0 or c.dev_delay<0 or c.forbidden_excess<0:raise ValueError("invalid metric")
         bins.setdefault(c.density,[]).append(c)
     densities=sorted(bins)
-    if len(densities)>3 and len(densities)%2==0:return {"status":"INCONCLUSIVE","reason":"AMBIGUOUS_MEDIAN_STRATUM","selected":()}
     selected=[];unresolved=[]
-    for density in (densities if len(densities)<=3 else [densities[0],densities[len(densities)//2],densities[-1]]):
+    for density in (densities if len(densities)<=3 else [densities[0],densities[(len(densities)-1)//2],densities[-1]]):
         pool=bins[density]
         for key in ("worst_deadline","forbidden_excess","adjacent_disagreement","dev_delay"):
             if len(pool)==1:break
