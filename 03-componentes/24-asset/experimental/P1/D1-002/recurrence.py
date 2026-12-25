@@ -43,7 +43,7 @@ def recurrence(rows,*,phase,timeframe):
         by_metric[x.metric].add(x.asset);by_cell[(x.asset,x.segment)].add(fam)
     repeated_metric={m:sorted(a) for m,a in by_metric.items() if len(a)>=2}
     repeated_cell={cell:sorted(f) for cell,f in by_cell.items() if len(f)>=2}
-    return {"scope":{"phase":phase,"timeframe":timeframe},"family_registry":"PROVISIONAL_FOR_SYNTHETIC_TESTS","material_recurrence":bool(repeated_metric or repeated_cell),
+    return {"scope":{"phase":phase,"timeframe":timeframe},"family_registry":"DF-01-CL02","material_recurrence":bool(repeated_metric or repeated_cell),
             "repeated_metric":repeated_metric,"repeated_cell":[{"asset":a,"segment":s,"families":f} for (a,s),f in sorted(repeated_cell.items())],"unattributed_pair_flags":pair_flags,
             "unresolved":unresolved,"marginal":marginal,
             # No PASS conclusion: caller must check all mandatory metrics, synthetic gate and hard blockers.

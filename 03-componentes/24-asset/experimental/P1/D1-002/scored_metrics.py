@@ -162,10 +162,9 @@ def single(rows,run,w):
         "IndeterminateRate":ratio(regime_counts["INDETERMINATE"],n,1,w.min_bars,"UPPER",True),
         "TransitionUtilization":ratio(regime_counts["TRANSITION"],n,1,w.min_bars,"TWO_SIDED",True),
         "ShortLivedRegimeRate":ratio(counts["short_lived"],counts["completed_episodes"],1,5,"UPPER",True),
-        # Raw values available, but DF01 does not settle what constitutes five
-        # completed opportunities for these bar-normalized metrics.
-        "ProtectedTurnover":ratio(counts["promotions"],counts["trend_bars"],1000,5,"TWO_SIDED",pending=True),
-        "MissingProtectedRate":ratio(counts["missing_protected_bars"],counts["eligible_protected_bars"],1,5,"UPPER",True,pending=True),
+        # DF-01-CL02: five scored bars in the metric-specific exposure.
+        "ProtectedTurnover":ratio(counts["promotions"],counts["trend_bars"],1000,5,"TWO_SIDED"),
+        "MissingProtectedRate":ratio(counts["missing_protected_bars"],counts["eligible_protected_bars"],1,5,"UPPER",True),
     }|{f"EventDensity/{k}":ratio(v,n,1000,w.min_bars,"TWO_SIDED") for k,v in event_counts.items()}
     delays_out=delay_metrics(delays);iqr=delays_out.pop("ConfirmationDelayIQR");rates.update(delays_out)
     return {"window":asdict(w),"counts":dict(counts),"regimes":dict(regime_counts),"events":dict(event_counts),"episodes":episodes,

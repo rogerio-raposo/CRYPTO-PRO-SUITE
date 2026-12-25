@@ -39,8 +39,29 @@ class TestScored(unittest.TestCase):
         self.assertEqual(m["regimes"]["TREND_UP"],len(rows)-lo)
         self.assertEqual(m["counts"]["eligible_protected_bars"],len(rows)-lo)
         self.assertEqual(m["counts"]["missing_protected_bars"],0)
-        self.assertEqual(m["metrics"]["ProtectedTurnover"].reason,"SUPPORT_RULE_UNRESOLVED")
+        self.assertEqual(m["metrics"]["ProtectedTurnover"].reason,"OK")
         self.assertEqual(m["episodes"][0]["left_censored"],True)
+    def test_protection_support_and_no_promotion(self):
+        rows,d=data("4h","S4",1)
+        full=Window(rows[0]["open_time_us"],rows[-1]["interval_end_us"],"4h")
+        r=run(rows,d,full); i=r["islands"][0]
+        for n,expected in ((4,"INCONCLUSIVE"),(5,"VALID")):
+            w=Window(rows[-n]["open_time_us"],full.end_us,"4h")
+            m=single(rows,r,w)
+            for key in ("ProtectedTurnover","MissingProtectedRate"):
+                self.assertEqual(m["metrics"][key].denominator,n)
+                self.assertEqual(m["metrics"][key].support,expected)
+                self.assertEqual(m["metrics"][key].value,D(0))
+        onset=i["regime_by_bar"].index("TREND_UP")
+        promote=next(x["bar_index"] for x in i["protected_swings"] if x["action"].startswith("PROMOTE:"))
+        self.assertGreaterEqual(promote-onset,5)
+        cut=rows[:promote]
+        w=Window(rows[onset]["open_time_us"],cut[-1]["interval_end_us"],"4h")
+        m=single(cut,run(cut,d,w),w)
+        self.assertEqual(m["metrics"]["ProtectedTurnover"].support,"VALID")
+        self.assertEqual(m["metrics"]["ProtectedTurnover"].value,D(0))
+        self.assertEqual(m["metrics"]["MissingProtectedRate"].support,"NA")
+        self.assertGreater(m["counts"]["no_promotion_episodes"],0)
     def test_gap_not_bridged(self):
         rows,d=data("4h","S8");w=Window(rows[48]["open_time_us"],rows[-1]["interval_end_us"],"4h")
         m=single(rows,run(rows,d,w),w)
