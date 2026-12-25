@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP32 — 2026-12-25**
+**CP33 — 2026-12-25**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-25_CP32.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-25_CP33.md`
 
 Checkpoint anterior:
 
-`CP31`
+`CP32`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -106,4 +106,6 @@ em **Modo Continuidade**.
 
 - **CP31 — 2026-12-25:** Incremento 10, ensaio DEV-only de aquisição, grant/recibo assinado e verificação independente; decisão sobre infraestrutura privada e autoridade operacional pendente. Sem aquisição de mercado.
 
-- **CP32 — 2026-12-25:** checkpoint vigente. Diagnóstico de infraestrutura GitHub concluído; arquitetura privada control/DEV recomendada, provisionamento sujeito a aprovação e verificação; aquisição real e Execution Freeze bloqueados.
+- **CP32 — 2026-12-25:** Diagnóstico de infraestrutura GitHub concluído; arquitetura privada control/DEV recomendada, provisionamento sujeito a aprovação e verificação; aquisição real e Execution Freeze bloqueados.
+
+- **CP33 — 2026-12-25:** checkpoint vigente. Avaliação comparativa Neon/GitHub concluída; Neon + GitHub recomendado condicionalmente, decisão de arquitetura e provisionamento pendentes. OES preservado, nenhuma aquisição real.
