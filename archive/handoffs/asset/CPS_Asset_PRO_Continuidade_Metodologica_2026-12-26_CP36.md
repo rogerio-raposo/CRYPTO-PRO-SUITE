@@ -1,0 +1,14 @@
+# CRYPTO PRO SUITE — Asset PRO
+## CP36 — continuidade metodológica e homologação Neon 03
+**Data:** 2026-12-26 | **Checkpoint anterior:** CP35 | **Status:** não normativo
+**Ponteiro operacional de continuidade:** `archive/handoffs/asset/README.md`
+
+P0 PASS; ASSET-P1-D1-001 CLOSED/P1-REVISE. DF-01/CL01/CL02/CL03 intactos. Etapa 55; Suite branch experiment/asset-p1-d1-002-implementation commit 796eaa897ca9223e4c9190b28663e42c40bcaec1 (base CP35 e7f5ad65902e1cb05d7ff6e1708665418f48807a); cinco novos artefatos em 03-componentes/24-asset/experimental/P1/D1-002/: NEON_HOMOLOGATION_03.md, NEON_HOMOLOGATION_03_CONTROL.sql, NEON_HOMOLOGATION_03_PUBLIC_RECEIPT.json, neon_global_authority.py e test_neon_global_authority.py. Suite 73 PASS offline (67+6). Data Feed branch experiment/asset-p1-d1-002-preparation commit 10ee2f2e20b01c374968af61f237800ed1c128ae preservado, 15 PASS prévios não reexecutados. Sem alteração do motor, candidatos ou calendário.
+
+**Infraestrutura:** dois projetos Neon Free dedicados aws-us-east-1, OES intacto. CP35 perfis autenticados de ensaio foram desabilitados e recuperações sintéticas verificadas. Nenhum dado real ou VAL/HOLDOUT coletado; sem transferências Object Storage, credenciais de runner ou upgrades.
+
+**Homologação 03:** schema isolado cps_hom3 no control main, cursor singleton e registro global transacional; CAS/lock, sequenciamento e transições sintéticas DEV. Um run real no banco HOM3-ANCHOR-001, corrida claim exatamente um vencedor, rollback COMPLETE integral, conclusão válida, replay NULL, escopo alterado negado, permissões testadas usando SET LOCAL ROLE (não login externo). Ed25519 verificado offline com chave pública e head esperado independentes; três envelopes relidos exatos, truncamento/adulteração/reordenação rejeitados. Chave privada efêmera descartada. SQL verifica formato da assinatura, não Ed25519. Multi-run intercalado apenas offline. Head sintético 88ebae13bf573f91df138f7a584504b68bbe5a8c234c2e2905bff06304950f0e; receipt público no commit 796eaa897ca9223e4c9190b28663e42c40bcaec1, relido, igual à fixture, cursor vivo seq=3 corresponde. Não prova monotonicidade contra admin; âncora detecta desvio, não previne. Sem autoridade de produção.
+
+**Ponto exato de retomada:** resolver acesso autorizado para configurar runner seguro, inserir credenciais/URLs de forma privada efêmera, executar PUT/GET sintético e verificar checksum, negação anônima, isolamento de credenciais fora de escopo real de storage/API/SQL. Limite do navegador ainda ativo no ensaio, conector não oferece configurar secrets nem despacho inicial; sem contorno. Depois concluir autoridade de assinatura independente, proteção e ancoragem monotônica e backup privado independente; confirmar quotas e recuperação. Não publicar dados ou secrets em repositório público. Nenhuma aquisição real antes de autorização específica DEV após prontidão comprovada; Execution Freeze e VAL/HOLDOUT/execução formal bloqueados.
+
+**Fim CP36**
