@@ -1,0 +1,11 @@
+{
+  "envelopes": [
+    "{\"body\":{\"action\":\"ISSUE\",\"experiment\":\"ASSET-P1-D1-002\",\"expires_epoch\":1798295549,\"manifest_sha256\":null,\"mode\":\"SYNTHETIC_ONLY\",\"phase\":\"DEV\",\"previous_head\":\"fda385a36635deec017023e1ee7bc6a94399bf283f39be751c67b3f69e468d3d\",\"run_id\":\"HOM3-ANCHOR-001\",\"seq\":1},\"signature\":\"f637ff061f7123f184ac12d2faaaaeef0ddb13a0c2c9be5a7403fdbf87e421fb6359e2a55597aa99c58437fb27a232ac33b6cb2034af3666227ac6ba770e850c\"}\n",
+    "{\"body\":{\"action\":\"CLAIM\",\"experiment\":\"ASSET-P1-D1-002\",\"expires_epoch\":1798295549,\"manifest_sha256\":null,\"mode\":\"SYNTHETIC_ONLY\",\"phase\":\"DEV\",\"previous_head\":\"d6f56bd62639484a4430f748bfa9965a2927e96d95d82c5b0eaf7a0e6eee3b73\",\"run_id\":\"HOM3-ANCHOR-001\",\"seq\":2},\"signature\":\"1fd5cbbaa531f920af4e2d880478157bdad3e7e9e23ca7032bf09631b6899783a95b3d1eba7d738f0d7f805147eb449e9444b60b69b4aaa26f0e5cc45e2d6406\"}\n",
+    "{\"body\":{\"action\":\"COMPLETE\",\"experiment\":\"ASSET-P1-D1-002\",\"expires_epoch\":1798295549,\"manifest_sha256\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"mode\":\"SYNTHETIC_ONLY\",\"phase\":\"DEV\",\"previous_head\":\"24b3b0b4aa54643885530b678fde1ff38bd7fa9937e98430530b2abe540d5c81\",\"run_id\":\"HOM3-ANCHOR-001\",\"seq\":3},\"signature\":\"1839c7eb95cc0ae39782d0872a7404a76b5b29c1437d9ab1b50f1d022ab70467ec6cae96d49a361fc0d508b8f18a8e812cd4e3f424a1972456f795d5dcef2d09\"}\n"
+  ],
+  "expiry": 1798295549,
+  "genesis": "fda385a36635deec017023e1ee7bc6a94399bf283f39be751c67b3f69e468d3d",
+  "public_key": "0eb92f46cf9641e579b095271ca8f9a65e7ba556df6424ab18a990dadf5bb097",
+  "terminal_head": "88ebae13bf573f91df138f7a584504b68bbe5a8c234c2e2905bff06304950f0e"
+}
