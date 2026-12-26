@@ -1,0 +1,13 @@
+# Neon — connected homologation 03 (synthetic only)
+2026-12-26. CP35 preserved. No OES access, real market data, VAL/HOLDOUT, formal execution, object transfer, credentials or billing changes.
+
+## Global control ledger
+Dedicated control project main: isolated cps_hom3 schema; singleton cursor, runs, journal, SECURITY DEFINER append with fixed search_path, atomic row lock and compare-and-swap, global sequence, previous and current SHA-256 heads, strict synthetic DEV scope, expiration (at insertion, <=1h), legal transitions, unique events. Issuer-only append; verifier read-only; executor no append. Role simulation via SET LOCAL ROLE from administrative session, not renewed independent login tests. SQL checks signature shape but **does not cryptographically verify Ed25519**; it is not a production grant authority.
+
+Live one-run synthetic test HOM3-ANCHOR-001: ISSUE accepted; two concurrent CLAIM calls -> one winner and one NULL; COMPLETE followed by forced division-by-zero rolled back entire transaction (cursor remained seq=2); valid COMPLETE then accepted. Replay NULL, executor append / issuer raw SELECT / verifier UPDATE denied (42501), modified HOLDOUT scope rejected (not proof of signature verification in SQL). Three raw envelopes read back exactly as issued. Independently computed terminal head: 88ebae13bf573f91df138f7a584504b68bbe5a8c234c2e2905bff06304950f0e. 
+
+## External verification
+Ephemeral in-process test key (discarded), public key and expected terminal head independently supplied to offline verifier; exact canonical JSON, signature, sequence, scope, state, prior hash and terminal head checked. Three live read-back events verified; tampering, truncation and reordering rejected. Public receipt contains only artificial signed envelopes and public verification material; not a secret, authorization, or ongoing identity. Six additional offline tests, full Suite 73 PASS. Interleaved multiple-run global sequence exercised offline only. Data Feed branch unchanged, prior 15 PASS not rerun.
+ 
+## Limits and next step
+Global cursor is transactional in one database; administrator can roll back or tamper, detected relative to independently retained trusted head, not prevented. Production signing authority, secure isolated execution/credential injection and private independent backup still pending. Object Storage PUT/GET, anonymous denial and cross-scope credential tests still pending: browser access restriction persists, connector cannot configure secrets or initially dispatch workflow, no workarounds. No formal acquisition or Execution Freeze. No OES changes. 
