@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP36 — 2026-12-26**
+**CP37 — 2026-12-27**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-26_CP36.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-27_CP37.md`
 
 Checkpoint anterior:
 
-`CP35`
+`CP36`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -114,4 +114,6 @@ em **Modo Continuidade**.
 
 - **CP35 — 2026-12-26:** Homologação Neon 02, perfis SQL autenticados e recuperação sintética dos dois projetos verificadas; teste de transferência Object Storage preparado offline, runner seguro pendente. OES e gates preservados.
 
-- **CP36 — 2026-12-26:** checkpoint vigente. Homologação Neon 03, registro global sintético transacional e verificação externa Ed25519; runner seguro, storage conectado, autoridade e backup independente pendentes. OES e gates preservados.
+- **CP36 — 2026-12-26:** Homologação Neon 03, registro global sintético transacional e verificação externa Ed25519; runner seguro, storage conectado, autoridade e backup independente pendentes. OES e gates preservados.
+
+- **CP37 — 2026-12-27:** checkpoint vigente. GitHub autenticado, ambiente exclusivo e pré-teste de injeção de marcador sintético no runner PASS. Transferências, credenciais reais e autoridade de produção pendentes; OES e gates preservados.
