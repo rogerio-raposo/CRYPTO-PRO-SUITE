@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP37 — 2026-12-27**
+**CP38 — 2026-12-27**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-27_CP37.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-27_CP38.md`
 
 Checkpoint anterior:
 
-`CP36`
+`CP37`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -116,4 +116,6 @@ em **Modo Continuidade**.
 
 - **CP36 — 2026-12-26:** Homologação Neon 03, registro global sintético transacional e verificação externa Ed25519; runner seguro, storage conectado, autoridade e backup independente pendentes. OES e gates preservados.
 
-- **CP37 — 2026-12-27:** checkpoint vigente. GitHub autenticado, ambiente exclusivo e pré-teste de injeção de marcador sintético no runner PASS. Transferências, credenciais reais e autoridade de produção pendentes; OES e gates preservados.
+- **CP37 — 2026-12-27:** GitHub autenticado, ambiente exclusivo e pré-teste de injeção de marcador sintético no runner PASS. Transferências, credenciais reais e autoridade de produção pendentes; OES e gates preservados.
+
+- **CP38 — 2026-12-27:** checkpoint vigente. Workflow manual de roundtrip sintético integrado e selftest offline PASS; transferência de credenciais bloqueada pela proteção de segurança, credencial de ensaio revogada e nenhuma transferência de objeto executada. OES e gates preservados.
