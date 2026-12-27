@@ -10,3 +10,7 @@ Estrutura prevista:
 - 04 — Protocolo Editorial
 
 Os documentos existentes serão incorporados preservando histórico, nomenclatura e status editorial.
+
+## Políticas operacionais vigentes
+
+- [Política operacional de credenciais de homologação](CPS_POLITICA_OPERACIONAL_CREDENCIAIS_DE_HOMOLOGACAO.md) — ciclo de vida proporcional, retenção de credenciais de teste entre tentativas e encerramento após conclusão da homologação (vigente desde 2026-12-27).
