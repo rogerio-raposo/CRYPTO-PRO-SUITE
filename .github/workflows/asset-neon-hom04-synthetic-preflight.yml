@@ -1,0 +1,26 @@
+name: Asset Neon HOM04 synthetic runner preflight
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: cps-neon-hom04-synthetic
+  cancel-in-progress: false
+jobs:
+  canary:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/experiment/asset-p1-d1-002-neon-hom04-runner'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: cps-neon-hom04-synthetic
+    steps:
+      - name: Verify synthetic marker injection without displaying its value
+        shell: bash
+        env:
+          CPS_HOM04_CANARY: ${{ secrets.CPS_HOM04_CANARY }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, os
+          value = os.environ.get("CPS_HOM04_CANARY", "")
+          if hashlib.sha256(value.encode()).hexdigest() != "45cfb479aaeec698a56880d0f58e77450a41c90713ab43b42109bfd9df5bce6f":
+              raise SystemExit("SYNTHETIC_CANARY_FAIL")
+          print("SYNTHETIC_CANARY_PASS; no network calls or real credentials")
+          PY
