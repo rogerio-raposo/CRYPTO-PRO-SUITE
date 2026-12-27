@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP39 — 2026-12-27**
+**CP40 — 2026-12-27**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-27_CP39.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-27_CP40.md`
 
 Checkpoint anterior:
 
-`CP38`
+`CP39`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -120,4 +120,6 @@ em **Modo Continuidade**.
 
 - **CP38 — 2026-12-27:** Workflow manual de roundtrip sintético integrado e selftest offline PASS; transferência de credenciais bloqueada pela proteção de segurança, credencial de ensaio revogada e nenhuma transferência de objeto executada. OES e gates preservados.
 
-- **CP39 — 2026-12-27:** checkpoint vigente. Credencial S3 de ensaio autorizada e transferida ao cofre; run 52128140240 interrompido por 403 no GET inicial, nenhum PUT; segredo removido, credencial revogada, bucket vazio. HOM04 parcial, diagnóstico cliente padrão pendente; OES e gates preservados.
+- **CP39 — 2026-12-27:** Credencial S3 de ensaio autorizada e transferida ao cofre; run 52128140240 interrompido por 403 no GET inicial, nenhum PUT; segredo removido, credencial revogada, bucket vazio. HOM04 parcial, diagnóstico cliente padrão pendente; OES e gates preservados.
+
+- **CP40 — 2026-12-27:** checkpoint vigente. Nova política operacional transversal mantém credenciais de homologação válidas e segredos no cofre entre tentativas até conclusão do ciclo; HOM04 permanece parcial, sem novas operações conectadas ou alteração de gates.
