@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP38 — 2026-12-27**
+**CP39 — 2026-12-27**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-27_CP38.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-27_CP39.md`
 
 Checkpoint anterior:
 
-`CP37`
+`CP38`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -118,4 +118,6 @@ em **Modo Continuidade**.
 
 - **CP37 — 2026-12-27:** GitHub autenticado, ambiente exclusivo e pré-teste de injeção de marcador sintético no runner PASS. Transferências, credenciais reais e autoridade de produção pendentes; OES e gates preservados.
 
-- **CP38 — 2026-12-27:** checkpoint vigente. Workflow manual de roundtrip sintético integrado e selftest offline PASS; transferência de credenciais bloqueada pela proteção de segurança, credencial de ensaio revogada e nenhuma transferência de objeto executada. OES e gates preservados.
+- **CP38 — 2026-12-27:** Workflow manual de roundtrip sintético integrado e selftest offline PASS; transferência de credenciais bloqueada pela proteção de segurança, credencial de ensaio revogada e nenhuma transferência de objeto executada. OES e gates preservados.
+
+- **CP39 — 2026-12-27:** checkpoint vigente. Credencial S3 de ensaio autorizada e transferida ao cofre; run 52128140240 interrompido por 403 no GET inicial, nenhum PUT; segredo removido, credencial revogada, bucket vazio. HOM04 parcial, diagnóstico cliente padrão pendente; OES e gates preservados.
