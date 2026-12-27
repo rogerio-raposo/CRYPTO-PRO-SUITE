@@ -1,0 +1,118 @@
+name: Asset Neon HOM04 synthetic roundtrip
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  synthetic-roundtrip:
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-neon-hom04-runner'
+    runs-on: ubuntu-latest
+    environment: cps-neon-hom04-synthetic
+    timeout-minutes: 3
+    steps:
+      - name: Synthetic private storage roundtrip
+        env:
+          CPS_HOM04_STORAGE_CONFIG: ${{ secrets.CPS_HOM04_STORAGE_CONFIG }}
+        run: |
+          python3 - <<'PY'
+          import datetime, hashlib, hmac, json, os, re, ssl, urllib.error, urllib.parse, urllib.request
+          
+          ENDPOINT_HASH = "710222554ea0e0f97c50589f6bb336ebce42b2e0ec5b3b49c1558a3fd202bdfc"
+          REGION = "us-east-1"
+          PAYLOAD = b"CPS ASSET PRO HOM04: SYNTHETIC_ONLY; NO MARKET DATA\n"
+          BRANCH = "refs/heads/experiment/asset-p1-d1-002-neon-hom04-runner"
+          def check(ok, label):
+              if not ok:
+                  raise RuntimeError(label)
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          def sign(key, data):
+              return hmac.new(key, data.encode(), hashlib.sha256).digest()
+          def config(raw):
+              value = json.loads(raw)
+              check(set(value) == {"endpoint", "access_key", "secret_key"}, "CONFIG_FIELDS")
+              ep = value["endpoint"].rstrip("/")
+              u = urllib.parse.urlsplit(ep)
+              check(sha(ep.encode()) == ENDPOINT_HASH and u.scheme == "https" and not u.path and not u.query and not u.fragment and not u.username and u.hostname and u.hostname.endswith(".storage.c-17.us-east-1.aws.neon.tech"), "ENDPOINT_MISMATCH")
+              for field in ("access_key", "secret_key"):
+                  check(isinstance(value[field], str) and 16 <= len(value[field]) <= 256 and all(33 <= ord(c) <= 126 for c in value[field]), "CREDENTIAL_FORMAT")
+              return ep, value["access_key"], value["secret_key"]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          def request(ep, key, secret, method, path, payload=b"", anonymous=False):
+              host = urllib.parse.urlsplit(ep).netloc
+              headers = {}
+              if not anonymous:
+                  now = datetime.datetime.now(datetime.timezone.utc)
+                  stamp, day = now.strftime("%Y%m%dT%H%M%SZ"), now.strftime("%Y%m%d")
+                  digest = sha(payload)
+                  names = "host;x-amz-content-sha256;x-amz-date"
+                  canon = f"host:{host}\nx-amz-content-sha256:{digest}\nx-amz-date:{stamp}\n"
+                  canonical = "\n".join((method, path, "", canon, names, digest))
+                  scope = f"{day}/{REGION}/s3/aws4_request"
+                  message = "\n".join(("AWS4-HMAC-SHA256", stamp, scope, sha(canonical.encode())))
+                  derived = sign(sign(sign(sign(("AWS4" + secret).encode(), day), REGION), "s3"), "aws4_request")
+                  signature = sign(derived, message).hex()
+                  headers = {"Host": host, "X-Amz-Content-Sha256": digest, "X-Amz-Date": stamp, "Authorization": f"AWS4-HMAC-SHA256 Credential={key}/{scope}, SignedHeaders={names}, Signature={signature}"}
+              if method == "PUT":
+                  headers["Content-Type"] = "text/plain"
+              req = urllib.request.Request(ep + path, data=payload if method == "PUT" else None, headers=headers, method=method)
+              opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=ssl.create_default_context()), NoRedirect())
+              try:
+                  with opener.open(req, timeout=15) as res:
+                      return res.status, res.read(4097)
+              except urllib.error.HTTPError as error:
+                  return error.code, b""
+          def roundtrip(call):
+              status, _ = call("GET")
+              check(status == 404, f"PRECHECK_HTTP_{status}")
+              status, _ = call("PUT", PAYLOAD)
+              check(status in (200, 201, 204), f"PUT_HTTP_{status}")
+              status, body = call("GET")
+              check(status == 200 and body == PAYLOAD and sha(body) == sha(PAYLOAD), f"GET_OR_CHECKSUM_HTTP_{status}")
+              status, _ = call("GET", anonymous=True)
+              check(status in (401, 403, 404), f"ANONYMOUS_HTTP_{status}")
+              return sha(PAYLOAD)
+          def selftest():
+              good = [(404,b""),(200,b""),(200,PAYLOAD),(403,b"")]
+              for seq, expected in [
+                  (good, True),
+                  ([(200,b"")], False),
+                  ([(404,b""),(403,b"")], False),
+                  (good[:2]+[(200,b"wrong")], False),
+                  (good[:3]+[(200,b"")], False)
+              ]:
+                  it = iter(seq)
+                  try:
+                      out = roundtrip(lambda *a,**k: next(it))
+                      passed = out == sha(PAYLOAD)
+                  except RuntimeError:
+                      passed = False
+                  check(passed == expected, "SELFTEST_FAIL")
+              try:
+                  config('{"endpoint":"https://example.com","access_key":"1234567890123456","secret_key":"1234567890123456"}')
+              except RuntimeError:
+                  pass
+              else:
+                  raise RuntimeError("SELFTEST_ENDPOINT")
+              print("OFFLINE_SELFTEST_PASS")
+          def main():
+              selftest()
+              check(os.environ.get("GITHUB_REF") == BRANCH, "REF_MISMATCH")
+              run_id = os.environ.get("GITHUB_RUN_ID", "")
+              check(re.fullmatch(r"[0-9]{1,20}", run_id) is not None, "RUN_ID_INVALID")
+              ep, key, secret = config(os.environ.pop("CPS_HOM04_STORAGE_CONFIG", ""))
+              path = "/dev-homologation/synthetic/hom04-roundtrip-" + run_id + ".txt"
+              digest = roundtrip(lambda method, payload=b"", anonymous=False: request(ep,key,secret,method,path,payload,anonymous))
+              print("SYNTHETIC_ROUNDTRIP_PASS; SHA256=" + digest + "; ANONYMOUS_DENIED")
+          if __name__ == "__main__":
+              try:
+                  main()
+              except RuntimeError as error:
+                  label = str(error)
+                  print(label if re.fullmatch(r"[A-Z0-9_]+", label) else "PROBE_FAILURE")
+                  raise SystemExit(1)
+              except Exception:
+                  print("PROBE_FAILURE_NO_DETAILS")
+                  raise SystemExit(1)
+          PY
