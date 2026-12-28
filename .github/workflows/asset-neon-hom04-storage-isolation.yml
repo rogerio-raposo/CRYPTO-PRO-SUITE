@@ -1,0 +1,139 @@
+name: Asset Neon HOM04 storage isolation
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  storage-isolation:
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-neon-hom04-runner'
+    runs-on: ubuntu-24.04
+    environment: cps-neon-hom04-synthetic
+    timeout-minutes: 4
+    steps:
+      - name: Read-only synthetic storage credential isolation
+        env:
+          CPS_HOM04_STORAGE_CONFIG: ${{ secrets.CPS_HOM04_STORAGE_CONFIG }}
+          CPS_HOM04_CONTROL_ENDPOINT: ${{ secrets.CPS_HOM04_CONTROL_ENDPOINT }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, shutil, subprocess, tempfile, pathlib, urllib.parse
+          
+          ENDPOINT_HASH = "710222554ea0e0f97c50589f6bb336ebce42b2e0ec5b3b49c1558a3fd202bdfc"
+          CONTROL_HASH = "a4663e90b26031af7cb13567d14957c4a29e960050465e7fed03a860f62e55bb"
+          REGION = "us-east-1"
+          BUCKET = "dev-homologation"
+          BRANCH = "refs/heads/experiment/asset-p1-d1-002-neon-hom04-runner"
+          PAYLOAD = b"CPS ASSET PRO HOM04: SYNTHETIC_ONLY; NO MARKET DATA\n"
+          ERRORS = {"AccessDenied", "InvalidAccessKeyId", "SignatureDoesNotMatch", "ExpiredToken",
+                    "InvalidToken", "AuthorizationHeaderMalformed", "InvalidRequest", "InvalidURI",
+                    "NoSuchBucket", "NoSuchKey", "NotFound", "Forbidden", "Unauthorized",
+                    "PreconditionFailed", "ConditionalRequestConflict", "NotImplemented",
+                    "SPENDING_LIMIT_EXCEEDED", "RequestTimeTooSkewed", "SlowDown", "ServiceUnavailable",
+                    "InternalError", "InvalidArgument", "BadRequest", "400", "401", "403", "404",
+                    "409", "412", "429", "500", "501", "503"}
+          def require(ok, label):
+              if not ok:
+                  raise RuntimeError(label)
+          def sha(v):
+              return hashlib.sha256(v).hexdigest()
+          def classify(stderr):
+              match = re.search(rb"An error occurred \(([^)\r\n]{1,80})\)", stderr)
+              if match:
+                  code = match.group(1).decode("ascii", "ignore")
+                  if code in ERRORS:
+                      return code
+              if b"Could not connect to the endpoint URL" in stderr:
+                  return "ENDPOINT_CONNECTION_FAILURE"
+              if b"SSL validation failed" in stderr:
+                  return "TLS_FAILURE"
+              if b"Unknown options" in stderr:
+                  return "CLI_OPTION_UNSUPPORTED"
+              return "UNCLASSIFIED"
+          def config(raw):
+              v = json.loads(raw)
+              require(isinstance(v, dict) and set(v) == {"endpoint", "access_key", "secret_key"}, "CONFIG_FIELDS")
+              require(all(isinstance(v[k], str) for k in v), "CONFIG_TYPES")
+              ep = v["endpoint"].rstrip("/")
+              u = urllib.parse.urlsplit(ep)
+              require(sha(ep.encode()) == ENDPOINT_HASH and u.scheme == "https" and not u.path and not u.query and not u.fragment and not u.username and u.hostname and u.hostname.endswith(".storage.c-17.us-east-1.aws.neon.tech"), "ENDPOINT_MISMATCH")
+              require(re.fullmatch(r"nak_live_[0-9a-fA-F]{32}", v["access_key"]) is not None, "ACCESS_KEY_FORMAT")
+              require(re.fullmatch(r"nsk_live_[0-9a-fA-F]{64}", v["secret_key"]) is not None, "SECRET_KEY_FORMAT")
+              return ep, v["access_key"], v["secret_key"]
+          DENIED = {"AccessDenied", "InvalidAccessKeyId", "SignatureDoesNotMatch", "Forbidden", "Unauthorized", "InvalidToken", "401", "403"}
+          def control_endpoint(raw):
+              ep = raw.rstrip("/")
+              require(sha(ep.encode()) == CONTROL_HASH, "CONTROL_ENDPOINT_MISMATCH")
+              return ep
+          def test_matrix(call, ep, control):
+              code, out = call(ep, False)
+              require(code == "OK", "DEV_POSITIVE_" + code)
+              data = json.loads(out)
+              require(any(b.get("Name") == BUCKET for b in data.get("Buckets", [])), "DEV_BUCKET_NOT_FOUND")
+              print("DEV_POSITIVE_PASS")
+              code, _ = call(ep, True)
+              require(code in DENIED, "WRONG_SECRET_" + code)
+              print("WRONG_SECRET_DENIED_" + code)
+              code, _ = call(control, False)
+              require(code in DENIED, "CROSS_PROJECT_" + code)
+              print("CROSS_PROJECT_DENIED_" + code)
+              code, out = call(ep, False)
+              require(code == "OK" and any(b.get("Name") == BUCKET for b in json.loads(out).get("Buckets", [])), "DEV_POSTCHECK_" + code)
+              print("DEV_POSTCHECK_PASS")
+          def selftest():
+              import io, contextlib
+              calls = []
+              def fake(ep, wrong):
+                  calls.append((ep, wrong))
+                  return ("AccessDenied", b"") if wrong or ep == "control" else ("OK", b'{"Buckets":[{"Name":"dev-homologation"}]}')
+              with contextlib.redirect_stdout(io.StringIO()):
+                  test_matrix(fake, "dev", "control")
+              require(calls == [("dev",False),("dev",True),("control",False),("dev",False)], "SELFTEST_SEQUENCE")
+              for denied in ("OK", "NoSuchBucket", "404", "CLI_TIMEOUT"):
+                  def fail(ep,wrong):
+                      return (denied,b"{}") if wrong else ("OK",b'{"Buckets":[{"Name":"dev-homologation"}]}')
+                  try:
+                      with contextlib.redirect_stdout(io.StringIO()):
+                          test_matrix(fail,"dev","control")
+                  except RuntimeError as e:
+                      require(str(e) == "WRONG_SECRET_" + denied, "SELFTEST_DENIAL")
+                  else:
+                      raise RuntimeError("SELFTEST_DENIAL")
+              print("ISOLATION_SELFTEST_PASS")
+          def main():
+              selftest()
+              require(os.environ.get("GITHUB_REF") == BRANCH, "REF_MISMATCH")
+              ep, access, secret = config(os.environ.pop("CPS_HOM04_STORAGE_CONFIG", ""))
+              control = control_endpoint(os.environ.pop("CPS_HOM04_CONTROL_ENDPOINT", ""))
+              require(ep != control, "ENDPOINTS_EQUAL")
+              aws = shutil.which("aws")
+              require(aws is not None, "AWS_CLI_UNAVAILABLE")
+              v = subprocess.run([aws,"--version"],capture_output=True,timeout=10)
+              require(v.returncode==0 and b"aws-cli/2." in v.stdout+v.stderr, "AWS_CLI_V2_REQUIRED")
+              with tempfile.TemporaryDirectory() as td:
+                  root = pathlib.Path(td)
+                  cfg = root/"config"
+                  cfg.write_text("[default]\nregion = us-east-1\ns3 =\n    addressing_style = path\n    signature_version = s3v4\n")
+                  base = {"PATH":os.environ.get("PATH","/usr/bin:/bin"),"HOME":td,"LANG":"C.UTF-8","AWS_CONFIG_FILE":str(cfg),"AWS_SHARED_CREDENTIALS_FILE":str(root/"none"),"AWS_EC2_METADATA_DISABLED":"true","AWS_MAX_ATTEMPTS":"1","AWS_RETRY_MODE":"standard","AWS_PAGER":"","AWS_CLI_AUTO_PROMPT":"off"}
+                  def call(target, wrong):
+                      require(target in (ep,control), "TARGET_INVALID")
+                      env = dict(base)
+                      invalid_secret = secret[:-1] + ("0" if secret[-1] != "0" else "1")
+                      env.update(AWS_ACCESS_KEY_ID=access,AWS_SECRET_ACCESS_KEY=invalid_secret if wrong else secret)
+                      cmd=[aws,"--endpoint-url",target,"--region",REGION,"--output","json","--no-cli-pager","--no-cli-auto-prompt","--cli-connect-timeout","10","--cli-read-timeout","15","s3api","list-buckets"]
+                      try:
+                          r=subprocess.run(cmd,env=env,capture_output=True,timeout=30)
+                      except subprocess.TimeoutExpired:
+                          return "CLI_TIMEOUT", b""
+                      return (classify(r.stderr),b"") if r.returncode else ("OK",r.stdout)
+                  test_matrix(call,ep,control)
+              print("STORAGE_ISOLATION_READ_ONLY_PASS")
+          if __name__ == "__main__":
+              try:
+                  main()
+              except RuntimeError as e:
+                  label=str(e)
+                  print(label if re.fullmatch(r"[A-Za-z0-9_]+",label) else "PROBE_FAILURE")
+                  raise SystemExit(1)
+              except Exception:
+                  print("PROBE_FAILURE_NO_DETAILS")
+                  raise SystemExit(1)
+          PY
