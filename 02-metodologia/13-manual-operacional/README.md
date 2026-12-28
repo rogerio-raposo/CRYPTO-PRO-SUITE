@@ -5,3 +5,7 @@ Diretório reservado ao Manual Operacional.
 ## Diretriz operacional vigente
 
 A gestão de credenciais em homologações deve seguir a [Política operacional de credenciais de homologação](../../01-governanca/CPS_POLITICA_OPERACIONAL_CREDENCIAIS_DE_HOMOLOGACAO.md). A unidade de gestão é o ciclo de homologação, não a tentativa isolada; manter a credencial válida e o segredo autorizado entre reexecuções e aplicar as condições de encerramento e exceções previstas na política.
+
+## Autonomia operacional e autoridade documental
+
+Aplicar a [Política de Autonomia Operacional e Autoridade Documental](../../01-governanca/CPS_POLITICA_AUTONOMIA_OPERACIONAL_E_AUTORIDADE_DOCUMENTAL.md): memória padrão enquanto necessária, conectores/APIs preferenciais, Cloud Browser para lacunas operacionais, Codex e ambiente de execução conforme escopo, intervenção humana somente quando necessária e prevalência da documentação canônica. Manter os mecanismos de continuidade e autorizações existentes.

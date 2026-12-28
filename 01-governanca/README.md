@@ -14,3 +14,5 @@ Os documentos existentes serão incorporados preservando histórico, nomenclatur
 ## Políticas operacionais vigentes
 
 - [Política operacional de credenciais de homologação](CPS_POLITICA_OPERACIONAL_CREDENCIAIS_DE_HOMOLOGACAO.md) — ciclo de vida proporcional, retenção de credenciais de teste entre tentativas e encerramento após conclusão da homologação (vigente desde 2026-12-27).
+
+- [Política de Autonomia Operacional e Autoridade Documental](CPS_POLITICA_AUTONOMIA_OPERACIONAL_E_AUTORIDADE_DOCUMENTAL.md) — memória padrão enquanto necessária, preferência por ferramentas diretas, Cloud Browser para lacunas, intervenções proporcionais e autoridade documental (vigente desde 2026-12-28).

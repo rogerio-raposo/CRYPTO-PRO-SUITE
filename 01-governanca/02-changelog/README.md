@@ -7,3 +7,9 @@ Registro formal de mudanças do CRYPTO PRO SUITE.
 - Aprovada a [Política operacional de credenciais de homologação](../CPS_POLITICA_OPERACIONAL_CREDENCIAIS_DE_HOMOLOGACAO.md).
 - Credenciais e segredos de teste permanecem no cofre autorizado durante o ciclo de homologação, inclusive entre tentativas FAIL/HOLD, sem remoção/revogação a cada execução; encerramento após sucesso ou abandono/cancelamento, com tratamento excepcional de expiração, comprometimento ou mudança material de risco.
 - Aplicação imediata ao Asset PRO / Neon HOM04; sem alteração de gates, Design Freeze, Execution Freeze, segregação experimental ou autorização de dados reais.
+
+## 2026-12-28 — Governança operacional (sem alteração de versão formal)
+
+- Aprovada a [Política de Autonomia Operacional e Autoridade Documental](../CPS_POLITICA_AUTONOMIA_OPERACIONAL_E_AUTORIDADE_DOCUMENTAL.md): memória padrão enquanto necessária à autonomia, ferramentas diretas preferenciais, Cloud Browser para lacunas operacionais e intervenção humana proporcional, sem afastar autorizações e controles externos.
+- Laboratório comparativo encerrado quanto à decisão operacional; indisponibilidade de Cloud Browser observada na memória exclusiva, sem prova de causalidade exclusiva; documentação canônica prevalece sobre a memória conversacional.
+- Ponto técnico do Asset PRO preservado; OES não abrangido. Sem mudança de gates, Design Freeze, Execution Freeze ou dados.
