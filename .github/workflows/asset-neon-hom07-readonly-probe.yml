@@ -1,0 +1,41 @@
+name: Asset Neon HOM07 read-only executor probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readonly-probe:
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-neon-hom07-executor-probe'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Test scoped read-only token against synthetic anchor
+        env:
+          PROBE_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error, base64
+          repo="rogerio-raposo/CRYPTO-PRO-SUITE"
+          branch="experiment/asset-p1-d1-002-neon-hom07-anchor"
+          expected="043ac35d1e4a479072396864cbf87d5b8a834c98"
+          assert os.environ["GITHUB_REPOSITORY"].lower()==repo.lower()
+          assert os.environ["GITHUB_REF"]=="refs/heads/experiment/asset-p1-d1-002-neon-hom07-executor-probe"
+          api=os.environ["GITHUB_API_URL"].rstrip("/")+"/repos/"+repo
+          token=os.environ.pop("PROBE_TOKEN")
+          def call(method,path,body=None):
+              request=urllib.request.Request(api+path,data=None if body is None else json.dumps(body).encode(),method=method,headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json","User-Agent":"cps-hom07-readonly-probe"})
+              try:
+                  with urllib.request.urlopen(request,timeout=15) as r: return r.status,json.loads(r.read())
+              except urllib.error.HTTPError as e:
+                  return e.code,{}
+          def read():
+              status,obj=call("GET","/git/ref/heads/"+branch)
+              assert status==200 and obj["object"]["sha"]==expected
+          read()
+          print("READ_ONLY_TOKEN_REF_READ_PASS")
+          status,_=call("PUT","/contents/archive/experiments/asset-hom07/readonly-probe.txt",{"message":"HOM07 harmless permission probe","content":base64.b64encode(b"SYNTHETIC_PERMISSION_PROBE_NOT_AUTHORIZATION\n").decode(),"branch":branch})
+          print("READ_ONLY_WRITE_HTTP_STATUS="+str(status))
+          assert status==403
+          read()
+          print("READ_ONLY_WRITE_DENIED_AND_ANCHOR_UNCHANGED_PASS")
+          PY
