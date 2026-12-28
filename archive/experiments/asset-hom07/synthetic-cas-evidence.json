@@ -1,0 +1,117 @@
+{
+  "schema": "CPS_HOM07_SYNTHETIC_CAS_EVIDENCE_V1",
+  "scope": "SYNTHETIC_ONLY_NOT_AUTHORIZATION",
+  "public_key": "1f46f0fe7b5f0b87324d118ef7edf0a7508b420cc78349cdb4e8abe6ffa41334",
+  "seed": {
+    "commit": "d34bc82340e759929f4a1535fb48a7fce09b89fd",
+    "head": "913a7851555cafd1b3c6702edf4fec46990d20648aaa567a17da8c0ec61f4005",
+    "receipt": {
+      "body": {
+        "authorization": false,
+        "epoch": "CPS-HOM06-SYNTHETIC-20261228",
+        "mode": "SYNTHETIC_ONLY",
+        "previous_head": "60dc8c0c51e05f21ba100114fbc43f969b5b515323600945cc5b968fbdc318a6",
+        "purpose": "ATTESTATION_NOT_GRANT",
+        "run_id": "52336379037",
+        "sequence": 1
+      },
+      "signature": "f3ef01010963d2fb35ae660742fc9ad1af0b5520afb2a1534b06adf1e459e28e5595960811088d033a20488da0623909bc3809ae08a6104ec3c8588d798ced01"
+    }
+  },
+  "candidates": {
+    "a": {
+      "commit": "043ac35d1e4a479072396864cbf87d5b8a834c98",
+      "head": "f804c9560df8b40b0bd35ee7396d1539a166a169bef08a9a35bf971021c40281",
+      "receipt": {
+        "body": {
+          "authorization": false,
+          "epoch": "CPS-HOM06-SYNTHETIC-20261228",
+          "mode": "SYNTHETIC_ONLY",
+          "previous_head": "913a7851555cafd1b3c6702edf4fec46990d20648aaa567a17da8c0ec61f4005",
+          "purpose": "ATTESTATION_NOT_GRANT",
+          "run_id": "52336561196",
+          "sequence": 2
+        },
+        "signature": "5f8ddf89ff1af0d0a37226a0386c4db03e4bad3f04d3471be7c2e94c52bc753ce5fbef8be278f47248c1d5ecc0e3052c5cdabd8c918070ad62594574168b0300"
+      }
+    },
+    "b": {
+      "commit": "2cae88c6167aabc54196d276d491955b62f74da0",
+      "head": "e0c8f51d0859cf0d6958761e00ae87d408558f7f3531a18ab82bac4ba52c25f0",
+      "receipt": {
+        "body": {
+          "authorization": false,
+          "epoch": "CPS-HOM06-SYNTHETIC-20261228",
+          "mode": "SYNTHETIC_ONLY",
+          "previous_head": "913a7851555cafd1b3c6702edf4fec46990d20648aaa567a17da8c0ec61f4005",
+          "purpose": "ATTESTATION_NOT_GRANT",
+          "run_id": "52337387223",
+          "sequence": 2
+        },
+        "signature": "479c98999bc5b4accc595695de05df8fb7294d6e26772e397531d4c41c6f079c38405733a239d7c38f6702a0c7e9fcaaf11c5aa9c606fcce08e22ea6990c830c"
+      }
+    }
+  },
+  "independent_signature_validation": "PASS",
+  "cas": {
+    "target": "experiment/asset-p1-d1-002-neon-hom07-anchor",
+    "winner": "a",
+    "concurrent_results": [
+      {
+        "k": "a",
+        "response": {
+          "success": true
+        },
+        "error": false
+      },
+      {
+        "k": "b",
+        "response": {
+          "error": "Action failed",
+          "error_code": "UNKNOWN"
+        },
+        "error": true
+      }
+    ],
+    "negative_results": [
+      {
+        "label": "stale",
+        "error": true,
+        "result": {
+          "error": "Action failed",
+          "error_code": "UNKNOWN"
+        }
+      },
+      {
+        "label": "rollback",
+        "error": true,
+        "result": {
+          "error": "Action failed",
+          "error_code": "UNKNOWN"
+        }
+      },
+      {
+        "label": "loser_with_current_lease",
+        "error": true,
+        "result": {
+          "error": "Action failed",
+          "error_code": "UNKNOWN"
+        }
+      }
+    ],
+    "final_exact": true
+  },
+  "read_only_probe": {
+    "run": 52337768456,
+    "job": 161872947156,
+    "read": "PASS",
+    "write_http_status": 403,
+    "final_anchor_unchanged": true
+  },
+  "limitations": [
+    "Connector identity acted as publisher, not a separately scoped publisher service credential",
+    "Executor probe used ephemeral contents:read token, not real executor identity",
+    "No branch protection or admin resistance demonstrated",
+    "No SQL ledger writes or grants"
+  ]
+}
