@@ -1,0 +1,80 @@
+name: Asset Neon HOM06 synthetic persistent signer
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Synthetic sequence stage
+        required: true
+        type: choice
+        options:
+          - '1'
+          - '2'
+      previous_receipt:
+        description: Public canonical stage 1 receipt (empty for stage 1)
+        required: false
+        type: string
+permissions: {}
+jobs:
+  synthetic-attestation:
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-neon-hom06-authority'
+    runs-on: ubuntu-24.04
+    environment: cps-neon-hom06-authority
+    timeout-minutes: 3
+    steps:
+      - name: Sign non-authorizing synthetic receipt
+        env:
+          CPS_HOM06_SYNTHETIC_SIGNING_KEY: ${{ secrets.CPS_HOM06_SYNTHETIC_SIGNING_KEY }}
+          STAGE: ${{ inputs.stage }}
+          PREVIOUS_RECEIPT: ${{ inputs.previous_receipt }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess, tempfile
+          PUBLIC="1f46f0fe7b5f0b87324d118ef7edf0a7508b420cc78349cdb4e8abe6ffa41334"
+          EPOCH="CPS-HOM06-SYNTHETIC-20261228"
+          BRANCH="refs/heads/experiment/asset-p1-d1-002-neon-hom06-authority"
+          def require(ok): 
+              if not ok: raise SystemExit("SYNTHETIC_SIGNER_REJECT")
+          def canon(v): return json.dumps(v,sort_keys=True,separators=(",",":"),ensure_ascii=True,allow_nan=False).encode("ascii")
+          def head(v): return hashlib.sha256(canon(v)).hexdigest()
+          GENESIS=hashlib.sha256((EPOCH+"|GENESIS").encode()).hexdigest()
+          stage=os.environ["STAGE"]; prev=os.environ["PREVIOUS_RECEIPT"]
+          run=os.environ["GITHUB_RUN_ID"]
+          require(os.environ["GITHUB_REF"]==BRANCH and os.environ["GITHUB_RUN_ATTEMPT"]=="1" and stage in ("1","2") and run.isdecimal())
+          secret=os.environ.pop("CPS_HOM06_SYNTHETIC_SIGNING_KEY","")
+          require(re.fullmatch(r"302e020100300506032b657004220420[0-9a-f]{64}",secret) is not None)
+          def body(seq, prior, run_id):
+              return {"authorization":False,"epoch":EPOCH,"mode":"SYNTHETIC_ONLY","purpose":"ATTESTATION_NOT_GRANT","sequence":seq,"previous_head":prior,"run_id":run_id}
+          with tempfile.TemporaryDirectory() as tmp:
+              p=pathlib.Path(tmp); key=p/"key.der"; pub=p/"pub.der"; msg=p/"msg"; sig=p/"sig"
+              with os.fdopen(os.open(key, os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"wb") as f: f.write(bytes.fromhex(secret))
+              del secret
+              def openssl(*args): return subprocess.run(["openssl",*map(str,args)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False)
+              result=openssl("pkey","-inform","DER","-in",key,"-pubout","-outform","DER")
+              require(result.returncode==0 and result.stdout.hex()=="302a300506032b6570032100"+PUBLIC)
+              pub.write_bytes(result.stdout)
+              print("SYNTHETIC_SIGNER_KEY_MATCH_PASS")
+              def verify(receipt):
+                  require(set(receipt)=={"body","signature"} and isinstance(receipt["body"],dict) and isinstance(receipt["signature"],str) and re.fullmatch(r"[0-9a-f]{128}",receipt["signature"]) is not None)
+                  msg.write_bytes(canon(receipt["body"])); sig.write_bytes(bytes.fromhex(receipt["signature"]))
+                  require(openssl("pkeyutl","-verify","-pubin","-keyform","DER","-inkey",pub,"-rawin","-in",msg,"-sigfile",sig).returncode==0)
+              if stage=="1":
+                  require(prev==""); prior=GENESIS
+              else:
+                  require(0<len(prev)<2048)
+                  try: receipt=json.loads(prev)
+                  except (ValueError,TypeError): raise SystemExit("SYNTHETIC_SIGNER_REJECT")
+                  require(isinstance(receipt,dict) and canon(receipt).decode()==prev)
+                  verify(receipt)
+                  rid=receipt["body"].get("run_id")
+                  require(isinstance(rid,str) and rid.isdecimal() and rid!=run and canon(receipt["body"])==canon(body(1,GENESIS,rid)))
+                  prior=head(receipt)
+                  print("PREDECESSOR_VERIFIED_PASS")
+              payload=body(int(stage),prior,run)
+              msg.write_bytes(canon(payload))
+              require(openssl("pkeyutl","-sign","-keyform","DER","-inkey",key,"-rawin","-in",msg,"-out",sig).returncode==0)
+              out={"body":payload,"signature":sig.read_bytes().hex()}
+              verify(out)
+              print("SYNTHETIC_ATTESTATION="+canon(out).decode())
+              print("SYNTHETIC_HEAD="+head(out))
+              print("SYNTHETIC_SIGNER_PASS")
+          PY
