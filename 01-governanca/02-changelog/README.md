@@ -13,3 +13,8 @@ Registro formal de mudanças do CRYPTO PRO SUITE.
 - Aprovada a [Política de Autonomia Operacional e Autoridade Documental](../CPS_POLITICA_AUTONOMIA_OPERACIONAL_E_AUTORIDADE_DOCUMENTAL.md): memória padrão enquanto necessária à autonomia, ferramentas diretas preferenciais, Cloud Browser para lacunas operacionais e intervenção humana proporcional, sem afastar autorizações e controles externos.
 - Laboratório comparativo encerrado quanto à decisão operacional; indisponibilidade de Cloud Browser observada na memória exclusiva, sem prova de causalidade exclusiva; documentação canônica prevalece sobre a memória conversacional.
 - Ponto técnico do Asset PRO preservado; OES não abrangido. Sem mudança de gates, Design Freeze, Execution Freeze ou dados.
+
+## 2026-12-28 — Infraestrutura Neon Free (sem alteração de versão formal)
+
+- Aprovada a [Política de Infraestrutura Neon Free e Backup](../CPS_POLITICA_INFRAESTRUTURA_NEON_FREE_E_BACKUP.md): permanência no Free durante desenvolvimento, monitoramento de franquias, backup privado e recuperação testada, sem contratação ou upgrade implícito.
+- HOM09 desenho/preflight offline; destino externo novo sujeito à autorização. Nenhuma mudança de gates, dados reais ou OES.
