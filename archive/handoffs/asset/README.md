@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP43 — 2026-12-28**
+**CP44 — 2026-12-28**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP43.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP44.md`
 
 Checkpoint anterior:
 
-`CP42`
+`CP43`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -128,4 +128,6 @@ em **Modo Continuidade**.
 
 - **CP42 — 2026-12-28:** HOM04 roundtrip sintético AWS CLI v2 PASS; objeto confirmado pelo Neon, SHA-256 validado, segredo preservado conforme CP40; negativos cruzados, autoridade e demais controles pendentes. Gates e OES intactos.
 
-- **CP43 — 2026-12-28:** checkpoint vigente. Isolamento de leitura S3 DEV→Control PASS; segredo incorreto rejeitado; objeto anterior preservado; SQL direto/API de gestão e demais controles pendentes. Gates e OES intactos.
+- **CP43 — 2026-12-28:** Isolamento de leitura S3 DEV→Control PASS; segredo incorreto rejeitado; objeto anterior preservado; SQL direto/API de gestão e demais controles pendentes. Gates e OES intactos.
+
+- **CP44 — 2026-12-28:** checkpoint vigente. SQL direto com TLS e leitores mínimos PASS; negação cruzada bidirecional e senha inválida; API de gestão pendente sem chave Editor no executor, demais controles preservados. Gates e OES intactos.
