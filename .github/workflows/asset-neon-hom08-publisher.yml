@@ -1,0 +1,134 @@
+name: Asset Neon HOM08 dedicated ephemeral publisher
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  executor-readonly:
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-neon-hom08-publisher'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Negative control from executor-like identity
+        env:
+          JOB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error,base64,hashlib,pathlib,tempfile,subprocess
+          REPO="rogerio-raposo/CRYPTO-PRO-SUITE"
+          BRANCH="refs/heads/experiment/asset-p1-d1-002-neon-hom08-publisher"
+          TARGET="experiment/asset-p1-d1-002-neon-hom08-publisher-anchor"
+          SEED="d34bc82340e759929f4a1535fb48a7fce09b89fd"
+          A="043ac35d1e4a479072396864cbf87d5b8a834c98"
+          B="2cae88c6167aabc54196d276d491955b62f74da0"
+          PATH="archive/experiments/asset-hom07/synthetic-anchor.json"
+          assert os.environ["GITHUB_REPOSITORY"].lower()==REPO.lower() and os.environ["GITHUB_REF"]==BRANCH
+          api=os.environ["GITHUB_API_URL"].rstrip("/")+"/repos/"+REPO
+          token=os.environ.pop("JOB_TOKEN")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+           def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def call(method,path,body=None):
+           req=urllib.request.Request(api+path,data=None if body is None else json.dumps(body).encode(),method=method,headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json","User-Agent":"cps-hom08"})
+           try:
+            with opener.open(req,timeout=20) as r:return r.status,json.loads(r.read())
+           except urllib.error.HTTPError as err:return err.code,{}
+          def read():
+           status,obj=call("GET","/git/ref/heads/"+TARGET)
+           assert status==200
+           return obj["object"]["sha"]
+          assert read()==SEED
+          print("EXECUTOR_READ_PASS")
+          status,_=call("PUT","/contents/archive/experiments/asset-hom07/hom08-executor-probe.txt",{"message":"synthetic permission probe","content":base64.b64encode(b"SYNTHETIC_ONLY\n").decode(),"branch":TARGET})
+          print("EXECUTOR_WRITE_HTTP="+str(status))
+          assert status==403 and read()==SEED
+          print("EXECUTOR_WRITE_DENIED_PASS")
+          PY
+  publisher:
+    needs: executor-readonly
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-neon-hom08-publisher'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify and publish fixed synthetic signed successor
+        env:
+          JOB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error,base64,hashlib,pathlib,tempfile,subprocess
+          REPO="rogerio-raposo/CRYPTO-PRO-SUITE"
+          BRANCH="refs/heads/experiment/asset-p1-d1-002-neon-hom08-publisher"
+          TARGET="experiment/asset-p1-d1-002-neon-hom08-publisher-anchor"
+          SEED="d34bc82340e759929f4a1535fb48a7fce09b89fd"
+          A="043ac35d1e4a479072396864cbf87d5b8a834c98"
+          B="2cae88c6167aabc54196d276d491955b62f74da0"
+          PATH="archive/experiments/asset-hom07/synthetic-anchor.json"
+          assert os.environ["GITHUB_REPOSITORY"].lower()==REPO.lower() and os.environ["GITHUB_REF"]==BRANCH
+          api=os.environ["GITHUB_API_URL"].rstrip("/")+"/repos/"+REPO
+          token=os.environ.pop("JOB_TOKEN")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+           def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def call(method,path,body=None):
+           req=urllib.request.Request(api+path,data=None if body is None else json.dumps(body).encode(),method=method,headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json","User-Agent":"cps-hom08"})
+           try:
+            with opener.open(req,timeout=20) as r:return r.status,json.loads(r.read())
+           except urllib.error.HTTPError as err:return err.code,{}
+          def read():
+           status,obj=call("GET","/git/ref/heads/"+TARGET)
+           assert status==200
+           return obj["object"]["sha"]
+          PUBLIC="1f46f0fe7b5f0b87324d118ef7edf0a7508b420cc78349cdb4e8abe6ffa41334"
+          GENESIS="60dc8c0c51e05f21ba100114fbc43f969b5b515323600945cc5b968fbdc318a6"
+          SEED_HEAD="913a7851555cafd1b3c6702edf4fec46990d20648aaa567a17da8c0ec61f4005"
+          A_HEAD="f804c9560df8b40b0bd35ee7396d1539a166a169bef08a9a35bf971021c40281"
+          B_HEAD="e0c8f51d0859cf0d6958761e00ae87d408558f7f3531a18ab82bac4ba52c25f0"
+          def canon(x):return json.dumps(x,sort_keys=True,separators=(",",":"),ensure_ascii=True,allow_nan=False).encode()
+          def h(x):return hashlib.sha256(canon(x)).hexdigest()
+          def get_anchor(sha):
+           status,obj=call("GET","/contents/"+PATH+"?ref="+sha)
+           assert status==200 and obj["encoding"]=="base64"
+           return json.loads(base64.b64decode(obj["content"]))
+          def verify(r,seq,prior):
+           assert set(r)=={"body","signature"}
+           z=r["body"]; assert z["authorization"] is False and type(z["sequence"]) is int and z["run_id"].isdigit()
+           assert z=={"authorization":False,"epoch":"CPS-HOM06-SYNTHETIC-20261228","mode":"SYNTHETIC_ONLY","purpose":"ATTESTATION_NOT_GRANT","sequence":seq,"previous_head":prior,"run_id":z["run_id"]}
+           with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d);(p/"pub").write_bytes(bytes.fromhex("302a300506032b6570032100"+PUBLIC));(p/"msg").write_bytes(canon(z));(p/"sig").write_bytes(bytes.fromhex(r["signature"]))
+            assert subprocess.run(["openssl","pkeyutl","-verify","-pubin","-keyform","DER","-inkey",p/"pub","-rawin","-in",p/"msg","-sigfile",p/"sig"],capture_output=True).returncode==0
+           return h(r)
+          def validate_anchor(o,seq,expected):
+           assert set(o)=={"schema","scope","public_key","head","sequence","receipts"}
+           assert o["schema"]=="CPS_HOM07_SYNTHETIC_ANCHOR_V1" and o["scope"]=="SYNTHETIC_ONLY_NOT_AUTHORIZATION" and o["public_key"]==PUBLIC and o["sequence"]==seq and len(o["receipts"])==seq
+           prior=GENESIS; ids=set()
+           for n,r in enumerate(o["receipts"],1):
+            prior=verify(r,n,prior); rid=r["body"]["run_id"]; assert rid not in ids;ids.add(rid)
+           assert prior==expected==o["head"]
+          def validate_candidate(sha,expected):
+           status,obj=call("GET","/git/commits/"+sha)
+           assert status==200 and [p["sha"] for p in obj["parents"]]==[SEED]
+           status,obj=call("GET","/compare/"+SEED+"..."+sha)
+           assert status==200 and obj["ahead_by"]==1 and obj["behind_by"]==0 and [f["filename"] for f in obj["files"]]==[PATH]
+           cand=get_anchor(sha);validate_anchor(cand,2,expected)
+           assert cand["receipts"][0]==seed["receipts"][0]
+           return cand
+          assert read()==SEED
+          seed=get_anchor(SEED);validate_anchor(seed,1,SEED_HEAD)
+          a=validate_candidate(A,A_HEAD);b=validate_candidate(B,B_HEAD)
+          assert a["head"]!=b["head"]
+          print("PUBLISHER_SIGNED_CANDIDATES_AND_PARENT_PASS")
+          assert read()==SEED
+          status,_=call("PATCH","/git/refs/heads/"+TARGET,{"sha":A,"force":False})
+          print("PUBLISHER_WRITE_HTTP="+str(status))
+          assert status==200 and read()==A and get_anchor(A)==a
+          print("PUBLISHER_DEDICATED_JOB_WRITE_PASS")
+          def eligible(current,expected,sha):
+           return current==expected and sha in (A,B) and sha!=current
+          assert not eligible(read(),SEED,B)
+          assert not eligible(read(),A,SEED)
+          assert read()==A
+          print("PUBLISHER_STALE_AND_ROLLBACK_GUARDS_PASS")
+          PY
