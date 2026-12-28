@@ -2,7 +2,8 @@
   "mode": "SYNTHETIC_ONLY",
   "purpose": "Git ref CAS transport test; not operational authority",
   "source_commit": "796eaa897ca9223e4c9190b28663e42c40bcaec1",
-  "ledger_seq": 0,
-  "head": "fda385a36635deec017023e1ee7bc6a94399bf283f39be751c67b3f69e468d3d",
-  "public_key": "0eb92f46cf9641e579b095271ca8f9a65e7ba556df6424ab18a990dadf5bb097"
+  "ledger_seq": 3,
+  "head": "88ebae13bf573f91df138f7a584504b68bbe5a8c234c2e2905bff06304950f0e",
+  "public_key": "0eb92f46cf9641e579b095271ca8f9a65e7ba556df6424ab18a990dadf5bb097",
+  "previous_anchor_commit": "c08974ca2a3be509368a1381d6bd3651f249e6d8"
 }
