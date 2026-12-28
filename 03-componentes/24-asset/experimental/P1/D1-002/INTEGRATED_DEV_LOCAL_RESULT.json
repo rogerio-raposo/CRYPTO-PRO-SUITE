@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "authority_identity_mismatch": "REJECTED",
+    "completed_but_unpublished": "REJECTED",
+    "concurrent_claim_exactly_one": "PASS",
+    "consumed_grant_after_interruption": "REJECTED",
+    "consumed_grant_replay_before_publication": "REJECTED",
+    "expired_completion": "REJECTED",
+    "external_head_mismatch": "REJECTED",
+    "formal_dev_hard_disabled": "REJECTED",
+    "formal_https_hard_disabled": "REJECTED",
+    "holdout_before_transport": "REJECTED",
+    "lost_publication_ack_read_only_reconciliation": "PASS",
+    "modified_phase_before_transport": "REJECTED",
+    "nonfastforward": "REJECTED",
+    "pending_directory_reconcile": "REJECTED",
+    "reissue_after_completion": "REJECTED",
+    "replay_after_publication": "REJECTED",
+    "republish": "REJECTED",
+    "stale_cas": "REJECTED",
+    "tampered_object_before_publication": "REJECTED",
+    "terminal_missing_artifacts": "REJECTED",
+    "terminal_missing_artifacts_replay": "REJECTED",
+    "transport_interrupted_after_claim": "REJECTED",
+    "wrong_code_before_transport": "REJECTED"
+  },
+  "connected_role_isolation": "NOT_TESTED",
+  "formal_access": "DISABLED",
+  "market_requests": 0,
+  "negative_checks": 21,
+  "positive": {
+    "archive_count": 124,
+    "formal_access": "DISABLED",
+    "manifest_sha256": "bf058613584dfbb922590428b83597a7d6f67abac5de84df11af470f0fef1901",
+    "status": "DEV_SOURCE_REHEARSAL_VERIFIED"
+  },
+  "positive_fixture_requests": 248,
+  "source_identity": "edc027c97e0b12f79c7740a4f2fdd7c5c08bb29c8ba8b7d85b7555041365d765",
+  "status": "LOCAL_SYNTHETIC_INTEGRATION_PASS",
+  "total_transport_calls": 497
+}
