@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP44 — 2026-12-28**
+**CP45 — 2026-12-28**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP44.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP45.md`
 
 Checkpoint anterior:
 
-`CP43`
+`CP44`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -130,4 +130,6 @@ em **Modo Continuidade**.
 
 - **CP43 — 2026-12-28:** Isolamento de leitura S3 DEV→Control PASS; segredo incorreto rejeitado; objeto anterior preservado; SQL direto/API de gestão e demais controles pendentes. Gates e OES intactos.
 
-- **CP44 — 2026-12-28:** checkpoint vigente. SQL direto com TLS e leitores mínimos PASS; negação cruzada bidirecional e senha inválida; API de gestão pendente sem chave Editor no executor, demais controles preservados. Gates e OES intactos.
+- **CP44 — 2026-12-28:** SQL direto com TLS e leitores mínimos PASS; negação cruzada bidirecional e senha inválida; API de gestão pendente sem chave Editor no executor, demais controles preservados. Gates e OES intactos.
+
+- **CP45 — 2026-12-28:** checkpoint vigente. Verificador independente Ed25519 e referência externa PASS; sete contraprovas rejeitadas e CAS Git sintético sem força PASS no escopo observado. Assinatura persistente, proteção do escritor, backup e restantes controles pendentes; gates/OES intactos.
