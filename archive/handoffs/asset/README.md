@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP45 — 2026-12-28**
+**CP46 — 2026-12-28**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP45.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP46.md`
 
 Checkpoint anterior:
 
-`CP44`
+`CP45`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -132,4 +132,6 @@ em **Modo Continuidade**.
 
 - **CP44 — 2026-12-28:** SQL direto com TLS e leitores mínimos PASS; negação cruzada bidirecional e senha inválida; API de gestão pendente sem chave Editor no executor, demais controles preservados. Gates e OES intactos.
 
-- **CP45 — 2026-12-28:** checkpoint vigente. Verificador independente Ed25519 e referência externa PASS; sete contraprovas rejeitadas e CAS Git sintético sem força PASS no escopo observado. Assinatura persistente, proteção do escritor, backup e restantes controles pendentes; gates/OES intactos.
+- **CP45 — 2026-12-28:** Verificador independente Ed25519 e referência externa PASS; sete contraprovas rejeitadas e CAS Git sintético sem força PASS no escopo observado. Assinatura persistente, proteção do escritor, backup e restantes controles pendentes; gates/OES intactos.
+
+- **CP46 — 2026-12-28:** checkpoint vigente. Autoridade Ed25519 persistente sintética segregada, dois runs e verificação independente PASS; controle de publicação exclusivo/CAS integrado, risco admin e backup pendentes. Nenhum grant real, gates/OES intactos.
