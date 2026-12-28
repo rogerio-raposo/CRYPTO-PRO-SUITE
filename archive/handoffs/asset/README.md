@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP47 — 2026-12-28**
+**CP48 — 2026-12-28**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP47.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP48.md`
 
 Checkpoint anterior:
 
-`CP46`
+`CP47`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -136,4 +136,6 @@ em **Modo Continuidade**.
 
 - **CP46 — 2026-12-28:** Autoridade Ed25519 persistente sintética segregada, dois runs e verificação independente PASS; controle de publicação exclusivo/CAS integrado, risco admin e backup pendentes. Nenhum grant real, gates/OES intactos.
 
-- **CP47 — 2026-12-28:** checkpoint vigente. CAS de sucessores válidos assinados e negativa de escrita token somente leitura PASS; escritor operacional dedicado, proteção force/delete/admin e recuperação pendentes. Gates/OES intactos.
+- **CP47 — 2026-12-28:** CAS de sucessores válidos assinados e negativa de escrita token somente leitura PASS; escritor operacional dedicado, proteção force/delete/admin e recuperação pendentes. Gates/OES intactos.
+
+- **CP48 — 2026-12-28:** checkpoint vigente. Publicador efêmero dedicado e executor read-only em jobs distintos PASS (HTTP 200/403), sem novos segredos; escopo repo-wide e risco admin explícitos. Backup/recuperação e decisão proporcional dos controles pendentes; gates/OES intactos.
