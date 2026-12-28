@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP49 — 2026-12-28**
+**CP50 — 2026-12-28**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP49.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP50.md`
 
 Checkpoint anterior:
 
-`CP48`
+`CP49`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -140,4 +140,6 @@ em **Modo Continuidade**.
 
 - **CP48 — 2026-12-28:** Publicador efêmero dedicado e executor read-only em jobs distintos PASS (HTTP 200/403), sem novos segredos; escopo repo-wide e risco admin explícitos. Backup/recuperação e decisão proporcional dos controles pendentes; gates/OES intactos.
 
-- **CP49 — 2026-12-28:** checkpoint vigente. Política Neon Free aprovada, HOM09 desenho e preflight sintético offline PASS, destino privado proposto ainda não provisionado; dump/restore conectado e autorização de novo recurso pendentes. Gates/OES intactos.
+- **CP49 — 2026-12-28:** Política Neon Free aprovada, HOM09 desenho e preflight sintético offline PASS, destino privado proposto ainda não provisionado; dump/restore conectado e autorização de novo recurso pendentes. Gates/OES intactos.
+
+- **CP50 — 2026-12-28:** checkpoint vigente. Destino privado autorizado criado, cotas e orçamento verificados, recuperação PostgreSQL local e pacote privado PASS; origem Neon conectada pendente e credenciais dedicadas a autorizar. Gates/OES intactos.
