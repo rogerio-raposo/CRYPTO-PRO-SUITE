@@ -1,0 +1,129 @@
+name: Asset Neon HOM05 independent ledger verifier
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ledger-verification:
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-neon-hom05-verifier'
+    runs-on: ubuntu-24.04
+    environment: cps-neon-hom05-verifier
+    timeout-minutes: 4
+    steps:
+      - name: Verify synthetic live ledger against independent pinned anchor
+        env:
+          CPS_HOM05_VERIFIER_DSN: ${{ secrets.CPS_HOM05_VERIFIER_DSN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil, subprocess, tempfile, urllib.parse, time, copy
+          BRANCH="refs/heads/experiment/asset-p1-d1-002-neon-hom05-verifier"
+          ANCHOR_COMMIT="796eaa897ca9223e4c9190b28663e42c40bcaec1"
+          GENESIS="fda385a36635deec017023e1ee7bc6a94399bf283f39be751c67b3f69e468d3d"
+          PUBLIC="0eb92f46cf9641e579b095271ca8f9a65e7ba556df6424ab18a990dadf5bb097"
+          HEAD="88ebae13bf573f91df138f7a584504b68bbe5a8c234c2e2905bff06304950f0e"
+          SEQ=3
+          HOST_HASH="dffc0f13ccf0b39c2aa6d140165cf8452d9d0171623964a737fe6158f3215857"
+          ROLE="cps_hom5_ledger_verifier"
+          FIELDS={"experiment","mode","phase","seq","previous_head","run_id","action","expires_epoch","manifest_sha256"}
+          class Rejected(ValueError): pass
+          def need(v,label):
+              if not v: raise Rejected(label)
+          def canon(v):
+              return json.dumps(v,sort_keys=True,separators=(",",":"),ensure_ascii=True,allow_nan=False)+"\n"
+          def sha(x): return hashlib.sha256(x.encode()).hexdigest()
+          def sig_check(openssl,root,pub,body,sig):
+              need(re.fullmatch("[0-9a-f]{64}",pub) and re.fullmatch("[0-9a-f]{128}",sig),"SIGNATURE_FORMAT")
+              (root/"key.der").write_bytes(bytes.fromhex("302a300506032b6570032100"+pub))
+              (root/"body.bin").write_bytes(canon(body).encode())
+              (root/"signature.bin").write_bytes(bytes.fromhex(sig))
+              r=subprocess.run([openssl,"pkeyutl","-verify","-pubin","-keyform","DER","-inkey",str(root/"key.der"),"-rawin","-in",str(root/"body.bin"),"-sigfile",str(root/"signature.bin")],capture_output=True,timeout=5)
+              need(r.returncode==0,"SIGNATURE_REJECTED")
+          def verify(data,openssl,root,pub=PUBLIC,expected=HEAD,expected_seq=SEQ):
+              need(data["cursor"]=={"seq":expected_seq,"head":expected},"EXTERNAL_ANCHOR_MISMATCH")
+              rows=data["journal"]
+              need(isinstance(rows,list) and len(rows)==expected_seq,"LENGTH_MISMATCH")
+              head=GENESIS
+              states={}
+              for seq,row in enumerate(rows,1):
+                  raw=row["raw_envelope"]; env=json.loads(raw)
+                  need(set(env)=={"body","signature"} and canon(env)==raw,"CANONICAL_ENVELOPE")
+                  b=env["body"]
+                  need(set(b)==FIELDS,"FIELD_MISMATCH")
+                  sig_check(openssl,root,pub,b,env["signature"])
+                  need(b["experiment"]=="ASSET-P1-D1-002" and b["mode"]=="SYNTHETIC_ONLY" and b["phase"]=="DEV","SCOPE")
+                  need(type(b["seq"]) is int and b["seq"]==seq and b["previous_head"]==head,"CHAIN_SEQUENCE")
+                  need(row["seq"]==seq and row["previous_head"]==head and row["head"]==sha(raw) and row["run_id"]==b["run_id"] and row["action"]==b["action"],"STORED_EVENT_MISMATCH")
+                  run,act,expiry,m=b["run_id"],b["action"],b["expires_epoch"],b["manifest_sha256"]
+                  need(isinstance(run,str) and re.fullmatch(r"HOM3-[A-Z0-9-]+",run) and type(expiry) is int and expiry>0,"IDENTITY")
+                  if act=="ISSUE":
+                      need(run not in states and m is None,"ISSUE_STATE"); states[run]=("READY",expiry,None)
+                  elif act=="CLAIM":
+                      need(states.get(run)==("READY",expiry,None) and m is None,"CLAIM_STATE");states[run]=("CLAIMED",expiry,None)
+                  elif act=="COMPLETE":
+                      need(states.get(run)==("CLAIMED",expiry,None) and isinstance(m,str) and re.fullmatch("[0-9a-f]{64}",m),"COMPLETE_STATE");states[run]=("COMPLETE",expiry,m)
+                  else: raise Rejected("ACTION")
+                  head=sha(raw)
+              need(head==expected,"TERMINAL_HEAD_MISMATCH")
+              actual={r["run_id"]:(r["state"],r["expires_epoch"],r["manifest_sha"]) for r in data["runs"]}
+              need(len(actual)==len(data["runs"]) and actual==states,"RUN_STATE_MISMATCH")
+              return states
+          def check_negatives(data,openssl,root):
+              def denied(label,x,**kwargs):
+                  try: verify(x,openssl,root,**kwargs)
+                  except Rejected: print(label+"_REJECTED")
+                  else: raise Rejected(label+"_ACCEPTED")
+              x=copy.deepcopy(data);x["journal"]=x["journal"][:-1];x["cursor"]={"seq":2,"head":x["journal"][-1]["head"]}
+              denied("STALE_CURSOR_TRUNCATION",x)
+              x=copy.deepcopy(data);x["journal"][0],x["journal"][1]=x["journal"][1],x["journal"][0]
+              denied("REORDER",x)
+              x=copy.deepcopy(data);env=json.loads(x["journal"][0]["raw_envelope"]);env["body"]["phase"]="VAL";x["journal"][0]["raw_envelope"]=canon(env);x["journal"][0]["head"]=sha(canon(env))
+              denied("TAMPER_REHASH",x)
+              x=copy.deepcopy(data);x["journal"].append(x["journal"][-1])
+              denied("REPLAY",x)
+              denied("WRONG_PUBLIC_KEY",data,pub="00"*32)
+              denied("WRONG_EXTERNAL_HEAD",data,expected="00"*32)
+              x=copy.deepcopy(data);x["runs"][0]["state"]="READY"
+              denied("RUN_STATE_ROLLBACK",x)
+          SQL="""SELECT json_build_object(
+          'cursor',(SELECT json_build_object('seq',seq,'head',head) FROM cps_hom3.cursor WHERE singleton),
+          'journal',(SELECT json_agg(row_to_json(j) ORDER BY j.seq) FROM cps_hom3.journal j),
+          'runs',(SELECT json_agg(row_to_json(r) ORDER BY r.run_id) FROM cps_hom3.runs r),
+          'profile',json_build_object('user',current_user,'session',session_user,
+          'least', (SELECT NOT (rolsuper OR rolcreaterole OR rolcreatedb OR rolbypassrls OR pg_has_role(rolname,'neon_superuser','member')) FROM pg_roles WHERE rolname=current_user),
+          'mutate',has_table_privilege(current_user,'cps_hom3.journal','INSERT,UPDATE,DELETE,TRUNCATE') OR has_table_privilege(current_user,'cps_hom3.cursor','INSERT,UPDATE,DELETE,TRUNCATE') OR has_table_privilege(current_user,'cps_hom3.runs','INSERT,UPDATE,DELETE,TRUNCATE'),
+          'append',has_function_privilege(current_user,'cps_hom3.append_event(text,text)','EXECUTE'),
+          'issuer',pg_has_role(current_user,'cps_hom_issuer','member')))"""
+          def main():
+              need(os.environ.get("GITHUB_REF")==BRANCH,"REF_MISMATCH")
+              need(not os.environ.get("CPS_HOM04_STORAGE_CONFIG") and not os.environ.get("CPS_HOM04_SQL_CONFIG"),"EXECUTOR_CREDENTIAL_PRESENT")
+              u=urllib.parse.urlsplit(os.environ.pop("CPS_HOM05_VERIFIER_DSN",""))
+              host=u.hostname or ""
+              need(u.scheme in ("postgres","postgresql") and sha(host)==HOST_HASH and u.port in (None,5432) and u.path=="/cps_asset" and urllib.parse.unquote(u.username or "")==ROLE and not u.fragment,"DSN_SCOPE")
+              pw=urllib.parse.unquote(u.password or "")
+              need(len(pw)>=10,"PASSWORD_INVALID")
+              openssl=shutil.which("openssl");psql=shutil.which("psql")
+              need(openssl and psql,"CLIENT_UNAVAILABLE")
+              with tempfile.TemporaryDirectory() as td:
+                  root=pathlib.Path(td);ca="/etc/ssl/certs/ca-certificates.crt"
+                  need(pathlib.Path(ca).is_file(),"CA_UNAVAILABLE")
+                  env={"PATH":os.environ.get("PATH","/usr/bin:/bin"),"HOME":td,"LANG":"C.UTF-8","PGHOST":host,"PGPORT":"5432","PGDATABASE":"cps_asset","PGUSER":ROLE,"PGPASSWORD":pw,"PGSSLMODE":"verify-full","PGSSLROOTCERT":ca,"PGCHANNELBINDING":"require","PGCONNECT_TIMEOUT":"10","PGOPTIONS":"-c default_transaction_read_only=on -c statement_timeout=10000"}
+                  r=subprocess.run([psql,"-X","-w","-qAt","-v","ON_ERROR_STOP=1","-c",SQL],env=env,capture_output=True,timeout=25)
+                  need(r.returncode==0 and len(r.stdout)<65536,"LEDGER_READ_FAILED")
+                  data=json.loads(r.stdout)
+                  need(data["profile"]=={"user":ROLE,"session":ROLE,"least":True,"mutate":False,"append":False,"issuer":False},"VERIFIER_PRIVILEGE_MISMATCH")
+                  print("INDEPENDENT_READ_ONLY_PROFILE_PASS")
+                  states=verify(data,openssl,root)
+                  print("LIVE_ED25519_CHAIN_PASS")
+                  print("PINNED_EXTERNAL_HEAD_PASS")
+                  need(all(s[0]=="COMPLETE" and s[1]<int(time.time()) for s in states.values()),"HISTORICAL_SCOPE_MISMATCH")
+                  print("HISTORICAL_EXPIRED_NO_AUTHORIZATION_PASS")
+                  check_negatives(data,openssl,root)
+              print("INDEPENDENT_LEDGER_VERIFICATION_PASS")
+          if __name__=="__main__":
+              try: main()
+              except Rejected as e:
+                  msg=str(e);print(msg if re.fullmatch("[A-Z0-9_]+",msg) else "VERIFIER_FAILURE")
+                  raise SystemExit(1)
+              except Exception:
+                  print("VERIFIER_FAILURE_NO_DETAILS")
+                  raise SystemExit(1)
+          PY
