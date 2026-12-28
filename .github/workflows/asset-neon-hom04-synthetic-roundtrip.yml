@@ -5,112 +5,158 @@ permissions: {}
 jobs:
   synthetic-roundtrip:
     if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-neon-hom04-runner'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: cps-neon-hom04-synthetic
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
-      - name: Synthetic private storage roundtrip
+      - name: Synthetic private storage roundtrip using AWS CLI
         env:
           CPS_HOM04_STORAGE_CONFIG: ${{ secrets.CPS_HOM04_STORAGE_CONFIG }}
         run: |
           python3 - <<'PY'
-          import datetime, hashlib, hmac, json, os, re, ssl, urllib.error, urllib.parse, urllib.request
+          import hashlib, json, os, re, shutil, subprocess, tempfile, pathlib, urllib.parse
           
           ENDPOINT_HASH = "710222554ea0e0f97c50589f6bb336ebce42b2e0ec5b3b49c1558a3fd202bdfc"
           REGION = "us-east-1"
-          PAYLOAD = b"CPS ASSET PRO HOM04: SYNTHETIC_ONLY; NO MARKET DATA\n"
+          BUCKET = "dev-homologation"
           BRANCH = "refs/heads/experiment/asset-p1-d1-002-neon-hom04-runner"
-          def check(ok, label):
+          PAYLOAD = b"CPS ASSET PRO HOM04: SYNTHETIC_ONLY; NO MARKET DATA\n"
+          ERRORS = {"AccessDenied", "InvalidAccessKeyId", "SignatureDoesNotMatch", "ExpiredToken",
+                    "InvalidToken", "AuthorizationHeaderMalformed", "InvalidRequest", "InvalidURI",
+                    "NoSuchBucket", "NoSuchKey", "NotFound", "Forbidden", "Unauthorized",
+                    "PreconditionFailed", "ConditionalRequestConflict", "NotImplemented",
+                    "SPENDING_LIMIT_EXCEEDED", "RequestTimeTooSkewed", "SlowDown", "ServiceUnavailable",
+                    "InternalError", "InvalidArgument", "BadRequest", "400", "401", "403", "404",
+                    "409", "412", "429", "500", "501", "503"}
+          def require(ok, label):
               if not ok:
                   raise RuntimeError(label)
-          def sha(data):
-              return hashlib.sha256(data).hexdigest()
-          def sign(key, data):
-              return hmac.new(key, data.encode(), hashlib.sha256).digest()
+          def sha(v):
+              return hashlib.sha256(v).hexdigest()
+          def classify(stderr):
+              match = re.search(rb"An error occurred \(([^)\r\n]{1,80})\)", stderr)
+              if match:
+                  code = match.group(1).decode("ascii", "ignore")
+                  if code in ERRORS:
+                      return code
+              if b"Could not connect to the endpoint URL" in stderr:
+                  return "ENDPOINT_CONNECTION_FAILURE"
+              if b"SSL validation failed" in stderr:
+                  return "TLS_FAILURE"
+              if b"Unknown options" in stderr:
+                  return "CLI_OPTION_UNSUPPORTED"
+              return "UNCLASSIFIED"
           def config(raw):
-              value = json.loads(raw)
-              check(set(value) == {"endpoint", "access_key", "secret_key"}, "CONFIG_FIELDS")
-              ep = value["endpoint"].rstrip("/")
+              v = json.loads(raw)
+              require(isinstance(v, dict) and set(v) == {"endpoint", "access_key", "secret_key"}, "CONFIG_FIELDS")
+              require(all(isinstance(v[k], str) for k in v), "CONFIG_TYPES")
+              ep = v["endpoint"].rstrip("/")
               u = urllib.parse.urlsplit(ep)
-              check(sha(ep.encode()) == ENDPOINT_HASH and u.scheme == "https" and not u.path and not u.query and not u.fragment and not u.username and u.hostname and u.hostname.endswith(".storage.c-17.us-east-1.aws.neon.tech"), "ENDPOINT_MISMATCH")
-              for field in ("access_key", "secret_key"):
-                  check(isinstance(value[field], str) and 16 <= len(value[field]) <= 256 and all(33 <= ord(c) <= 126 for c in value[field]), "CREDENTIAL_FORMAT")
-              return ep, value["access_key"], value["secret_key"]
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args, **kwargs):
-                  return None
-          def request(ep, key, secret, method, path, payload=b"", anonymous=False):
-              host = urllib.parse.urlsplit(ep).netloc
-              headers = {}
-              if not anonymous:
-                  now = datetime.datetime.now(datetime.timezone.utc)
-                  stamp, day = now.strftime("%Y%m%dT%H%M%SZ"), now.strftime("%Y%m%d")
-                  digest = sha(payload)
-                  names = "host;x-amz-content-sha256;x-amz-date"
-                  canon = f"host:{host}\nx-amz-content-sha256:{digest}\nx-amz-date:{stamp}\n"
-                  canonical = "\n".join((method, path, "", canon, names, digest))
-                  scope = f"{day}/{REGION}/s3/aws4_request"
-                  message = "\n".join(("AWS4-HMAC-SHA256", stamp, scope, sha(canonical.encode())))
-                  derived = sign(sign(sign(sign(("AWS4" + secret).encode(), day), REGION), "s3"), "aws4_request")
-                  signature = sign(derived, message).hex()
-                  headers = {"Host": host, "X-Amz-Content-Sha256": digest, "X-Amz-Date": stamp, "Authorization": f"AWS4-HMAC-SHA256 Credential={key}/{scope}, SignedHeaders={names}, Signature={signature}"}
-              if method == "PUT":
-                  headers["Content-Type"] = "text/plain"
-              req = urllib.request.Request(ep + path, data=payload if method == "PUT" else None, headers=headers, method=method)
-              opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=ssl.create_default_context()), NoRedirect())
-              try:
-                  with opener.open(req, timeout=15) as res:
-                      return res.status, res.read(4097)
-              except urllib.error.HTTPError as error:
-                  return error.code, b""
-          def roundtrip(call):
-              status, _ = call("GET")
-              check(status == 404, f"PRECHECK_HTTP_{status}")
-              status, _ = call("PUT", PAYLOAD)
-              check(status in (200, 201, 204), f"PUT_HTTP_{status}")
-              status, body = call("GET")
-              check(status == 200 and body == PAYLOAD and sha(body) == sha(PAYLOAD), f"GET_OR_CHECKSUM_HTTP_{status}")
-              status, _ = call("GET", anonymous=True)
-              check(status in (401, 403, 404), f"ANONYMOUS_HTTP_{status}")
-              return sha(PAYLOAD)
+              require(sha(ep.encode()) == ENDPOINT_HASH and u.scheme == "https" and not u.path and not u.query and not u.fragment and not u.username and u.hostname and u.hostname.endswith(".storage.c-17.us-east-1.aws.neon.tech"), "ENDPOINT_MISMATCH")
+              require(re.fullmatch(r"nak_live_[0-9a-fA-F]{32}", v["access_key"]) is not None, "ACCESS_KEY_FORMAT")
+              require(re.fullmatch(r"nsk_live_[0-9a-fA-F]{64}", v["secret_key"]) is not None, "SECRET_KEY_FORMAT")
+              return ep, v["access_key"], v["secret_key"]
+          def ensure_absent(data):
+              require(isinstance(data, dict) and data.get("KeyCount") == 0 and data.get("IsTruncated") is False and not data.get("Contents") and not data.get("CommonPrefixes"), "PRECHECK_ABSENCE_NOT_PROVEN")
+          def roundtrip(call, key, src, dest):
+              code, out = call("list-objects-v2", ["--bucket", BUCKET, "--prefix", key, "--max-keys", "1", "--no-paginate"])
+              require(code == "OK", "LIST_" + code)
+              ensure_absent(json.loads(out))
+              print("AUTHENTICATED_LIST_ABSENT_PASS")
+              args = ["--bucket", BUCKET, "--key", key]
+              code, _ = call("put-object", args + ["--body", str(src), "--content-type", "text/plain", "--if-none-match", "*"])
+              require(code == "OK", "PUT_" + code)
+              print("PUT_PASS")
+              code, _ = call("get-object", args + [str(dest)])
+              require(code == "OK", "GET_" + code)
+              require(dest.is_file() and dest.stat().st_size == len(PAYLOAD) and dest.read_bytes() == PAYLOAD, "CHECKSUM_MISMATCH")
+              print("GET_CHECKSUM_PASS; SHA256=" + sha(PAYLOAD))
+              denied = dest.with_name("anonymous.txt")
+              code, _ = call("get-object", args + [str(denied)], anonymous=True)
+              require(code in {"AccessDenied", "Forbidden", "Unauthorized", "NoSuchKey", "NotFound", "401", "403", "404"}, "ANONYMOUS_" + code)
+              require(not denied.exists() or denied.stat().st_size == 0, "ANONYMOUS_DATA_WRITTEN")
+              print("ANONYMOUS_DENIED_PASS")
           def selftest():
-              good = [(404,b""),(200,b""),(200,PAYLOAD),(403,b"")]
-              for seq, expected in [
-                  (good, True),
-                  ([(200,b"")], False),
-                  ([(404,b""),(403,b"")], False),
-                  (good[:2]+[(200,b"wrong")], False),
-                  (good[:3]+[(200,b"")], False)
-              ]:
-                  it = iter(seq)
+              require(classify(b"An error occurred (SignatureDoesNotMatch) when calling") == "SignatureDoesNotMatch", "SELFTEST_CLASSIFY")
+              require(classify(b"An error occurred (SENSITIVE_TOKEN) when calling") == "UNCLASSIFIED", "SELFTEST_REDACT")
+              ensure_absent({"KeyCount":0, "IsTruncated":False})
+              for bad in [{}, {"KeyCount":0}, {"KeyCount":1, "IsTruncated":False}, {"KeyCount":0,"IsTruncated":True}, {"KeyCount":0,"IsTruncated":False,"Contents":[{}]}]:
                   try:
-                      out = roundtrip(lambda *a,**k: next(it))
-                      passed = out == sha(PAYLOAD)
+                      ensure_absent(bad)
                   except RuntimeError:
-                      passed = False
-                  check(passed == expected, "SELFTEST_FAIL")
-              try:
-                  config('{"endpoint":"https://example.com","access_key":"1234567890123456","secret_key":"1234567890123456"}')
-              except RuntimeError:
-                  pass
-              else:
-                  raise RuntimeError("SELFTEST_ENDPOINT")
+                      pass
+                  else:
+                      raise RuntimeError("SELFTEST_ABSENCE")
+              with tempfile.TemporaryDirectory() as td:
+                  src, dest = pathlib.Path(td)/"src", pathlib.Path(td)/"out"
+                  src.write_bytes(PAYLOAD)
+                  def fake(op, args, anonymous=False):
+                      if op == "list-objects-v2":
+                          return "OK", b'{"KeyCount":0,"IsTruncated":false}'
+                      if op == "put-object":
+                          require("--if-none-match" in args, "SELFTEST_CONDITIONAL")
+                          return "OK", b"{}"
+                      if anonymous:
+                          return "AccessDenied", b""
+                      dest.write_bytes(PAYLOAD)
+                      return "OK", b"{}"
+                  import contextlib, io
+                  with contextlib.redirect_stdout(io.StringIO()):
+                      roundtrip(fake, "synthetic/hom04-mock.txt", src, dest)
+                  calls=[]
+                  def forbidden(op,args,anonymous=False):
+                      calls.append(op)
+                      return "AccessDenied", b""
+                  try:
+                      roundtrip(forbidden,"synthetic/hom04-mock.txt",src,dest)
+                  except RuntimeError as e:
+                      require(str(e)=="LIST_AccessDenied" and calls==["list-objects-v2"], "SELFTEST_ABORT")
+                  else:
+                      raise RuntimeError("SELFTEST_ABORT")
               print("OFFLINE_SELFTEST_PASS")
           def main():
               selftest()
-              check(os.environ.get("GITHUB_REF") == BRANCH, "REF_MISMATCH")
+              require(os.environ.get("GITHUB_REF") == BRANCH, "REF_MISMATCH")
               run_id = os.environ.get("GITHUB_RUN_ID", "")
-              check(re.fullmatch(r"[0-9]{1,20}", run_id) is not None, "RUN_ID_INVALID")
-              ep, key, secret = config(os.environ.pop("CPS_HOM04_STORAGE_CONFIG", ""))
-              path = "/dev-homologation/synthetic/hom04-roundtrip-" + run_id + ".txt"
-              digest = roundtrip(lambda method, payload=b"", anonymous=False: request(ep,key,secret,method,path,payload,anonymous))
-              print("SYNTHETIC_ROUNDTRIP_PASS; SHA256=" + digest + "; ANONYMOUS_DENIED")
+              attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+              require(re.fullmatch(r"[0-9]{1,20}", run_id) and re.fullmatch(r"[0-9]{1,8}",attempt), "RUN_ID_INVALID")
+              ep, access, secret = config(os.environ.pop("CPS_HOM04_STORAGE_CONFIG", ""))
+              aws = shutil.which("aws")
+              require(aws is not None, "AWS_CLI_UNAVAILABLE")
+              version = subprocess.run([aws,"--version"],capture_output=True,timeout=10)
+              require(version.returncode==0 and b"aws-cli/2." in version.stdout+version.stderr, "AWS_CLI_V2_REQUIRED")
+              print("AWS_CLI_V2_AVAILABLE")
+              key = f"synthetic/hom04-roundtrip-{run_id}-{attempt}.txt"
+              with tempfile.TemporaryDirectory() as td:
+                  root=pathlib.Path(td)
+                  cfg=root/"config"
+                  cfg.write_text("[default]\nregion = us-east-1\ns3 =\n    addressing_style = path\n    signature_version = s3v4\n    payload_signing_enabled = true\n")
+                  src, dest = root/"payload.txt",root/"download.txt"
+                  src.write_bytes(PAYLOAD)
+                  base = {"PATH":os.environ.get("PATH","/usr/bin:/bin"),"HOME":td,"LANG":"C.UTF-8","AWS_CONFIG_FILE":str(cfg),"AWS_SHARED_CREDENTIALS_FILE":str(root/"none"),"AWS_EC2_METADATA_DISABLED":"true","AWS_MAX_ATTEMPTS":"1","AWS_RETRY_MODE":"standard","AWS_PAGER":"","AWS_REQUEST_CHECKSUM_CALCULATION":"WHEN_REQUIRED","AWS_RESPONSE_CHECKSUM_VALIDATION":"WHEN_REQUIRED","AWS_CLI_AUTO_PROMPT":"off"}
+                  def call(op, args, anonymous=False):
+                      env=dict(base)
+                      if not anonymous:
+                          env.update(AWS_ACCESS_KEY_ID=access,AWS_SECRET_ACCESS_KEY=secret)
+                      cmd=[aws,"--endpoint-url",ep,"--region",REGION,"--output","json","--no-cli-pager","--no-cli-auto-prompt","--cli-connect-timeout","10","--cli-read-timeout","15"]
+                      if anonymous:
+                          cmd += ["--no-sign-request"]
+                      cmd += ["s3api",op]+args
+                      try:
+                          r=subprocess.run(cmd,env=env,capture_output=True,timeout=30)
+                      except subprocess.TimeoutExpired:
+                          return "CLI_TIMEOUT", b""
+                      if r.returncode:
+                          return classify(r.stderr), b""
+                      return "OK", r.stdout
+                  roundtrip(call,key,src,dest)
+              print("SYNTHETIC_ROUNDTRIP_PASS")
           if __name__ == "__main__":
               try:
                   main()
-              except RuntimeError as error:
-                  label = str(error)
-                  print(label if re.fullmatch(r"[A-Z0-9_]+", label) else "PROBE_FAILURE")
+              except RuntimeError as e:
+                  label=str(e)
+                  print(label if re.fullmatch(r"[A-Za-z0-9_]+",label) else "PROBE_FAILURE")
                   raise SystemExit(1)
               except Exception:
                   print("PROBE_FAILURE_NO_DETAILS")
