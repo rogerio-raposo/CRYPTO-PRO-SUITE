@@ -2,8 +2,8 @@
   "schema": "CPS_HOM07_SYNTHETIC_ANCHOR_V1",
   "scope": "SYNTHETIC_ONLY_NOT_AUTHORIZATION",
   "public_key": "1f46f0fe7b5f0b87324d118ef7edf0a7508b420cc78349cdb4e8abe6ffa41334",
-  "head": "913a7851555cafd1b3c6702edf4fec46990d20648aaa567a17da8c0ec61f4005",
-  "sequence": 1,
+  "head": "e0c8f51d0859cf0d6958761e00ae87d408558f7f3531a18ab82bac4ba52c25f0",
+  "sequence": 2,
   "receipts": [
     {
       "body": {
@@ -16,6 +16,18 @@
         "sequence": 1
       },
       "signature": "f3ef01010963d2fb35ae660742fc9ad1af0b5520afb2a1534b06adf1e459e28e5595960811088d033a20488da0623909bc3809ae08a6104ec3c8588d798ced01"
+    },
+    {
+      "body": {
+        "authorization": false,
+        "epoch": "CPS-HOM06-SYNTHETIC-20261228",
+        "mode": "SYNTHETIC_ONLY",
+        "previous_head": "913a7851555cafd1b3c6702edf4fec46990d20648aaa567a17da8c0ec61f4005",
+        "purpose": "ATTESTATION_NOT_GRANT",
+        "run_id": "52337387223",
+        "sequence": 2
+      },
+      "signature": "479c98999bc5b4accc595695de05df8fb7294d6e26772e397531d4c41c6f079c38405733a239d7c38f6702a0c7e9fcaaf11c5aa9c606fcce08e22ea6990c830c"
     }
   ]
 }
