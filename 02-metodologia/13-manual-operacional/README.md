@@ -9,3 +9,7 @@ A gestão de credenciais em homologações deve seguir a [Política operacional 
 ## Autonomia operacional e autoridade documental
 
 Aplicar a [Política de Autonomia Operacional e Autoridade Documental](../../01-governanca/CPS_POLITICA_AUTONOMIA_OPERACIONAL_E_AUTORIDADE_DOCUMENTAL.md): memória padrão enquanto necessária, conectores/APIs preferenciais, Cloud Browser para lacunas operacionais, Codex e ambiente de execução conforme escopo, intervenção humana somente quando necessária e prevalência da documentação canônica. Manter os mecanismos de continuidade e autorizações existentes.
+
+## Infraestrutura Neon Free e recuperação
+
+Aplicar a [Política de Infraestrutura Neon Free e Backup](../../01-governanca/CPS_POLITICA_INFRAESTRUTURA_NEON_FREE_E_BACKUP.md): conferir franquias efetivas antes da execução, manter backup privado independente do Neon, verificar recuperação isolada, preservar snapshots e interromper se houver risco de custo não autorizado. Não alterar gates ou provisionar novo recurso sem aprovação.
