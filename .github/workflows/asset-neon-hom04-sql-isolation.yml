@@ -1,0 +1,105 @@
+name: Asset Neon HOM04 SQL direct isolation
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  sql-isolation:
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-neon-hom04-runner'
+    runs-on: ubuntu-24.04
+    environment: cps-neon-hom04-synthetic
+    timeout-minutes: 5
+    steps:
+      - name: Direct read-only PostgreSQL credential isolation
+        env:
+          CPS_HOM04_SQL_CONFIG: ${{ secrets.CPS_HOM04_SQL_CONFIG }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil, subprocess, tempfile, urllib.parse, contextlib, io
+          BRANCH="refs/heads/experiment/asset-p1-d1-002-neon-hom04-runner"
+          HOSTS={"dev":"1a52288c304409d3c9766e513574c9671ab66e9cc74b340c693420cc35c7b012","control":"dffc0f13ccf0b39c2aa6d140165cf8452d9d0171623964a737fe6158f3215857"}
+          ROLES={"dev":"cps_hom4_dev_reader","control":"cps_hom4_control_reader"}
+          QUERIES={"dev":"SELECT current_user,session_user, (SELECT NOT (rolsuper OR rolcreaterole OR rolcreatedb OR rolbypassrls) FROM pg_roles WHERE rolname=current_user), NOT pg_has_role(current_user,'neon_superuser','member'), has_table_privilege(current_user, 'cps_hom.candles','SELECT'), NOT has_table_privilege(current_user,'cps_hom.candles','INSERT'), (SELECT count(*) FROM cps_hom.candles)","control":"SELECT current_user,session_user,(SELECT NOT (rolsuper OR rolcreaterole OR rolcreatedb OR rolbypassrls) FROM pg_roles WHERE rolname=current_user),NOT pg_has_role(current_user,'neon_superuser','member'), has_schema_privilege(current_user,'cps_hom_login','USAGE'),NOT has_schema_privilege(current_user,'cps_hom3','USAGE'), NOT has_table_privilege(current_user,(SELECT c.oid FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='cps_hom3' AND c.relname='cursor'),'SELECT')"}
+          EXPECTED={"dev":"cps_hom4_dev_reader|cps_hom4_dev_reader|t|t|t|t|5","control":"cps_hom4_control_reader|cps_hom4_control_reader|t|t|t|t|t"}
+          def require(ok,label):
+              if not ok: raise RuntimeError(label)
+          def parse_config(raw):
+              data=json.loads(raw)
+              require(isinstance(data,dict) and set(data)==set(ROLES),"CONFIG_FIELDS")
+              out={}
+              for side in ROLES:
+                  u=urllib.parse.urlsplit(data[side])
+                  host=u.hostname or ""
+                  require(u.scheme in ("postgres","postgresql") and hashlib.sha256(host.encode()).hexdigest()==HOSTS[side] and u.port in (None,5432) and u.path=="/cps_asset" and not u.fragment,"HOST_OR_DATABASE_MISMATCH")
+                  require(urllib.parse.unquote(u.username or "")==ROLES[side],"ROLE_MISMATCH")
+                  pw=urllib.parse.unquote(u.password or "")
+                  require(len(pw)>=10 and not any(ord(x)<32 for x in pw),"PASSWORD_INVALID")
+                  out[side]=(host,ROLES[side],pw)
+              require(out["dev"][2]!=out["control"][2],"PASSWORDS_EQUAL")
+              return out
+          def classify(stderr):
+              s=stderr.lower()
+              if b"password authentication failed" in s or b"28p01" in s: return "AUTH_PASSWORD_DENIED"
+              if re.search(rb'role "[^"\r\n]+" does not exist',s): return "AUTH_ROLE_ABSENT"
+              if b"certificate" in s or b"ssl" in s or b"channel binding" in s: return "TLS_FAILURE"
+              if b"timeout" in s or b"timed out" in s: return "TIMEOUT"
+              return "UNCLASSIFIED"
+          def matrix(call):
+              for side in ("dev","control"):
+                  code,out=call(side,side,False,QUERIES[side])
+                  require(code=="OK" and out==EXPECTED[side],side.upper()+"_POSITIVE_"+code)
+                  print(side.upper()+"_DIRECT_PROFILE_PASS")
+              for source,target,wrong,label in [("dev","dev",True,"WRONG_PASSWORD"),("dev","control",False,"DEV_TO_CONTROL"),("control","dev",False,"CONTROL_TO_DEV")]:
+                  code,_=call(source,target,wrong,"SELECT 1")
+                  require(code in {"AUTH_PASSWORD_DENIED","AUTH_ROLE_ABSENT"},label+"_"+code)
+                  print(label+"_"+code)
+              for side in ("dev","control"):
+                  code,out=call(side,side,False,QUERIES[side])
+                  require(code=="OK" and out==EXPECTED[side],side.upper()+"_POSTCHECK_"+code)
+                  print(side.upper()+"_POSTCHECK_PASS")
+          def selftest():
+              def fake(source,target,wrong,sql):
+                  if wrong or source!=target: return "AUTH_PASSWORD_DENIED",""
+                  return "OK",EXPECTED[source]
+              with contextlib.redirect_stdout(io.StringIO()): matrix(fake)
+              for bad in ("OK","TIMEOUT","TLS_FAILURE","UNCLASSIFIED"):
+                  def fakebad(source,target,wrong,sql):
+                      return (bad,"") if wrong else fake(source,target,wrong,sql)
+                  try:
+                      with contextlib.redirect_stdout(io.StringIO()): matrix(fakebad)
+                  except RuntimeError as e:
+                      require(str(e)=="WRONG_PASSWORD_"+bad,"SELFTEST_NEGATIVE")
+                  else: raise RuntimeError("SELFTEST_NEGATIVE")
+              require(classify(b'FATAL: password authentication failed for user "test"')=="AUTH_PASSWORD_DENIED","SELFTEST_CLASSIFY")
+              print("SQL_ISOLATION_SELFTEST_PASS")
+          def main():
+              selftest()
+              require(os.environ.get("GITHUB_REF")==BRANCH,"REF_MISMATCH")
+              cfg=parse_config(os.environ.pop("CPS_HOM04_SQL_CONFIG",""))
+              psql=shutil.which("psql")
+              require(psql is not None,"PSQL_UNAVAILABLE")
+              ca="/etc/ssl/certs/ca-certificates.crt"
+              require(pathlib.Path(ca).is_file(),"CA_UNAVAILABLE")
+              with tempfile.TemporaryDirectory() as td:
+                  def call(source,target,wrong,sql):
+                      host=cfg[target][0]
+                      role,pw=cfg[source][1:]
+                      if wrong: pw=pw[:-1]+("0" if pw[-1]!="0" else "1")
+                      env={"PATH":os.environ.get("PATH","/usr/bin:/bin"),"HOME":td,"LANG":"C.UTF-8","PGHOST":host,"PGPORT":"5432","PGDATABASE":"cps_asset","PGUSER":role,"PGPASSWORD":pw,"PGSSLMODE":"verify-full","PGSSLROOTCERT":ca,"PGCHANNELBINDING":"require","PGCONNECT_TIMEOUT":"10","PGOPTIONS":"-c default_transaction_read_only=on -c statement_timeout=10000"}
+                      cmd=[psql,"-X","-w","-qAt","-F","|","-v","ON_ERROR_STOP=1","-v","VERBOSITY=verbose","-c",sql]
+                      try:
+                          p=subprocess.run(cmd,env=env,capture_output=True,timeout=25)
+                      except subprocess.TimeoutExpired: return "TIMEOUT",""
+                      if p.returncode: return classify(p.stderr),""
+                      return "OK",p.stdout.decode("utf-8").strip()
+                  matrix(call)
+              print("SQL_DIRECT_ISOLATION_PASS")
+          if __name__=="__main__":
+              try: main()
+              except RuntimeError as e:
+                  msg=str(e)
+                  print(msg if re.fullmatch(r"[A-Za-z0-9_]+",msg) else "SQL_PROBE_FAILURE")
+                  raise SystemExit(1)
+              except Exception:
+                  print("SQL_PROBE_FAILURE_NO_DETAILS")
+                  raise SystemExit(1)
+          PY
