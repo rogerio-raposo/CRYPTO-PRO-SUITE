@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP52 — 2026-12-28**
+**CP53 — 2026-12-28**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP52.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP53.md`
 
 Checkpoint anterior:
 
-`CP51`
+`CP52`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -146,4 +146,6 @@ em **Modo Continuidade**.
 
 - **CP51 — 2026-12-28:** HOM09 backup Neon conectado e recuperação isolada sintética PASS, pacote privado e origens verificadas, três credenciais dedicadas no cofre; riscos residuais e fechamento proporcional pendentes. Gates/OES intactos.
 
-- **CP52 — 2026-12-28:** checkpoint vigente. Proposta de fechamento proporcional HOM04–HOM09, tratamento de riscos e retomada integrada DEV-only sintética, pendente de aprovação. Nenhuma aquisição real ou alteração de gates/OES.
+- **CP52 — 2026-12-28:** Proposta de fechamento proporcional HOM04–HOM09, tratamento de riscos e retomada integrada DEV-only sintética, pendente de aprovação. Nenhuma aquisição real ou alteração de gates/OES.
+
+- **CP53 — 2026-12-28:** checkpoint vigente. Fechamento proporcional aprovado; incremento 11 integração local sintética PASS (88 regressões, 21 negativos, 124 arquivos artificiais), próxima homologação integrada conectada, gates/OES intactos.
