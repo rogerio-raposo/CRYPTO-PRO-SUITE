@@ -1,0 +1,15 @@
+name: Asset real DEV runtime candidate (offline only)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_runner_sha:
+        description: Exact candidate runner SHA
+        required: true
+        type: string
+permissions: {}
+jobs:
+  registration-only:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 1
