@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP65 — 2026-12-29**
+**CP66 — 2026-12-29**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP65.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP66.md`
 
 Checkpoint anterior:
 
-`CP64`
+`CP65`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -172,4 +172,6 @@ em **Modo Continuidade**.
 
 - **CP64 — 2026-12-29:** Incremento 22: adaptadores SQL/S3/recibo e runner candidato offline PASS (34 testes); workflow sem jobs conectados ativos, âncora real, dependências, preflight e aquisição pendentes. Gates/OES intactos.
 
-- **CP65 — 2026-12-29:** checkpoint vigente. Incremento 23: preflight conectado cinco jobs PASS, PUT condicional e range RO, oito tabelas vazias, recibo artificial Ed25519/CAS em âncora real dedicada; headroom Free observado, backup/runner efetivo e aquisição pendentes. Gates/OES intactos.
+- **CP65 — 2026-12-29:** Incremento 23: preflight conectado cinco jobs PASS, PUT condicional e range RO, oito tabelas vazias, recibo artificial Ed25519/CAS em âncora real dedicada; headroom Free observado, backup/runner efetivo e aquisição pendentes. Gates/OES intactos.
+
+- **CP66 — 2026-12-29:** checkpoint vigente. Incremento 24: backup baseline real DEV conectado, pacote privado de 11.397 bytes e recuperação lógica independente PASS; três credenciais dedicadas preservadas, runner real/dependências e aquisição pendentes. Gates/OES intactos.
