@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP66 — 2026-12-29**
+**CP67 — 2026-12-29**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP66.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP67.md`
 
 Checkpoint anterior:
 
-`CP65`
+`CP66`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -174,4 +174,6 @@ em **Modo Continuidade**.
 
 - **CP65 — 2026-12-29:** Incremento 23: preflight conectado cinco jobs PASS, PUT condicional e range RO, oito tabelas vazias, recibo artificial Ed25519/CAS em âncora real dedicada; headroom Free observado, backup/runner efetivo e aquisição pendentes. Gates/OES intactos.
 
-- **CP66 — 2026-12-29:** checkpoint vigente. Incremento 24: backup baseline real DEV conectado, pacote privado de 11.397 bytes e recuperação lógica independente PASS; três credenciais dedicadas preservadas, runner real/dependências e aquisição pendentes. Gates/OES intactos.
+- **CP66 — 2026-12-29:** Incremento 24: backup baseline real DEV conectado, pacote privado de 11.397 bytes e recuperação lógica independente PASS; três credenciais dedicadas preservadas, runner real/dependências e aquisição pendentes. Gates/OES intactos.
+
+- **CP67 — 2026-12-29:** checkpoint vigente. Incremento 25: lifecycle candidato offline, lock Python com hashes e 44 testes locais/hospedados PASS; quatro jobs conectados SKIPPED, DAG efetivo e dependências restantes pendentes. Gates/OES intactos.
