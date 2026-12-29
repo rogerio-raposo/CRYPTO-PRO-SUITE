@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP56 — 2026-12-29**
+**CP57 — 2026-12-29**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP56.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP57.md`
 
 Checkpoint anterior:
 
-`CP55`
+`CP56`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -154,4 +154,6 @@ em **Modo Continuidade**.
 
 - **CP55 — 2026-12-29:** Incremento 13: migrações conectadas aplicadas, cinco identidades NOLOGIN e três environments vazios restritos à branch sintética; ativação segura, runner e integração conectada pendentes. Gates/OES intactos.
 
-- **CP56 — 2026-12-29:** checkpoint vigente. Incremento 14: cinco logins SQL dedicados autenticados pelo conector, duas credenciais S3 escopadas e sete segredos segregados no GitHub; signer, runner e integração conectada pendentes. Gates/OES intactos.
+- **CP56 — 2026-12-29:** Incremento 14: cinco logins SQL dedicados autenticados pelo conector, duas credenciais S3 escopadas e sete segredos segregados no GitHub; signer, runner e integração conectada pendentes. Gates/OES intactos.
+
+- **CP57 — 2026-12-29:** checkpoint vigente. Incremento 15: autoridade Ed25519 sintética provisionada, candidato inativo de runner e 11 testes locais/mocks PASS; genesis/seed/workflow ativo e integração conectada pendentes. Gates/OES intactos.
