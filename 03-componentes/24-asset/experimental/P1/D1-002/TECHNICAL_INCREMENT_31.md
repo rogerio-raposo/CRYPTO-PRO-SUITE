@@ -1,0 +1,9 @@
+# Technical increment 31 — governance key provisioning preflight
+Date: 2026-12-29. Stage 55; ASSET-P1-D1-002.
+Status: FREE_CODESPACE_PREFLIGHT_PASS / CODESPACE_STOPPED / WORKSPACE_TRUST_APPROVAL_PENDING / KEY_PROVISIONING_PENDING.
+
+Owner authorized a dedicated temporary Codespace within the Free allowance, without exceeding the US$0 blocked-overage budget. All ten CP72 refs matched. Billing UI showed 12.04 machine-hours (2 cores = 24.08 core-hours of 120 monthly included), 4.36 GB-month of 15, gross compute US$2.17 and storage US$0.30, net charged US$0 at observation; Actions and Codespaces spending limits blocked at US$0. Later accounting may lag; storage continues while stopped. No budget modification.
+
+Created only `glorious-space-potato-7776r7qqq475cw54w` for private `rogerio-raposo/cps-asset-governance` on main, fixed SHA c1b0c8d0431a1a314bca0fc7b4c19a653ae77e10. VS Code loaded in Restricted Mode; creating the terminal raised the explicit workspace trust dialog for this folder. No shell command submitted; no key generated, no secret set or overwritten, no custody probe dispatched. Stopped that Codespace using repository UI; subsequent menu no longer offered Stop. Did not delete it or alter trust, existing credentials or other resources. GitHub connector has no secret-setting capability. Reuse this stopped environment after explicit scoped workspace trust approval; verify budget/head again, verify CLI permission to set the specific repository secret without overwriting, provision via direct pipe with no private key on stdout/arguments/files/chat, stop immediately, then dispatch fixed non-authorizing proof and independently verify public evidence.
+
+No runtime pin, real authorization, real market access, SQL seed/genesis/grant/claim, workflow activation, formal DEV/VAL/HOLDOUT or method change. CP40 retention policy remains intact. No OES or Data Feed changes. CP72 runner and custody probe source untouched.
