@@ -1,0 +1,70 @@
+# DESIGN ONLY: outside .github/workflows; deliberately not executable.
+# No env secrets are evaluated. Future live registration requires owner approval.
+name: Asset real DEV seven-stage candidate (disabled)
+"on":
+  workflow_dispatch: {}
+permissions: {}
+concurrency:
+  group: cps-realdev-real-acquisition
+  cancel-in-progress: false
+jobs:
+  offline:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions: {contents: read, actions: read}
+    steps:
+      - run: exit 1 # verify locked code, independently pinned records, runner and run binding
+  authority:
+    if: ${{ false }}
+    needs: [offline]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: cps-realdev-authority
+    permissions: {contents: read, actions: read}
+    steps:
+      - run: exit 1 # issue_stage: authority SQL + signing key; output grant only
+  executor:
+    if: ${{ false }}
+    needs: [offline, authority]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    environment: cps-realdev-executor
+    permissions: {contents: read, actions: read}
+    steps:
+      - run: exit 1 # execute_stage: claim + ingest SQL, RW S3, fixed-origin transport
+  verifier:
+    if: ${{ false }}
+    needs: [offline, authority, executor]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: cps-realdev-verifier
+    permissions: {contents: read, actions: read}
+    steps:
+      - run: exit 1 # verify_stage: Control/DEV RO SQL, RO S3, independent digest
+  signer:
+    if: ${{ false }}
+    needs: [offline, authority, executor, verifier]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: cps-realdev-authority
+    permissions: {contents: read, actions: read}
+    steps:
+      - run: exit 1 # sign_stage: signing key only, read Git run metadata
+  publisher:
+    if: ${{ false }}
+    needs: [offline, authority, executor, verifier, signer]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions: {contents: write, actions: read}
+    steps:
+      - run: exit 1 # publish_stage: Git CAS only, no environment/secrets
+  finish:
+    if: ${{ false }}
+    needs: [offline, authority, executor, verifier, signer, publisher]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: cps-realdev-authority
+    permissions: {contents: read, actions: read}
+    steps:
+      - run: exit 1 # finish_stage: authority SQL only, independently read terminal
