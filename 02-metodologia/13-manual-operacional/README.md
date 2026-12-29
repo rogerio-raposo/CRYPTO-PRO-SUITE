@@ -13,3 +13,7 @@ Aplicar a [Política de Autonomia Operacional e Autoridade Documental](../../01-
 ## Infraestrutura Neon Free e recuperação
 
 Aplicar a [Política de Infraestrutura Neon Free e Backup](../../01-governanca/CPS_POLITICA_INFRAESTRUTURA_NEON_FREE_E_BACKUP.md): conferir franquias efetivas antes da execução, manter backup privado independente do Neon, verificar recuperação isolada, preservar snapshots e interromper se houver risco de custo não autorizado. Não alterar gates ou provisionar novo recurso sem aprovação.
+
+## Proporcionalidade e simplificação
+
+Aplicar a [Política de Proporcionalidade e Simplificação do Desenvolvimento](../../01-governanca/CPS_POLITICA_PROPORCIONALIDADE_E_SIMPLIFICACAO.md): preferir menor solução eficaz, reusar homologação válida, agrupar verificações e autorizações, registrar risco residual e não antecipar controles comerciais. Preservar requisitos científicos e gates de dados.
