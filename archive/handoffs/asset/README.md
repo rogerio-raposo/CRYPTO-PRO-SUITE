@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP62 — 2026-12-29**
+**CP63 — 2026-12-29**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP62.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP63.md`
 
 Checkpoint anterior:
 
-`CP61`
+`CP62`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -166,4 +166,6 @@ em **Modo Continuidade**.
 
 - **CP61 — 2026-12-29:** Incremento 19: cinco logins SQL, duas credenciais S3 e signer Ed25519 dedicados, oito segredos segregados; ACL SQL via conector PASS; runtime direto, runner e aquisição real pendentes; gates/OES intactos.
 
-- **CP62 — 2026-12-29:** checkpoint vigente. Incremento 20: homologação conectada das credenciais real DEV PASS no segundo run, cinco TLS, S3 RW/RO e isolamento, signer independente, 1 marcador artificial de 50 bytes; aquisição real/runner/verificador de dados e autoridade pendentes; gates/OES intactos.
+- **CP62 — 2026-12-29:** Incremento 20: homologação conectada das credenciais real DEV PASS no segundo run, cinco TLS, S3 RW/RO e isolamento, signer independente, 1 marcador artificial de 50 bytes; aquisição real/runner/verificador de dados e autoridade pendentes; gates/OES intactos.
+
+- **CP63 — 2026-12-29:** checkpoint vigente. Incremento 21: candidato de transporte, aquisição e reconstrução independente offline PASS (26 testes), 124 pares artificiais/329 objetos em memória; integração runtime e preflight real pendentes. Sem aquisição de mercado, gates/OES intactos.
