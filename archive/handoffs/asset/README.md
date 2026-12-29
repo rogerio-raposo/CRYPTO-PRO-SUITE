@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP61 — 2026-12-29**
+**CP62 — 2026-12-29**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP61.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP62.md`
 
 Checkpoint anterior:
 
-`CP60`
+`CP61`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -164,4 +164,6 @@ em **Modo Continuidade**.
 
 - **CP60 — 2026-12-29:** Incremento 18: projeto Free e bucket privado real DEV criados, cinco identidades NOLOGIN, três environments vazios restritos à branch real. Credenciais, signer, runner, aquisição real e verificação pendentes; gates/OES intactos.
 
-- **CP61 — 2026-12-29:** checkpoint vigente. Incremento 19: cinco logins SQL, duas credenciais S3 e signer Ed25519 dedicados, oito segredos segregados; ACL SQL via conector PASS; runtime direto, runner e aquisição real pendentes; gates/OES intactos.
+- **CP61 — 2026-12-29:** Incremento 19: cinco logins SQL, duas credenciais S3 e signer Ed25519 dedicados, oito segredos segregados; ACL SQL via conector PASS; runtime direto, runner e aquisição real pendentes; gates/OES intactos.
+
+- **CP62 — 2026-12-29:** checkpoint vigente. Incremento 20: homologação conectada das credenciais real DEV PASS no segundo run, cinco TLS, S3 RW/RO e isolamento, signer independente, 1 marcador artificial de 50 bytes; aquisição real/runner/verificador de dados e autoridade pendentes; gates/OES intactos.
