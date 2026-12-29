@@ -67,7 +67,7 @@ class RuntimeTest(unittest.TestCase):
             key=args[args.index("--key")+1];value=objects[key]
             from pathlib import Path
             Path(args[args.index("--range")+2]).write_bytes(value)
-            return json.dumps({"ContentLength":len(value)})
+            return json.dumps({"ContentLength":len(value),"ContentRange":f"bytes 0-{len(value)-1}/{len(value)}"})
         st=r.Storage(pg,aws,self.s,"RO")
         receipt_body=r.reconcile(pg,st,self.s,self.g,self.p.elig,self.read,now=1000)
         receipt=r.create_receipt(self.s,self.g,receipt_body,self.sign,now=1000)

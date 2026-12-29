@@ -134,7 +134,7 @@ class Storage:
                 p=Path(folder)/"body"
                 # Requested byte range bounds transfer; exact inventory and size checked again afterward.
                 result=json.loads(self.aws("RO",["s3api","get-object","--bucket",BUCKET,"--key",k,"--range",f"bytes=0-{n-1}",str(p),"--output","json"]))
-                require(result.get("ContentLength")==n and p.is_file() and p.stat().st_size==n,"GET length")
+                require(result.get("ContentLength")==n and result.get("ContentRange")==f"bytes 0-{n-1}/{n}" and p.is_file() and not p.is_symlink() and p.stat().st_size==n,"GET length/range")
                 data=p.read_bytes()
             dest=raw if k.startswith(root+"raw/") else prepared
             dest[k.rsplit("/",1)[1]]=data
@@ -182,6 +182,8 @@ def reconcile(pg,storage,s,g,eligibility,read_external,*,now):
     for table,expected in metadata(s,r).items():
         actual=query_rows(pg,"dev_verify",DEV+"."+table,"*","run_id="+literal(s["run_id"]))
         require(sorted(map(canonical,actual))==sorted(map(canonical,expected)),"SQL metadata reconciliation "+table)
+    require(verify_control(pg,s,g,now)==(claim,gsha),"control changed during verification")
+    check_storage_scope(pg,"dev_verify",s,source_plan())
     return {"kind":"REAL_DEV_VERIFIED_PREPARATION","epoch_id":s["epoch_id"],"run_id":s["run_id"],
         "scope_sha":s["scope_sha"],"grant_sha":gsha,"claim_head":claim,"manifest_sha":r["manifest_sha256"],
         "raw_bytes":r["raw_bytes"],"prepared_bytes":r["prepared_bytes"],"gap_occurrences":r["gap_occurrences"],

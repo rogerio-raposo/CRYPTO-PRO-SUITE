@@ -28,6 +28,7 @@ jobs:
           sha256sum -c CANDIDATE_SHA256SUMS
           sha256sum -c CP67_SHA256SUMS
           sha256sum -c CP68_SHA256SUMS
+          sha256sum -c CP69_SHA256SUMS
           python3 -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64" and sys.platform=="linux"'
       - name: Install only locked wheels into isolated virtual environment
         working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
@@ -43,7 +44,7 @@ jobs:
           PY="$RUNNER_TEMP/cps-cp68-venv/bin/python"
           "$PY" -c 'import sys,cryptography,importlib.metadata as m; assert cryptography.__version__=="50.0.0" and m.version("cffi")=="2.1.1" and m.version("pycparser")=="3.0"; print(sys.version); print("PYTHON_DEPENDENCIES_PINNED")'
           "$PY" -m compileall -q .
-          D1002_ELIGIBILITY_PATH="$PWD/eligibility_metadata.json" "$PY" -m unittest test_runtime_bridge test_real_dev_runtime.RuntimeTest test_real_dev_pipeline test_real_dev_contract test_source_contract test_dev_preparation test_transport_contract test_preflight test_lifecycle_candidate.LifecycleTest test_hosted_rehearsal.HostedTest
+          D1002_ELIGIBILITY_PATH="$PWD/eligibility_metadata.json" "$PY" -m unittest test_runtime_bridge test_real_dev_runtime.RuntimeTest test_real_dev_pipeline test_real_dev_contract test_source_contract test_dev_preparation test_transport_contract test_preflight test_lifecycle_candidate.LifecycleTest test_hosted_rehearsal.HostedTest test_production_stages.StageTest test_production_ports.PortsTest
         env:
           EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
       - name: Record and check hosted runtime tool families
@@ -73,6 +74,7 @@ jobs:
           sha256sum -c CANDIDATE_SHA256SUMS
           sha256sum -c CP67_SHA256SUMS
           sha256sum -c CP68_SHA256SUMS
+          sha256sum -c CP69_SHA256SUMS
           python3 -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64" and sys.platform=="linux"'
           python3 -m venv "$RUNNER_TEMP/cps-cp68-venv"
           "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r requirements-hosted.lock
@@ -107,6 +109,7 @@ jobs:
           sha256sum -c CANDIDATE_SHA256SUMS
           sha256sum -c CP67_SHA256SUMS
           sha256sum -c CP68_SHA256SUMS
+          sha256sum -c CP69_SHA256SUMS
           python3 -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64" and sys.platform=="linux"'
           python3 -m venv "$RUNNER_TEMP/cps-cp68-venv"
           "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r requirements-hosted.lock
@@ -143,6 +146,7 @@ jobs:
           sha256sum -c CANDIDATE_SHA256SUMS
           sha256sum -c CP67_SHA256SUMS
           sha256sum -c CP68_SHA256SUMS
+          sha256sum -c CP69_SHA256SUMS
           python3 -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64" and sys.platform=="linux"'
           python3 -m venv "$RUNNER_TEMP/cps-cp68-venv"
           "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r requirements-hosted.lock
@@ -178,6 +182,7 @@ jobs:
           sha256sum -c CANDIDATE_SHA256SUMS
           sha256sum -c CP67_SHA256SUMS
           sha256sum -c CP68_SHA256SUMS
+          sha256sum -c CP69_SHA256SUMS
           python3 -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64" and sys.platform=="linux"'
           python3 -m venv "$RUNNER_TEMP/cps-cp68-venv"
           "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r requirements-hosted.lock
