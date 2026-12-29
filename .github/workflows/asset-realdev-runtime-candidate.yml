@@ -1,0 +1,51 @@
+name: Asset real DEV runtime candidate (offline only)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_runner_sha:
+        description: Exact candidate runner SHA
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: cps-realdev-runtime-candidate
+  cancel-in-progress: false
+jobs:
+  offline:
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-real-dev-runner' && github.run_attempt == 1 && github.sha == inputs.expected_runner_sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify candidate source and locally supplied dependency
+        working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
+        run: |
+          python3 -c 'import cryptography; assert cryptography.__version__=="50.0.0"'
+          sha256sum -c CANDIDATE_SHA256SUMS
+          python3 -m compileall -q .
+          D1002_ELIGIBILITY_PATH="$PWD/eligibility_metadata.json" python3 -m unittest test_runtime_bridge test_real_dev_runtime.RuntimeTest test_real_dev_pipeline test_real_dev_contract test_source_contract test_dev_preparation test_transport_contract
+  authority:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 1
+  executor:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 1
+  verifier:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 1
+  publisher:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 1
