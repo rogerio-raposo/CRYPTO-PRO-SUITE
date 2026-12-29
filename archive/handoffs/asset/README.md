@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP69 — 2026-12-29**
+**CP70 — 2026-12-29**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP69.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP70.md`
 
 Checkpoint anterior:
 
-`CP68`
+`CP69`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -180,4 +180,5 @@ em **Modo Continuidade**.
 
 - **CP68 — 2026-12-29:** Incremento 26: DAG sintético hospedado cinco jobs PASS, 49 testes, proveniência GitHub/needs real e tool inventory verificados; produção ainda não integrada, nenhuma aquisição. Gates/OES intactos.
 
-- **CP69 — 2026-12-29:** checkpoint vigente. Incremento 27: composição stage/ports reais candidata, 58 testes locais/hospedados e cinco jobs sintéticos PASS; fontes confiáveis de aprovação/budget e workflow real pendentes. Nenhuma aquisição, gates/OES intactos.
+- **CP69 — 2026-12-29:** checkpoint anterior. Incremento 27: composição stage/ports reais candidata, 58 testes locais/hospedados e cinco jobs sintéticos PASS; fontes confiáveis de aprovação/budget e workflow real pendentes. Nenhuma aquisição, gates/OES intactos.
+- **CP70 — 2026-12-29:** contrato offline de ativação/budget, DAG de sete jobs desativado, margem Free e teto GitHub revalidados; checkpoint vigente.
