@@ -24,6 +24,23 @@ def guard(s):
     p.require(s["code_sha"]==code_hash(),"code pin")
     actual=Path(os.environ["GITHUB_WORKSPACE"])/".github/workflows/asset-int54-synthetic.yml"
     p.require(actual.read_bytes()==(ROOT/"workflow_candidate.yml").read_bytes(),"workflow pin")
+def runtime_check():
+    # Observe and constrain the hosted runtime before any service operation.
+    # The hosted image is mutable; these are compatibility bounds, not an image digest.
+    import shutil
+    p.require(sys.version_info[:2] in {(3,12),(3,13)}, "python runtime")
+    p.require(os.environ.get("RUNNER_OS")=="Linux" and os.environ.get("RUNNER_ARCH")=="X64","runner platform")
+    observed={}
+    for name,flags,pattern in (
+        ("openssl",["version"],r"OpenSSL 3\.[0-9]+\.[0-9]+"),
+        ("psql",["--version"],r"psql \(PostgreSQL\) (?:16|17|18)\.[0-9]+"),
+        ("aws",["--version"],r"aws-cli/2\.[0-9]+\.[0-9]+")):
+        p.require(shutil.which(name) is not None,"runtime dependency missing")
+        proc=subprocess.run([name,*flags],env=BASE_ENV,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10)
+        match=re.search(pattern,(proc.stdout+proc.stderr).decode("ascii",errors="replace"))
+        p.require(proc.returncode==0 and match is not None,"runtime version")
+        observed[name]=match.group(0)
+    print("RUNTIME_COMPATIBILITY_PASS Python "+str(sys.version_info.major)+"."+str(sys.version_info.minor)+" "+" ".join(observed.values()),flush=True)
 def code_hash():
     names=["protocol.py","runner.py","plan.json","workflow_candidate.yml"]
     return p.sha(p.canon({n:p.sha((ROOT/n).read_bytes()) for n in names}))
@@ -121,7 +138,7 @@ def verify_metadata(s,c,m):
     x=json_rows("dev_verify","SELECT claim_head,manifest_sha,archive_count FROM cps_int54_dev.manifest WHERE run_id="+rr)
     p.require(x==[{"claim_head":c,"manifest_sha":p.sha(p.canon(m)),"archive_count":124}],"DEV manifest")
 def main(stage,s):
-    guard(s);pairs=p.plan(ROOT/"plan.json");now=int(time.time())
+    guard(s);runtime_check();pairs=p.plan(ROOT/"plan.json");now=int(time.time())
     if stage=="issue":
         ensure_genesis(s);login("authority")
         sql("authority","SELECT 1 FROM cps_int54_control.state LIMIT 0;",deny=b"42501")
@@ -191,4 +208,4 @@ if __name__=="__main__":
         print("STAGE_PASS "+sys.argv[1])
     except Exception:
         # Never emit raw SQL, environment, credentials, response bodies or traceback.
-        print("STAGE_REJECTED",file=sys.stderr);sys.exit(1)
+        print("STAGE_REJECTED "+(sys.argv[1] if len(sys.argv)==2 and sys.argv[1] in {"issue","ingest","verify","terminal","publish","reconcile"} else "unknown"),file=sys.stderr);sys.exit(1)
