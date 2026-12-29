@@ -1,0 +1,16 @@
+name: Asset INT54 connected synthetic (candidate)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_runner_sha:
+        description: Exact approved runner HEAD (40 hex)
+        required: true
+        type: string
+permissions: {}
+jobs:
+  registration_only:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - run: exit 1
