@@ -1,4 +1,4 @@
-name: Asset real DEV runtime candidate (offline only)
+name: Asset real DEV runtime candidate (synthetic DAG only)
 on:
   workflow_dispatch:
     inputs:
@@ -27,39 +27,170 @@ jobs:
         run: |
           sha256sum -c CANDIDATE_SHA256SUMS
           sha256sum -c CP67_SHA256SUMS
+          sha256sum -c CP68_SHA256SUMS
           python3 -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64" and sys.platform=="linux"'
       - name: Install only locked wheels into isolated virtual environment
         working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
         env:
           PIP_CONFIG_FILE: /dev/null
         run: |
-          python3 -m venv "$RUNNER_TEMP/cps-cp67-venv"
-          "$RUNNER_TEMP/cps-cp67-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r requirements-hosted.lock
-          "$RUNNER_TEMP/cps-cp67-venv/bin/python" -m pip check
+          python3 -m venv "$RUNNER_TEMP/cps-cp68-venv"
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r requirements-hosted.lock
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip check
       - name: Run offline candidate suite and record runtime versions
         working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
         run: |
-          PY="$RUNNER_TEMP/cps-cp67-venv/bin/python"
+          PY="$RUNNER_TEMP/cps-cp68-venv/bin/python"
           "$PY" -c 'import sys,cryptography,importlib.metadata as m; assert cryptography.__version__=="50.0.0" and m.version("cffi")=="2.1.1" and m.version("pycparser")=="3.0"; print(sys.version); print("PYTHON_DEPENDENCIES_PINNED")'
           "$PY" -m compileall -q .
-          D1002_ELIGIBILITY_PATH="$PWD/eligibility_metadata.json" "$PY" -m unittest test_runtime_bridge test_real_dev_runtime.RuntimeTest test_real_dev_pipeline test_real_dev_contract test_source_contract test_dev_preparation test_transport_contract test_preflight test_lifecycle_candidate.LifecycleTest
+          D1002_ELIGIBILITY_PATH="$PWD/eligibility_metadata.json" "$PY" -m unittest test_runtime_bridge test_real_dev_runtime.RuntimeTest test_real_dev_pipeline test_real_dev_contract test_source_contract test_dev_preparation test_transport_contract test_preflight test_lifecycle_candidate.LifecycleTest test_hosted_rehearsal.HostedTest
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+      - name: Record and check hosted runtime tool families
+        working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+        run: "$RUNNER_TEMP/cps-cp68-venv/bin/python hosted_rehearsal.py inventory"
   authority:
-    if: ${{ false }}
+    needs: [offline]
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-real-dev-runner' && github.run_attempt == 1 && github.sha == inputs.expected_runner_sha
     runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    outputs:
+      authority_digest: ${{ steps.stage.outputs.authority_digest }}
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify files and install locked wheels
+        working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
+        env:
+          PIP_CONFIG_FILE: /dev/null
+        run: |
+          sha256sum -c CANDIDATE_SHA256SUMS
+          sha256sum -c CP67_SHA256SUMS
+          sha256sum -c CP68_SHA256SUMS
+          python3 -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64" and sys.platform=="linux"'
+          python3 -m venv "$RUNNER_TEMP/cps-cp68-venv"
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r requirements-hosted.lock
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip check
+      - name: Rehearse authority using artificial fixtures only
+        id: stage
+        working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+          D1002_ELIGIBILITY_PATH: ${{ github.workspace }}/03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime/eligibility_metadata.json
+        run: |
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" hosted_rehearsal.py authority
   executor:
-    if: ${{ false }}
+    needs: [authority]
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-real-dev-runner' && github.run_attempt == 1 && github.sha == inputs.expected_runner_sha
     runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    outputs:
+      execution_digest: ${{ steps.stage.outputs.execution_digest }}
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify files and install locked wheels
+        working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
+        env:
+          PIP_CONFIG_FILE: /dev/null
+        run: |
+          sha256sum -c CANDIDATE_SHA256SUMS
+          sha256sum -c CP67_SHA256SUMS
+          sha256sum -c CP68_SHA256SUMS
+          python3 -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64" and sys.platform=="linux"'
+          python3 -m venv "$RUNNER_TEMP/cps-cp68-venv"
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r requirements-hosted.lock
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip check
+      - name: Rehearse executor using artificial fixtures only
+        id: stage
+        working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+          D1002_ELIGIBILITY_PATH: ${{ github.workspace }}/03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime/eligibility_metadata.json
+          AUTHORITY_DIGEST: ${{ needs.authority.outputs.authority_digest }}
+        run: |
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" hosted_rehearsal.py executor
   verifier:
-    if: ${{ false }}
+    needs: [authority, executor]
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-real-dev-runner' && github.run_attempt == 1 && github.sha == inputs.expected_runner_sha
     runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    outputs:
+      verified: ${{ steps.stage.outputs.verified }}
+      verified_digest: ${{ steps.stage.outputs.verified_digest }}
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify files and install locked wheels
+        working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
+        env:
+          PIP_CONFIG_FILE: /dev/null
+        run: |
+          sha256sum -c CANDIDATE_SHA256SUMS
+          sha256sum -c CP67_SHA256SUMS
+          sha256sum -c CP68_SHA256SUMS
+          python3 -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64" and sys.platform=="linux"'
+          python3 -m venv "$RUNNER_TEMP/cps-cp68-venv"
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r requirements-hosted.lock
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip check
+      - name: Rehearse verifier using artificial fixtures only
+        id: stage
+        working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+          D1002_ELIGIBILITY_PATH: ${{ github.workspace }}/03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime/eligibility_metadata.json
+          AUTHORITY_DIGEST: ${{ needs.authority.outputs.authority_digest }}
+          EXECUTION_DIGEST: ${{ needs.executor.outputs.execution_digest }}
+        run: |
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" hosted_rehearsal.py verifier
   publisher:
-    if: ${{ false }}
+    needs: [authority, executor, verifier]
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-real-dev-runner' && github.run_attempt == 1 && github.sha == inputs.expected_runner_sha
     runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify files and install locked wheels
+        working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
+        env:
+          PIP_CONFIG_FILE: /dev/null
+        run: |
+          sha256sum -c CANDIDATE_SHA256SUMS
+          sha256sum -c CP67_SHA256SUMS
+          sha256sum -c CP68_SHA256SUMS
+          python3 -c 'import sys,platform; assert sys.version_info[:2]==(3,12) and platform.machine()=="x86_64" and sys.platform=="linux"'
+          python3 -m venv "$RUNNER_TEMP/cps-cp68-venv"
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r requirements-hosted.lock
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" -m pip check
+      - name: Rehearse publisher using artificial fixtures only
+        id: stage
+        working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+          D1002_ELIGIBILITY_PATH: ${{ github.workspace }}/03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime/eligibility_metadata.json
+          AUTHORITY_DIGEST: ${{ needs.authority.outputs.authority_digest }}
+          VERIFIED: ${{ needs.verifier.outputs.verified }}
+          VERIFIED_DIGEST: ${{ needs.verifier.outputs.verified_digest }}
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          "$RUNNER_TEMP/cps-cp68-venv/bin/python" hosted_rehearsal.py publisher
