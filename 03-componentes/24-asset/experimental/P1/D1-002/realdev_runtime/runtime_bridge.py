@@ -50,7 +50,7 @@ def aws(mode,argv):
 def code_digest(root=ROOT):
     inputs=["source_contract.py","real_dev_contract.py","real_dev_acquirer.py","real_dev_transport.py",
             "real_dev_verifier.py","real_dev_runtime.py","runtime_bridge.py","probe.py",
-            "lifecycle_candidate.py","production_stages.py","production_ports.py","activation_contract.py","production_workflow_candidate.yml","requirements-hosted.lock"]
+            "lifecycle_candidate.py","production_stages.py","production_ports.py","activation_contract.py","deployment_contract.py","stage_cli.py","production_workflow_candidate.yml","production_workflow_v2.yml","requirements-hosted.lock"]
     return sha(canonical({f:sha((root/f).read_bytes()) for f in inputs}))
 
 def stage_adapter_objects(scope,anchor_root):
