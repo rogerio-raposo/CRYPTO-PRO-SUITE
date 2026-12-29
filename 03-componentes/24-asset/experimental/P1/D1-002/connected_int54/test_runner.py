@@ -41,6 +41,13 @@ class RunnerTest(unittest.TestCase):
         with patch.object(r,"head",return_value=self.s["seed_git_sha"]),patch.object(r,"anchor_content",return_value=r.genesis(self.s)):r.ensure_genesis(self.s)
         with patch.object(r,"head",return_value="3"*40):
             with self.assertRaises(ValueError):r.ensure_genesis(self.s)
+    def test_runtime_compatibility(self):
+        from types import SimpleNamespace
+        results=[SimpleNamespace(returncode=0,stdout=b"OpenSSL 3.0.13",stderr=b""),SimpleNamespace(returncode=0,stdout=b"psql (PostgreSQL) 16.8",stderr=b""),SimpleNamespace(returncode=0,stdout=b"aws-cli/2.27.1",stderr=b"")]
+        with patch.dict(os.environ,{"RUNNER_OS":"Linux","RUNNER_ARCH":"X64"}),patch("shutil.which",return_value="/usr/bin/tool"),patch.object(r.subprocess,"run",side_effect=results):
+            r.runtime_check()
+        with patch.dict(os.environ,{"RUNNER_OS":"Linux","RUNNER_ARCH":"X64"}),patch("shutil.which",return_value=None):
+            with self.assertRaises(ValueError):r.runtime_check()
     def test_no_unapproved_runner(self):
         with patch.dict(os.environ,{},clear=True):
             with self.assertRaises(ValueError):r.guard(self.s)
