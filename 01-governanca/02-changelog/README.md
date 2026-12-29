@@ -18,3 +18,8 @@ Registro formal de mudanças do CRYPTO PRO SUITE.
 
 - Aprovada a [Política de Infraestrutura Neon Free e Backup](../CPS_POLITICA_INFRAESTRUTURA_NEON_FREE_E_BACKUP.md): permanência no Free durante desenvolvimento, monitoramento de franquias, backup privado e recuperação testada, sem contratação ou upgrade implícito.
 - HOM09 desenho/preflight offline; destino externo novo sujeito à autorização. Nenhuma mudança de gates, dados reais ou OES.
+
+## 2026-12-29 — Proporcionalidade e simplificação (sem alteração de versão formal)
+
+- Aprovada a [Política de Proporcionalidade e Simplificação do Desenvolvimento](../CPS_POLITICA_PROPORCIONALIDADE_E_SIMPLIFICACAO.md) e a [decisão operacional D1-002](../../03-componentes/24-asset/experimental/P1/D1-002/OPERATIONAL_SIMPLIFICATION_DECISION.md).
+- Adiada a autoridade criptográfica independente, preservados seus recursos e evidências; contrato de aprovação canônica no desenvolvimento, sem alteração de metodologia, gates ou autorização de dados reais.

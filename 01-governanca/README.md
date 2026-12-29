@@ -18,3 +18,5 @@ Os documentos existentes serão incorporados preservando histórico, nomenclatur
 - [Política de Autonomia Operacional e Autoridade Documental](CPS_POLITICA_AUTONOMIA_OPERACIONAL_E_AUTORIDADE_DOCUMENTAL.md) — memória padrão enquanto necessária, preferência por ferramentas diretas, Cloud Browser para lacunas, intervenções proporcionais e autoridade documental (vigente desde 2026-12-28).
 
 - [Política de Infraestrutura Neon Free e Backup](CPS_POLITICA_INFRAESTRUTURA_NEON_FREE_E_BACKUP.md) — plano Free durante o desenvolvimento, cotas, recuperação independente e proibição de custos não autorizados (vigente desde 2026-12-28).
+
+- [Política de Proporcionalidade e Simplificação do Desenvolvimento](CPS_POLITICA_PROPORCIONALIDADE_E_SIMPLIFICACAO.md) — controles proporcionais, reuso de evidência, menos microgates e prioridade à entrega funcional (vigente desde 2026-12-29).
