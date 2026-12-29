@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP58 — 2026-12-29**
+**CP59 — 2026-12-29**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP58.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP59.md`
 
 Checkpoint anterior:
 
-`CP57`
+`CP58`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -158,4 +158,6 @@ em **Modo Continuidade**.
 
 - **CP57 — 2026-12-29:** Incremento 15: autoridade Ed25519 sintética provisionada, candidato inativo de runner e 11 testes locais/mocks PASS; genesis/seed/workflow ativo e integração conectada pendentes. Gates/OES intactos.
 
-- **CP58 — 2026-12-29:** checkpoint vigente. Incremento 16: homologação conectada sintética PASS, seis jobs, 249 objetos/65.711 bytes, 124 arquivos e recibo reconciliado; preparação real DEV requer autorização separada. Gates/OES intactos.
+- **CP58 — 2026-12-29:** Incremento 16: homologação conectada sintética PASS, seis jobs, 249 objetos/65.711 bytes, 124 arquivos e recibo reconciliado; preparação real DEV requer autorização separada. Gates/OES intactos.
+
+- **CP59 — 2026-12-29:** checkpoint vigente. Incremento 17: preparação DEV real autorizada, candidato offline PASS, branch-raiz recusada por role legada; projeto Free isolado proposto, autorização de recurso pendente. Nenhum corpo real acessado, gates/OES intactos.
