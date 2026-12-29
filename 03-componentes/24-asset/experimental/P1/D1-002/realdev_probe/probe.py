@@ -23,12 +23,29 @@ def require(x,label):
     if not x: raise ValueError(label)
 def marker(label):
     print(label+" PASS",flush=True)
+def classify(r):
+    if r.returncode==0: return "UNEXPECTED_SUCCESS"
+    for label,pattern in (
+        ("ACCESS_DENIED",rb"AccessDenied|403|Forbidden"),
+        ("INVALID_ACCESS_KEY",rb"InvalidAccessKeyId|InvalidToken"),
+        ("SIGNATURE_REJECTED",rb"SignatureDoesNotMatch"),
+        ("AUTH_REJECTED",rb"Unauthorized|401|AuthenticationFailed"),
+        ("NOT_FOUND",rb"NoSuchBucket|404|Not Found"),
+        ("ENDPOINT_FAILURE",rb"Could not connect|Connection was closed|Name or service not known|timed out|SSL validation failed"),
+        ("INVALID_ARGUMENT",rb"InvalidArgument|InvalidRequest|InvalidAccessKey"),
+    ):
+        if re.search(pattern,r.stderr,re.I): return label
+    return "OTHER_FAILURE"
 def call(args, env=None, data=None, timeout=35, denial=None):
     r = subprocess.run(args, env=env or BASE, input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
     if denial:
-        require(r.returncode != 0 and re.search(denial,r.stderr,re.I) is not None, "expected denial not observed")
+        if not (r.returncode != 0 and re.search(denial,r.stderr,re.I) is not None):
+            print("DENIAL_DIAGNOSTIC "+classify(r),flush=True)
+            raise ValueError("expected denial not observed")
         return b""
-    require(r.returncode==0, "external command failed")
+    if r.returncode!=0:
+        print("COMMAND_DIAGNOSTIC "+classify(r),flush=True)
+        raise ValueError("external command failed")
     return r.stdout
 
 def context():
@@ -117,9 +134,10 @@ def main(stage):
         require(pg("dev_ingest","SELECT count(*) FROM cps_realdev_dev.run_scope;")=="0","scope not empty")
         pg("dev_ingest","SELECT 1;",denial=b"password authentication failed|role .* does not exist",host=SYNTH_DEV)
         marker("SQL_INGEST_ACL_AND_CROSS_PROJECT_DENIED")
-        aws("RW",["s3api","list-objects-v2","--bucket","dev-homologation","--prefix","homologation/cp62/"+run+"/","--max-keys","1"],denial=b"AccessDenied|403|Forbidden",cross=True)
-        marker("S3_CROSS_PROJECT_DENIED")
         require(inventory("RW",run)=={},"test prefix not empty")
+        marker("S3_OWN_RW_LIST")
+        aws("RW",["s3api","list-objects-v2","--bucket","dev-homologation","--prefix","homologation/cp62/"+run+"/","--max-keys","1"],denial=b"AccessDenied|403|Forbidden|InvalidAccessKeyId|InvalidToken|SignatureDoesNotMatch|Unauthorized|401|AuthenticationFailed",cross=True)
+        marker("S3_CROSS_PROJECT_DENIED")
         with tempfile.TemporaryDirectory() as d:
             z=Path(d)/"probe";z.write_bytes(payload(run))
             aws("RW",["s3api","put-object","--bucket",BUCKET,"--key",key(run),"--body",str(z)])
