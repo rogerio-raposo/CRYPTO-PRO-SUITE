@@ -115,11 +115,14 @@ def tools_inventory():
     import platform
     print("HOST_RUNTIME",platform.python_version(),os.environ.get("ImageOS","unknown"),os.environ.get("ImageVersion","unknown"))
     for name,pattern in patterns.items():
-        path=Path(shutil.which(name) or "/nonexistent").resolve(strict=True)
-        raw=subprocess.check_output([str(path),"version" if name=="openssl" else "--version"],stderr=subprocess.STDOUT,timeout=10).decode()
-        require(re.match(pattern,raw) is not None,"tool family "+name)
+        entry=Path(shutil.which(name) or "/nonexistent")
+        path=entry.resolve(strict=True)
+        # Debian pg_wrapper selects the client by argv[0]; invoke the same
+        # entry point as the runtime, not the resolved wrapper filename.
+        raw=subprocess.check_output([str(entry),"version" if name=="openssl" else "--version"],stderr=subprocess.STDOUT,timeout=10).decode()
         with path.open("rb") as f:digest=hashlib.file_digest(f,"sha256").hexdigest()
-        print("HOST_TOOL",name,raw.splitlines()[0],digest)
+        print("HOST_TOOL",name,raw.splitlines()[0],digest,flush=True)
+        require(re.match(pattern,raw) is not None,"tool family "+name)
     print("HOST_TOOL_FAMILIES_VERIFIED")
 
 def main(stage):
