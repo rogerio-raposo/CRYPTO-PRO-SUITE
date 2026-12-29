@@ -1,0 +1,155 @@
+name: Asset INT54 connected synthetic (candidate)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_runner_sha:
+        description: Exact approved runner HEAD (40 hex)
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: cps-int54-synthetic-single-run
+  cancel-in-progress: false
+jobs:
+  issue:
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-connected-int54-runner' && github.run_attempt == 1 && github.sha == inputs.expected_runner_sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: cps-int54-authority
+    permissions:
+      contents: read
+    outputs:
+      grant: ${{ steps.run.outputs.grant }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run bounded synthetic stage
+        id: run
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+          GH_TOKEN: ${{ github.token }}
+          INT54_AUTHORITY_PASSWORD: ${{ secrets.INT54_AUTHORITY_PASSWORD }}
+          INT54_SIGNING_PKCS8_HEX: ${{ secrets.INT54_SIGNING_PKCS8_HEX }}
+        run: python3 03-componentes/24-asset/experimental/P1/D1-002/connected_int54/runner.py issue
+  ingest:
+    needs: [issue]
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-connected-int54-runner' && github.run_attempt == 1 && github.sha == inputs.expected_runner_sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: cps-int54-executor
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run bounded synthetic stage
+        id: run
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+          GH_TOKEN: ${{ github.token }}
+          GRANT: ${{ needs.issue.outputs.grant }}
+          INT54_CLAIM_PASSWORD: ${{ secrets.INT54_CLAIM_PASSWORD }}
+          INT54_DEV_INGEST_PASSWORD: ${{ secrets.INT54_DEV_INGEST_PASSWORD }}
+          INT54_DEV_S3_RW_JSON: ${{ secrets.INT54_DEV_S3_RW_JSON }}
+        run: python3 03-componentes/24-asset/experimental/P1/D1-002/connected_int54/runner.py ingest
+  verify:
+    needs: [issue, ingest]
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-connected-int54-runner' && github.run_attempt == 1 && github.sha == inputs.expected_runner_sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: cps-int54-verifier
+    permissions:
+      contents: read
+    outputs:
+      manifest_sha: ${{ steps.run.outputs.manifest_sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run bounded synthetic stage
+        id: run
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+          GH_TOKEN: ${{ github.token }}
+          GRANT: ${{ needs.issue.outputs.grant }}
+          INT54_CONTROL_VERIFY_PASSWORD: ${{ secrets.INT54_CONTROL_VERIFY_PASSWORD }}
+          INT54_DEV_VERIFY_PASSWORD: ${{ secrets.INT54_DEV_VERIFY_PASSWORD }}
+          INT54_DEV_S3_RO_JSON: ${{ secrets.INT54_DEV_S3_RO_JSON }}
+        run: python3 03-componentes/24-asset/experimental/P1/D1-002/connected_int54/runner.py verify
+  terminal:
+    needs: [issue, verify]
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-connected-int54-runner' && github.run_attempt == 1 && github.sha == inputs.expected_runner_sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: cps-int54-authority
+    permissions:
+      contents: read
+    outputs:
+      receipt: ${{ steps.run.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run bounded synthetic stage
+        id: run
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+          GH_TOKEN: ${{ github.token }}
+          GRANT: ${{ needs.issue.outputs.grant }}
+          MANIFEST_SHA: ${{ needs.verify.outputs.manifest_sha }}
+          INT54_AUTHORITY_PASSWORD: ${{ secrets.INT54_AUTHORITY_PASSWORD }}
+          INT54_SIGNING_PKCS8_HEX: ${{ secrets.INT54_SIGNING_PKCS8_HEX }}
+        run: python3 03-componentes/24-asset/experimental/P1/D1-002/connected_int54/runner.py terminal
+  publish:
+    needs: [issue, verify, terminal]
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-connected-int54-runner' && github.run_attempt == 1 && github.sha == inputs.expected_runner_sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      published: ${{ steps.run.outputs.published }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run bounded synthetic stage
+        id: run
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+          GH_TOKEN: ${{ github.token }}
+          GRANT: ${{ needs.issue.outputs.grant }}
+          MANIFEST_SHA: ${{ needs.verify.outputs.manifest_sha }}
+          RECEIPT: ${{ needs.terminal.outputs.receipt }}
+        run: python3 03-componentes/24-asset/experimental/P1/D1-002/connected_int54/runner.py publish
+  reconcile:
+    needs: [issue, terminal, publish]
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-connected-int54-runner' && github.run_attempt == 1 && github.sha == inputs.expected_runner_sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: cps-int54-verifier
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Run bounded synthetic stage
+        id: run
+        env:
+          EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
+          GH_TOKEN: ${{ github.token }}
+          GRANT: ${{ needs.issue.outputs.grant }}
+          RECEIPT: ${{ needs.terminal.outputs.receipt }}
+          INT54_CONTROL_VERIFY_PASSWORD: ${{ secrets.INT54_CONTROL_VERIFY_PASSWORD }}
+          INT54_DEV_VERIFY_PASSWORD: ${{ secrets.INT54_DEV_VERIFY_PASSWORD }}
+          INT54_DEV_S3_RO_JSON: ${{ secrets.INT54_DEV_S3_RO_JSON }}
+        run: python3 03-componentes/24-asset/experimental/P1/D1-002/connected_int54/runner.py reconcile
