@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP73 — 2026-12-29**
+**CP74 — 2026-12-29**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP73.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP74.md`
 
 Checkpoint anterior:
 
-`CP72`
+`CP73`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -185,4 +185,6 @@ em **Modo Continuidade**.
 - **CP71 — 2026-12-29:** CLI sete estágios candidato, 72 testes locais/hospedados PASS, GET GitHub real somente leitura PASS, custódia governança pendente, workflow real desativado; checkpoint anterior.
 - **CP72 — 2026-12-29:** repositório privado de governança criado, prova fixa offline 3/3 PASS, chave real ainda não provisionada por bloqueio de ambiente temporário; checkpoint anterior.
 
-- **CP73 — 2026-12-29:** franquia Free e bloqueio US$0 verificados; Codespace específico criado e parado diante de workspace trust; chave e prova hospedada pendentes; checkpoint vigente.
+- **CP73 — 2026-12-29:** franquia Free e bloqueio US$0 verificados; Codespace específico criado e parado diante de workspace trust; chave e prova hospedada pendentes; checkpoint anterior.
+
+- **CP74 — 2026-12-29:** workspace específico confiável, terminal/commit/OpenSSL/gh confirmados; token nativo negado HTTP 403 na consulta Secrets; Codespace parado, chave não gerada; PAT mínimo proposto, autorização pendente. Checkpoint vigente.
