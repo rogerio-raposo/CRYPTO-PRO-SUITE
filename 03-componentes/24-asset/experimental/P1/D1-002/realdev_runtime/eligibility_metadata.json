@@ -1,0 +1,2428 @@
+{
+  "all_eligible": true,
+  "archive_count": 224,
+  "experiment_id": "ASSET-P1-D1-002",
+  "head_requests_minimum": 448,
+  "method": "HTTP_HEAD_ONLY",
+  "months": [
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "prefix_days": 90,
+  "rows": [
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-10",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-11",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-12",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-01",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-02",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-03",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-03",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-04",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-05",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-06",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-07",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-08",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-09",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-10",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-11",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-12",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-01",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-02",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-03",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-04",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-05",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-06",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-07",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-08",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-09",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-10",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-11",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-12",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-10",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-11",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-12",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-01",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-02",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-03",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-04",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-05",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-06",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-07",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-08",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-09",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-10",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-11",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-12",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-01",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-02",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-03",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-04",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-05",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-06",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-07",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-08",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-09",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-10",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-10",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-11",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-12",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-01",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-02",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-03",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-03",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-04",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-05",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-06",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-07",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-08",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-09",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-10",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-11",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-12",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-01",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-02",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-03",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-04",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-05",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-06",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-07",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-08",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-09",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-10",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-11",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-12",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-10",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-11",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-12",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-01",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-02",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-03",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-04",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-05",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-06",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-07",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-08",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-09",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-10",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-11",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-12",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-01",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-02",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-03",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-04",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-05",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-06",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-07",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-08",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-09",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-10",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-10",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-11",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-12",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-01",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-02",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-03",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-03",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-04",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-05",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-06",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-07",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-08",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-09",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-10",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-11",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-12",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-01",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-02",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-03",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-04",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-05",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-06",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-07",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-08",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-09",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-10",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-11",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-12",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-10",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-11",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-12",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-01",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-02",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-03",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-04",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-05",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-06",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-07",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-08",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-09",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-10",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-11",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-12",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-01",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-02",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-03",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-04",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-05",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-06",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-07",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-08",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-09",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-10",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-10",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-11",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2020-12",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-01",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-02",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-03",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-03",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-04",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-05",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-06",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-07",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-08",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-09",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-10",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-11",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-12",
+      "roles": [
+        "DEV_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-01",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-02",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-03",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-04",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-05",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-06",
+      "roles": [
+        "DEV_PREFIX",
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-07",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-08",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-09",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-10",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-11",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2023-12",
+      "roles": [
+        "DEV_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-10",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-11",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2024-12",
+      "roles": [
+        "VAL_PREFIX"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-01",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-02",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-03",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-04",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-05",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-06",
+      "roles": [
+        "VAL_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-07",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-08",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-09",
+      "roles": [
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-10",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-11",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2025-12",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "VAL_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-01",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-02",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-03",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-04",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-05",
+      "roles": [
+        "HOLDOUT_PREFIX",
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-06",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-07",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-08",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-09",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2026-10",
+      "roles": [
+        "HOLDOUT_SCORE"
+      ],
+      "zip_status": 200
+    }
+  ],
+  "summary": {
+    "BTCUSDT": {
+      "eligible": 56,
+      "missing": [],
+      "required": 56
+    },
+    "ETHUSDT": {
+      "eligible": 56,
+      "missing": [],
+      "required": 56
+    },
+    "SOLUSDT": {
+      "eligible": 56,
+      "missing": [],
+      "required": 56
+    },
+    "XRPUSDT": {
+      "eligible": 56,
+      "missing": [],
+      "required": 56
+    }
+  },
+  "windows": [
+    [
+      "DEV",
+      "2021-01-01",
+      "2021-07-01"
+    ],
+    [
+      "DEV",
+      "2022-06-01",
+      "2022-12-01"
+    ],
+    [
+      "DEV",
+      "2023-01-01",
+      "2023-07-01"
+    ],
+    [
+      "DEV",
+      "2023-07-01",
+      "2024-01-01"
+    ],
+    [
+      "VAL",
+      "2025-01-01",
+      "2025-07-01"
+    ],
+    [
+      "VAL",
+      "2025-07-01",
+      "2026-01-01"
+    ],
+    [
+      "HOLDOUT",
+      "2026-01-01",
+      "2026-06-01"
+    ],
+    [
+      "HOLDOUT",
+      "2026-06-01",
+      "2026-11-01"
+    ]
+  ]
+}
