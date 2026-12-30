@@ -1,0 +1,58 @@
+name: Asset DEV analytical bytes preflight (read-only)
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: asset-dev-bytes-preflight-cp95
+  cancel-in-progress: false
+jobs:
+  verify-bytes:
+    if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-analytical-preflight-runner' && github.actor == 'rogerio-raposo' && github.triggering_actor == 'rogerio-raposo' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: cps-realdev-verifier
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout reviewed runner
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout frozen legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/CRYPTO-PRO-SUITE
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout frozen Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Install hash-locked core dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-preflight-venv"
+          "$RUNNER_TEMP/cps-preflight-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_CORE_REQUIREMENTS.lock
+      - name: Verify source, owner record and dispatch before RO step
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-preflight-venv/bin/python" -I suite/03-componentes/24-asset/experimental/P1/D1-002/hosted_preflight/run_preflight.py admit
+      - name: Verify prepared bytes only (65 GET bound)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFLIGHT_S3_RO_JSON: ${{ secrets.REALDEV_DEV_S3_RO_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-preflight-venv/bin/python" -I suite/03-componentes/24-asset/experimental/P1/D1-002/hosted_preflight/run_preflight.py execute
