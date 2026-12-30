@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP78 — 2026-12-30**
+**CP79 — 2026-12-30**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP78.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP79.md`
 
 Checkpoint anterior:
 
-`CP77`
+`CP78`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -196,3 +196,5 @@ em **Modo Continuidade**.
 - **CP77 — 2026-12-29:** CLI simplificada candidata, 18 testes locais/hospedados e admissão GitHub read-only PASS, disputa SQL sintética/replay PASS, live entry desativada; decisão única de prontidão e autorização real pendentes; checkpoint vigente.
 
 - **CP78 — 2026-12-30:** incremento 36, preparação real DEV autorizada e despachada; admissão/authority PASS, executor DENIED após claim único consumido; verificação independente 0 objetos/arquivos/manifesto, sem recibo; diagnóstico dirigido e preservação da quarentena pendentes. Gates/OES intactos.
+
+- **CP79 — 2026-12-30:** incremento 37, defeito concreto de framing HTTP reproduzido offline, candidato corrigido e diagnóstico seguro PASS; 20 testes direcionados, sem inferir causa exata CP78. Nova tentativa isolada proposta, requer autorização; CP78 preservado. Gates/OES intactos.
