@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP81 — 2026-12-30**
+**CP82 — 2026-12-30**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP81.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP82.md`
 
 Checkpoint anterior:
 
-`CP80`
+`CP81`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -202,3 +202,5 @@ em **Modo Continuidade**.
 - **CP80 — 2026-12-30:** incremento 38, segunda preparação real DEV autorizada, run 52674853197 offline/authority PASS; executor DENIED ARCHIVE_TIMESTAMP no par 3, duas claims consumidas e preservadas, zero objetos/manifests/recibos nos dois prefixos. Diagnóstico dirigido pendente, sem terceiro disparo. Gates/OES intactos.
 
 - **CP81 — 2026-12-30:** diagnóstico real isolado PASS, origem Binance BTCUSDT 1h 2020-12, 740 linhas, uma com close anterior ao open; checksum íntegro e rejeição reproduzida nos dois validadores. Proposta de quarentena e gaps pendente de decisão prospectiva; nenhum terceiro disparo, gates/OES intactos.
+
+- **CP82 — 2026-12-30:** política prospectiva de quarentena DEV aprovada, candidato offline 25 testes PASS, DF-QA-001 registrado no roadmap Data Feed (PR #2); nova execução real ainda não autorizada. Gates/OES e branches congeladas preservados.
