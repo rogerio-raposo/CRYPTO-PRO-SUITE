@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP97 — 2026-12-30**
+**CP98 — 2026-12-30**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP97.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP98.md`
 
 Checkpoint anterior:
 
-`CP96`
+`CP97`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -234,3 +234,5 @@ em **Modo Continuidade**.
 - **CP96 — 2026-12-30:** incremento 54, único despacho read-only autorizado rejeitado pela proteção de branch do environment antes do runner (zero GET); sem alteração de proteção ou retry. Nova tentativa exige autorização renovada. Gates/OES intactos.
 
 - **CP97 — 2026-12-30:** incremento 55, novo despacho read-only autorizado em branch homologada, run #2 52821662925 QUEUED; acompanhar somente esse run, sem novo despacho. Gates/OES intactos.
+
+- **CP98 — 2026-12-30:** incremento 56, run #2 cancelado antes do runner por fila prolongada; novo despacho único read-only autorizado #3 52845850724 QUEUED, identidade nova sem alteração funcional. Acompanhar somente #3; gates/OES intactos.
