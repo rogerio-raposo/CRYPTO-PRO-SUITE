@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP79 — 2026-12-30**
+**CP80 — 2026-12-30**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP79.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP80.md`
 
 Checkpoint anterior:
 
-`CP78`
+`CP79`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -198,3 +198,5 @@ em **Modo Continuidade**.
 - **CP78 — 2026-12-30:** incremento 36, preparação real DEV autorizada e despachada; admissão/authority PASS, executor DENIED após claim único consumido; verificação independente 0 objetos/arquivos/manifesto, sem recibo; diagnóstico dirigido e preservação da quarentena pendentes. Gates/OES intactos.
 
 - **CP79 — 2026-12-30:** incremento 37, defeito concreto de framing HTTP reproduzido offline, candidato corrigido e diagnóstico seguro PASS; 20 testes direcionados, sem inferir causa exata CP78. Nova tentativa isolada proposta, requer autorização; CP78 preservado. Gates/OES intactos.
+
+- **CP80 — 2026-12-30:** incremento 38, segunda preparação real DEV autorizada, run 52674853197 offline/authority PASS; executor DENIED ARCHIVE_TIMESTAMP no par 3, duas claims consumidas e preservadas, zero objetos/manifests/recibos nos dois prefixos. Diagnóstico dirigido pendente, sem terceiro disparo. Gates/OES intactos.
