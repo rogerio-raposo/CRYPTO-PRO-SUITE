@@ -1,0 +1,52 @@
+import unittest
+from unittest.mock import Mock,patch
+import stage_cli_release_v3 as v
+from production_stages import RunContext
+from source_contract import ContractError
+from pathlib import Path
+class Release3(unittest.TestCase):
+    def scope(self,**kw):
+        import real_dev_acquirer as a
+        from source_contract import EXPERIMENT,ELIGIBILITY_SHA
+        s=dict(epoch_id=v.EPOCH,run_id=v.RUN,experiment=EXPERIMENT,mode=a.AUTHORITY_MODE,
+               phase="DEV",is_authorization=True,formal_execution_authorized=False,plan_sha=a.PLAN_SHA,
+               eligibility_sha=ELIGIBILITY_SHA,code_sha="3"*64,signing_pub=a.PUBLIC_PIN,
+               audience="DEV_PREPARATION_ONLY",seed_git_sha="4"*40)|kw
+        return s|dict(scope_sha=a.scope_hash(s),seed_head=a.seed_hash(s))
+    def test_overlay_binding(self):
+        v.assert_overlay()
+        self.assertEqual(v.real_dev_contract.__file__,str(v.OVERLAY/"real_dev_contract.py"))
+    def test_scope_and_secrets(self):
+        ctx=RunContext("1"*40,123,"3"*64)
+        for kw in ({"epoch_id":"REAL-DEV-20261230-01"},{"epoch_id":"REAL-DEV-20261230-02"},
+                   {"run_id":"97a2008cf03d49cdbc770db0d3c92e0a"},{"run_id":"86673d4196c24033b0dd735263810e26"},
+                   *({"seed_git_sha":x} for x in v.PRIOR_SEEDS)):
+            with patch.object(v.devcli,"admission",return_value=(self.scope(**kw),None,None,None)),patch.object(v.ports,"bind") as b:
+                with self.assertRaises(ContractError):v.run("offline","precheck",{},ctx,request=Mock(),clock=lambda:0,mono=lambda:0,write=Mock(),eligibility=b"",progress=[])
+                b.assert_not_called()
+        with patch.object(v.devcli,"admission") as ad:
+            with self.assertRaises(ContractError):v.run("offline","precheck",{"REALDEV_TEST":"x"},ctx,request=Mock(),clock=lambda:0,mono=lambda:0,write=Mock(),eligibility=b"",progress=[])
+            ad.assert_not_called()
+    def test_anchor_only(self):
+        r=Mock();f=v.anchor_request(r);base=v.ports.ROOT;old=v.life.BRANCH
+        f("GET",base+"/git/ref/heads/"+old,None)
+        r.assert_called_once_with("GET",base+"/git/ref/heads/"+v.ANCHOR,None)
+        p={"sha":"a"*40,"force":False};f("PATCH",base+"/git/refs/heads/"+old,p)
+        r.assert_called_with("PATCH",base+"/git/refs/heads/"+v.ANCHOR,p)
+        for method,path,body in [("PATCH",base+"/git/refs/heads/"+old,p|{"force":True}),("GET",base+"/git/ref/heads/"+v.ANCHOR,None),("GET",base+"/git/ref/heads/main",None)]:
+            with self.assertRaises(ContractError):f(method,path,body)
+        self.assertEqual(r.call_count,2)
+    def test_bind(self):
+        ctx=RunContext("1"*40,123,"3"*64);s=self.scope();p=[];request=Mock()
+        def execute(*args,**kw):
+            adapter=kw["bind"]("execute")
+            self.assertIs(adapter["transport"],p[0]);self.assertEqual(set(adapter),{"api","pg","aws","transport"})
+            self.assertIs(adapter["transport"].transport,v.transport.bounded_get_candidate)
+        with patch.object(v.devcli,"admission",return_value=(s,None,None,None)),patch.object(v.devcli,"run_stage",side_effect=execute):
+            v.run("executor","execute",{},ctx,request=request,clock=lambda:0,mono=lambda:0,write=Mock(),eligibility=b"",progress=p)
+        request.assert_not_called()
+    def test_digest(self):
+        f=Path(__file__).with_name("release_workflow_v3.yml")
+        if not f.is_file():f=v.ROOT.parents[5]/v.life.WORKFLOW
+        self.assertEqual(len(v.code_digest(v.ROOT,f)),64)
+if __name__=="__main__":unittest.main()
