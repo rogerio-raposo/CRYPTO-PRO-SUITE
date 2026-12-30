@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP90 — 2026-12-30**
+**CP91 — 2026-12-30**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP90.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP91.md`
 
 Checkpoint anterior:
 
-`CP89`
+`CP90`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -220,3 +220,5 @@ em **Modo Continuidade**.
 - **CP89 — 2026-12-30:** incremento 47, preparação DEV-only #14 concluída e verificada independentemente, 124 pares/329 objetos/68 gaps, recibo e âncora reconciliados; proposta de adjudicação pendente aprovação. Política de verificações financeiras proporcionais atualizada. Gates/OES intactos.
 
 - **CP90 — 2026-12-30:** incremento 48, adjudicação DEV aprovada e vinculada ao manifesto, 32 células admitidas com lacunas; 73 testes sintéticos PASS; preflight identificou necessidade de adaptador/orquestrador formal e fechamento da identidade do runner antes do Execution Freeze. Gates/OES intactos.
+
+- **CP91 — 2026-12-30:** incremento 49, candidato offline de admissão analítica DEV e replay sintético por ilhas nas 32 células, 81 testes PASS; integração de seleção completa/saídas/autoridade formal e Execution Freeze pendentes. Gates/OES intactos.
