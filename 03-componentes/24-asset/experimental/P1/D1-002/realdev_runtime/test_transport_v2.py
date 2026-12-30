@@ -5,7 +5,7 @@ from real_dev_contract import source_plan
 from source_contract import ContractError
 import real_dev_transport as old
 import real_dev_transport_v2 as new
-from diagnostic_codes_v2 import safe_code
+from diagnostic_codes_v2 import safe_code, RequestProgress
 
 URL=source_plan()[0]["url"]
 class LocalConnection(http.client.HTTPConnection):
@@ -60,6 +60,14 @@ class TransportV2Test(unittest.TestCase):
         self.assertEqual(safe_code(ContractError("checksum/name mismatch")),"ARCHIVE_CHECKSUM_NAME")
         self.assertEqual(safe_code(ContractError("secret URL/body")),"CONTRACT_OTHER")
         self.assertEqual(safe_code(ValueError("secret URL/body")),"UNCLASSIFIED_FAILURE")
+    def test_status_and_progress_redaction(self):
+        for status,code in [(b"403 Forbidden",new.Failure.HTTP_ACCESS_DENIED),(b"404 Not Found",new.Failure.HTTP_NOT_FOUND),(b"429 Too Many Requests",new.Failure.HTTP_RATE_LIMIT),(b"503 Unavailable",new.Failure.HTTP_SERVER),(b"302 Found",new.Failure.HTTP_REDIRECT)]:
+            with self.assertRaises(new.TransportFault) as cm:run(new,b"abc",status=status)
+            self.assertEqual(cm.exception.code,code)
+        p=RequestProgress(Mock(side_effect=ContractError("secret error body")))
+        with self.assertRaises(ContractError) as cm:p(URL+".CHECKSUM",3,deadline=9)
+        self.assertEqual(p.event(cm.exception),{"code":"CONTRACT_OTHER","last_attempted_pair":1,"last_attempted_kind":"CHECKSUM"})
+        self.assertNotIn("secret",str(p.event(cm.exception)))
     def test_fixed_scope_and_limits(self):
         with self.assertRaises(new.TransportFault) as cm:new.bounded_get_candidate(URL+"?x=1",3,deadline=90,clock=lambda:0)
         self.assertEqual(cm.exception.code,new.Failure.SCOPE)

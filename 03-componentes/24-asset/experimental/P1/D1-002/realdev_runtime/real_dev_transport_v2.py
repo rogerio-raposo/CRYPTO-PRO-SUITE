@@ -32,6 +32,11 @@ class Failure(IntEnum):
     IO = 16
     WORKER_OUTPUT = 17
     WATCHDOG = 18
+    HTTP_ACCESS_DENIED = 19
+    HTTP_NOT_FOUND = 20
+    HTTP_RATE_LIMIT = 21
+    HTTP_SERVER = 22
+    HTTP_REDIRECT = 23
 
 class TransportFault(ContractError):
     def __init__(self, code):
@@ -96,7 +101,14 @@ def _direct_get(url, cap, deadline, *, clock=time.monotonic):
                                           "User-Agent":"CPS-Asset-DEV-preparation/1"})
         resp = conn.getresponse()
         try:
-            require(resp.status == 200, "HTTP status")
+            if resp.status != 200:
+                status=resp.status
+                code=(Failure.HTTP_ACCESS_DENIED if status in (401,403) else
+                      Failure.HTTP_NOT_FOUND if status==404 else
+                      Failure.HTTP_RATE_LIMIT if status==429 else
+                      Failure.HTTP_SERVER if 500<=status<=599 else
+                      Failure.HTTP_REDIRECT if 300<=status<=399 else Failure.HTTP_STATUS)
+                raise TransportFault(code)
             require(clock() < deadline, "HTTP deadline")
             # Reject ambiguous lengths or encodings. Transfer-Encoding chunked is allowed
             # only with no Content-Length; HTTPResponse handles framing.

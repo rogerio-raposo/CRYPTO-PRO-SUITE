@@ -8,6 +8,7 @@ import lifecycle_candidate as life
 import production_ports as ports
 import real_dev_acquirer as a
 import real_dev_transport_v2 as transport
+from diagnostic_codes_v2 import RequestProgress
 from real_dev_contract import require
 from source_contract import canonical,sha
 from pathlib import Path
@@ -57,7 +58,7 @@ def candidate_bind(stage,*,scope,code_sha,request,bind=ports.bind):
     # Only the executor transport changes. Existing role/port constraints stay.
     if stage=="execute":
         require(set(p)=={"api","pg","aws","transport"},"executor ports")
-        return p|{"transport":transport.bounded_get_candidate}
+        return p|{"transport":RequestProgress(transport.bounded_get_candidate)}
     require("transport" not in p,"unexpected transport")
     return p
 

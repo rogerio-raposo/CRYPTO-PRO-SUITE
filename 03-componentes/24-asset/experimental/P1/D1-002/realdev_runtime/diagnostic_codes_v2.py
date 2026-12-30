@@ -38,3 +38,19 @@ def safe_code(exc):
     if type(exc) is ContractError and len(exc.args)==1 and type(exc.args[0]) is str:
         return CODES.get(exc.args[0], "CONTRACT_OTHER")
     return "UNCLASSIFIED_FAILURE"
+
+
+class RequestProgress:
+    """Retain only the public frozen plan ordinal, never URL or body in event."""
+    def __init__(self, transport):
+        from real_dev_contract import source_plan
+        self.transport=transport
+        self._ordinals={url:(i,kind) for i,p in enumerate(source_plan(),1)
+                       for url,kind in ((p["url"]+".CHECKSUM","CHECKSUM"),(p["url"],"ZIP"))}
+        self.last=(0,"NONE")
+    def __call__(self,url,cap,*,deadline):
+        self.last=self._ordinals.get(url,(0,"NONE"))
+        return self.transport(url,cap,deadline=deadline)
+    def event(self,exc):
+        i,kind=self.last
+        return {"code":safe_code(exc),"last_attempted_pair":i,"last_attempted_kind":kind}

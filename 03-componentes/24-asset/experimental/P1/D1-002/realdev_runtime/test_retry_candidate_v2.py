@@ -30,7 +30,7 @@ class RetryTest(unittest.TestCase):
         self.assertEqual(r.call_count,2)
     def test_inactive_binding_no_io(self):
         r=Mock();p=c.candidate_bind("execute",scope=self.scope(),code_sha="3"*64,request=r)
-        self.assertIs(p["transport"],t.bounded_get_candidate)
+        self.assertIs(p["transport"].transport,t.bounded_get_candidate)
         self.assertEqual(set(p),{"api","pg","aws","transport"})
         r.assert_not_called()
         v=c.candidate_bind("verify",scope=self.scope(),code_sha="3"*64,request=r)
