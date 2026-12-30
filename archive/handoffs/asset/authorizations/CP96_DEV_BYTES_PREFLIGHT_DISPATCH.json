@@ -1,0 +1,21 @@
+{
+  "kind": "DEV_BYTES_PREFLIGHT_DISPATCH",
+  "status_at_observation": "QUEUED",
+  "workflow_id": 474775709,
+  "run_id": 52821662925,
+  "attempt": 1,
+  "head_sha": "d2201fcdb9f8d6297cdd8441c559219fa24d043c",
+  "branch": "experiment/asset-p1-d1-002-real-dev-runner",
+  "event": "workflow_dispatch",
+  "actor": "rogerio-raposo",
+  "job_id": 163508696218,
+  "job_steps": null,
+  "created_at": "2026-12-30T19:17:14Z",
+  "updated_at": "2026-12-30T19:17:18Z",
+  "observed_at": "2026-12-30T19:22:36Z",
+  "approval_sha256": "62159ecd89b98bce1af1c5daae97cb91ffa43dcc74f3a7398777d8eb602b244e",
+  "formal_execution_authorized": false,
+  "terminal_evidence_available": false,
+  "retry_authorized": false,
+  "environment_protection_changed": false
+}
