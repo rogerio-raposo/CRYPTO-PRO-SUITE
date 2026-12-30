@@ -1,0 +1,31 @@
+{
+  "kind": "DEV_BYTES_PREFLIGHT_REPLACEMENT_DISPATCH",
+  "owner_decision": "Autorizado",
+  "prior_run": {
+    "id": 52821662925,
+    "job_id": 163508696218,
+    "conclusion": "cancelled",
+    "steps": null,
+    "runner_allocated": false,
+    "real_gets_evidenced": 0,
+    "head_sha": "d2201fcdb9f8d6297cdd8441c559219fa24d043c"
+  },
+  "workflow_id": 474775709,
+  "run_number": 3,
+  "run_id": 52845850724,
+  "attempt": 1,
+  "head_sha": "978e429d0a35df7bf0eac883a2033e77c0753599",
+  "branch": "experiment/asset-p1-d1-002-real-dev-runner",
+  "event": "workflow_dispatch",
+  "actor": "rogerio-raposo",
+  "job_id": 163590853795,
+  "status_at_observation": "QUEUED",
+  "job_steps": null,
+  "observed_at": "2026-12-30T21:42:53.921Z",
+  "approval_sha256": "7f970cd69b798af25390cbb113eeea98584e8e1f29cd2519f0838e4379bb99b7",
+  "approval_commit": "50faae31a0261b12399403ef8cc49a5f10ebfb97",
+  "formal_execution_authorized": false,
+  "terminal_evidence_available": false,
+  "retry_authorized": false,
+  "environment_protection_changed": false
+}
