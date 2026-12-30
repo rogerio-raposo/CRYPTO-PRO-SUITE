@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP85 — 2026-12-30**
+**CP86 — 2026-12-30**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP85.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP86.md`
 
 Checkpoint anterior:
 
-`CP84`
+`CP85`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -210,3 +210,5 @@ em **Modo Continuidade**.
 - **CP84 — 2026-12-30:** incremento 42, diagnóstico isolado BTCUSDT 1h 2021-02 PASS, checksum íntegro, 671 linhas/672 slots, uma linha com close antecipado dentro da hora (não coberto por CP82); ambos validadores DENIED. Inventário forense DEV completo proposto, pendente decisão; sem mudança de política, quarta preparação ou alteração de gates/OES.
 
 - **CP85 — 2026-12-30:** incremento 43, inventário forense DEV completo (124/124 pares, 248 requests), 90.572 linhas, 4 quarentenáveis CP82, 12 fatais early-close, 52 ausências de abertura, 68 slots não utilizáveis se excluídas anomalias; nova política estrita e pin de hashes propostos, sem execução real adicional ou alteração de gates/OES.
+
+- **CP86 — 2026-12-30:** incremento 44, política SOURCE_EARLY_CLOSE estrita aprovada e candidato offline isolado PASS, 124 pares/hash de origem congelados, 12 testes novos e 38 regressões PASS; quarta preparação real ainda não autorizada, gates/OES intactos.
