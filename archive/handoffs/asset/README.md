@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP92 — 2026-12-30**
+**CP93 — 2026-12-30**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP92.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP93.md`
 
 Checkpoint anterior:
 
-`CP91`
+`CP92`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -224,3 +224,5 @@ em **Modo Continuidade**.
 - **CP91 — 2026-12-30:** incremento 49, candidato offline de admissão analítica DEV e replay sintético por ilhas nas 32 células, 81 testes PASS; integração de seleção completa/saídas/autoridade formal e Execution Freeze pendentes. Gates/OES intactos.
 
 - **CP92 — 2026-12-30:** incremento 50, orquestração offline dois estágios, seis grupos/114 detectores artificiais com HOLD por suporte, grade estrutural medida separadamente, 86 testes PASS; integração de revisão/lock/autoridade formal e Execution Freeze pendentes. Gates/OES intactos.
+
+- **CP93 — 2026-12-30:** incremento 51, revisão privada sintética vinculada à seleção/referências/replays, quatro painéis e respostas simuladas, 93 testes PASS; autoridade/persistência de produção, validação conectada e Execution Freeze pendentes. Gates/OES intactos.
