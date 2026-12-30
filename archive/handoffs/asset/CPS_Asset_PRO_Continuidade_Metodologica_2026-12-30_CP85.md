@@ -1,0 +1,35 @@
+# Asset PRO — Continuidade Metodológica — CP85
+Data: 2026-12-30 (Recife). Artefato operacional não normativo, imutável.
+Ponteiro operacional de continuidade: archive/handoffs/asset/README.md
+Checkpoint anterior: CP84 — archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP84.md
+
+## Diagnóstico de continuidade
+Etapa 55, ASSET-P1-D1-002. Quinze refs CP84 idênticas na abertura; dezesseis refs ao fechamento. P0 PASS, D1-001 CLOSED/P1-REVISE, Design Freeze DF-01/CL01/CL02/CL03 intactos. CP58 integração sintética conectada, CP62 credenciais, CP63/64 pipeline/adapters, CP65 âncora/storage, CP66 backup e recuperação lógica, CP67–71 runtime/locks, CP77 admissão e prova concorrência preservados. CP40 retenção, CP41 autonomia, CP49 Free, CP52 risco residual, CP76/77 proporcionalidade/simplificação preservados. Autoridade independente adiada. CP83 terceira preparação DENIED, três claims consumidos preservados, zero objetos/manifestos/recibos naquele fechamento. CP84 diagnóstico dirigido PASS. Sem Execution Freeze, DEV formal, VAL/HOLDOUT, OES ou alteração de detector/estrutura/locks/gates. DF-QA-001 aberto e adiado no roadmap Data Feed (PR #2).
+
+## Inventário forense autorizado: COMPLETE / PASS de diagnóstico
+Branch experiment/asset-p1-d1-002-cp85-dev-inventory, SHA d8c0323e0d60443a20544d25c0aa4d0d88c18776, isolada a partir do CP84; três arquivos novos e workflow modificado apenas nessa branch, inventários verificados, oito testes locais novos PASS, 15 hospedados PASS. Actions Free teto US$0/US$0 e uso pago bloqueado antes do disparo. Run único https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/actions/runs/52684785656, job 163047207035 SUCCESS. Exatamente 124 pares/248 requests, 4.805.958 bytes recebidos, 124 ZIP/checksums íntegros e 124 varreduras completas. Sem credenciais operacionais, claim, SQL/S3, publicação de dataset ou execução formal. Limites 20 MiB ZIP, 4096 bytes checksum, 128 MiB total e 1800 s, sem retry. 
+90.624 slots horários esperados em meses completos; 90.572 linhas recebidas, 90.556 sem anomalias, 4 close-before-open elegíveis CP82, 12 early-close fatais sob política vigente. 52 slots sem abertura e 68 slots sem candle utilizável se excluídas as 16 anomalias. 108 arquivos aceitos sem quarentena, 4 aceitos com quarentena, 12 negados. 112 aceitos com hashes de linhas e proveniência idênticos entre produtor e verificador; 12 negados por ambos (códigos de motivo diferem). Não houve falha de integridade/ZIP/colunas/decimais utilizados/OHLC/ordem/duplicidade/alinhamento/mês detectada; não se comprova semântica de campos não usados nem autenticidade econômica. Todos 4 ativos (BTC/ETH/SOL/XRP) com os mesmos 4 horários de anomalia: 2020-12 close-before-open; 2021-02, 2021-04 e 2023-03 early-close; 13 slots ausentes por ativo e 4 anomalias. 24 arquivos têm lacunas de abertura (2020-11, 2020-12, 2021-02, 2021-03, 2021-04, 2023-03). Contagem em meses completos, não adjudicação de janelas analíticas. Recálculo independente de totais, identidades ordenadas, conservação, hashes de anomalias (sem amostras truncadas) e SHA256 de registros ac46b876c473b1f93481fc78b06db0a1f24871e3a488337b2b325076cdf673e4 PASS. CP84 BTC 2021-02 hashes coincidem. Evidência quatro JSONL por ativo, na ordem BTC/ETH/SOL/XRP, em pasta do experimento. Registro 03-componentes/24-asset/experimental/P1/D1-002/TECHNICAL_INCREMENT_43.md, commit f0e1fb675b00952194d9432af3be9c0d811e01f7.
+
+## Proposta prospectiva para decisão
+Preservar CP82 e acrescentar somente classe SOURCE_EARLY_CLOSE: abertura válida em mês UTC, alinhada, ordem estrita abrangendo todos os registros; close na mesma unidade/largura/mês estritamente posterior ao open e estritamente anterior ao close canônico (open+1h-precisão); todos demais campos usados válidos. Quarentena integral da linha, não corrigir timestamp/preço nem aproximar por tolerância; preservação raw/checksum, ordinal, hash e timestamps originais; não interpolar/bridging, suprimir buckets incompletos, separar ilhas, GAPS_REQUIRE_ADJUDICATION permanece. Close igual a open, tardio, mês/unidade/largura incorretos, ordem/duplicidade, checksum/ZIP/schema/decimal/OHLC inválidos ou arquivo sem linhas aceitas continuam fatais. Exigir paridade verificador independente, manifesto hash-bound e hashes de origem CP85 na preparação posterior; divergência de fonte interrompe para revisão. Sem ampliação da política até decisão. Previsão para meses completos: 16 quarentenas, 90.556 linhas limpas, 68 slots indisponíveis; não é PASS da preparação. DF-QA-001 permanece aberto para revisão posterior, CP85 evidência adicional. Não executar quarta preparação sem decisão operacional própria.
+
+## Ponto exato de retomada
+Freshness Gate dezesseis refs:
+- CRYPTO-PRO-SUITE / main: CP85 (commit de publicação; parent 39294fd184d3acc6185cf59df66d1a8562cdf04c).
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-implementation: f0e1fb675b00952194d9432af3be9c0d811e01f7.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-real-dev-runner: 60a0401d19d8af0020350a9e6061d82ee036e774.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor: bd33025b4fe291b03bd9ea39cedc41e4a0774d98.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-connected-int54-runner: 1445f477b56309bbe7c1269e6eebdbd487de3657.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-int54-anchor: 49f4feddbb47561096fc87d183f8330033372c5f.
+- crypto-pro-datafeed / experiment/asset-p1-d1-002-preparation: 10ee2f2e20b01c374968af61f237800ed1c128ae.
+- crypto-pro-datafeed / experiment/asset-p1-d1-002-real-dev-preparation: 81316bcbfb71a37cd0cfd59bf610df914799af7b.
+- cps-asset-recovery / main: d1a5187a0d946c2b9102579abde0cc126a728379.
+- cps-asset-governance / main: f54df4042aeab87e900164ad3c2534f06cda2c90.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor-02: d12ce4df3db4ae451720863ab65556505da969e9.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp81-timestamp-diagnostic: 6a1664117f7273f8a25e590f5513e60290b37f5e.
+- crypto-pro-datafeed / main: f3e05d4640b4d97969aafffbf9ce06b2a2e16f97.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor-03: bd5fd41201c6ab235a717a5124a5c3623943a5ad.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp84-timestamp-diagnostic: 6954d7e8fbc04c26cfbaf080f4d2851f8c267a45.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp85-dev-inventory: d8c0323e0d60443a20544d25c0aa4d0d88c18776.
+
+Próximo: decisão prospectiva única para classe SOURCE_EARLY_CLOSE estrita e pin de hashes de origem do inventário; se aprovada, implementar candidato offline, testes negativos e reconstrução independente sem live retry. Nenhuma autorização para quarta preparação neste CP. Control polished-cherry-87414922/br-misty-river-blkalshl, real DEV mute-paper-13705620/br-sweet-star-bmy4pcjp, bucket privado dev-real; credenciais existentes preservadas, S3 RW/RO expiram 2027-01-28. Plano f3aa6cc60aef887b949babbced7ac737b02bdaf8576b36b029edc9e8007a6c57, eligibility fd04e9067ad55e94a8b787b6c0443b4bd68ac71701b826252a2829dd0cfed4ad; limites CP80/83 preservados. Sem Execution Freeze, DEV formal, VAL/HOLDOUT.

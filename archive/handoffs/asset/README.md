@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP84 — 2026-12-30**
+**CP85 — 2026-12-30**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP84.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP85.md`
 
 Checkpoint anterior:
 
-`CP83`
+`CP84`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -208,3 +208,5 @@ em **Modo Continuidade**.
 - **CP83 — 2026-12-30:** incremento 41, terceira preparação real DEV autorizada e despachada, run 52681482768 offline/authority PASS, executor DENIED ARCHIVE_TIMESTAMP no par 5 (BTCUSDT 1h 2021-02); três claims consumidas, zero objetos/manifests/recibos, diagnóstico dirigido pendente, sem quarto disparo. Gates/OES intactos.
 
 - **CP84 — 2026-12-30:** incremento 42, diagnóstico isolado BTCUSDT 1h 2021-02 PASS, checksum íntegro, 671 linhas/672 slots, uma linha com close antecipado dentro da hora (não coberto por CP82); ambos validadores DENIED. Inventário forense DEV completo proposto, pendente decisão; sem mudança de política, quarta preparação ou alteração de gates/OES.
+
+- **CP85 — 2026-12-30:** incremento 43, inventário forense DEV completo (124/124 pares, 248 requests), 90.572 linhas, 4 quarentenáveis CP82, 12 fatais early-close, 52 ausências de abertura, 68 slots não utilizáveis se excluídas anomalias; nova política estrita e pin de hashes propostos, sem execução real adicional ou alteração de gates/OES.
