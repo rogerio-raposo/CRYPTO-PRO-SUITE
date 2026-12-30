@@ -1,0 +1,11 @@
+{
+  "kind": "PREFLIGHT_RETRY_IDENTITY_ONLY",
+  "checkpoint": "CP97",
+  "supersedes_run_id": 52821662925,
+  "supersedes_head": "d2201fcdb9f8d6297cdd8441c559219fa24d043c",
+  "prior_conclusion": "cancelled",
+  "prior_steps": null,
+  "owner_decision": "Autorizado",
+  "scope": "one replacement read-only preflight; no functional changes",
+  "recorded_at": "2026-12-30T21:41:09.094Z"
+}
