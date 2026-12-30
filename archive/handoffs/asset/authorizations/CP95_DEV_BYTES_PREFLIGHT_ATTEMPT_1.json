@@ -1,0 +1,23 @@
+{
+  "kind": "DEV_BYTES_PREFLIGHT_ATTEMPT",
+  "status": "BLOCKED_BEFORE_RUNNER",
+  "workflow_id": 474775709,
+  "run_id": 52820562999,
+  "attempt": 1,
+  "head_sha": "7f1c37d4a6cb62ed4f7c60e65e0d9e7bafe7864c",
+  "branch": "experiment/asset-p1-d1-002-analytical-preflight-runner",
+  "event": "workflow_dispatch",
+  "actor": "rogerio-raposo",
+  "conclusion": "failure",
+  "job_id": 163504951560,
+  "job_steps": null,
+  "run_started_at": "2026-12-30T19:10:50Z",
+  "run_updated_at": "2026-12-30T19:10:54Z",
+  "annotation": "Branch experiment/asset-p1-d1-002-analytical-preflight-runner is not allowed to deploy to cps-realdev-verifier due to environment protection rules.",
+  "approval_sha256": "218427306053c4a2d0cbc8ca0c14fba6434dc4c185a3a95563245e303eeb2ce3",
+  "s3_gets": 0,
+  "market_bytes": 0,
+  "formal_execution_authorized": false,
+  "retry_authorized": false,
+  "environment_protection_changed": false
+}

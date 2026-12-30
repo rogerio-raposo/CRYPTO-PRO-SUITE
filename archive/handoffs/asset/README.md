@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP95 — 2026-12-30**
+**CP96 — 2026-12-30**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP95.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP96.md`
 
 Checkpoint anterior:
 
-`CP94`
+`CP95`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -230,3 +230,5 @@ em **Modo Continuidade**.
 - **CP94 — 2026-12-30:** incremento 52, candidato offline de autoridade única, leitura limitada e persistência privada; 98 testes PASS, inventário de 64 objetos por metadados, SQL draft e identidade candidata; preflight conectado e Execution Freeze pendentes. Gates/OES intactos.
 
 - **CP95 — 2026-12-30:** incremento 53, preflight candidato read-only, 106 testes offline PASS, identidade de bundle/lock e plano proporcional de recuperação; próxima ação depende de autorização específica para ativação/despacho único de preflight. Gates/OES intactos.
+
+- **CP96 — 2026-12-30:** incremento 54, único despacho read-only autorizado rejeitado pela proteção de branch do environment antes do runner (zero GET); sem alteração de proteção ou retry. Nova tentativa exige autorização renovada. Gates/OES intactos.
