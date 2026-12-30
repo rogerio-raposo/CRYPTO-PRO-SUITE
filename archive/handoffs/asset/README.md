@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP88 — 2026-12-30**
+**CP89 — 2026-12-30**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP88.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP89.md`
 
 Checkpoint anterior:
 
-`CP87`
+`CP88`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -216,3 +216,5 @@ em **Modo Continuidade**.
 - **CP87 — 2026-12-30:** incremento 45, quarta preparação despachada, 18 testes locais/hospedados PASS, authority DENIED antes de claim por omissão de seed administrativo pré-despacho (diagnóstico genérico); executor SKIPPED, zero aquisição real, três claims anteriores preservados, despacho substitutivo pendente autorização. Gates/OES intactos.
 
 - **CP88 — 2026-12-30:** incremento 46, seed administrativo verificado antes do único despacho substitutivo #14, offline/authority PASS, executor em curso e claim 05 consumida; reconciliação terminal pendente. Gates/OES intactos.
+
+- **CP89 — 2026-12-30:** incremento 47, preparação DEV-only #14 concluída e verificada independentemente, 124 pares/329 objetos/68 gaps, recibo e âncora reconciliados; proposta de adjudicação pendente aprovação. Política de verificações financeiras proporcionais atualizada. Gates/OES intactos.
