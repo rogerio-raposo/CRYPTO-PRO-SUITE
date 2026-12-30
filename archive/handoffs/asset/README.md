@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP93 — 2026-12-30**
+**CP94 — 2026-12-30**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP93.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP94.md`
 
 Checkpoint anterior:
 
-`CP92`
+`CP93`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -226,3 +226,5 @@ em **Modo Continuidade**.
 - **CP92 — 2026-12-30:** incremento 50, orquestração offline dois estágios, seis grupos/114 detectores artificiais com HOLD por suporte, grade estrutural medida separadamente, 86 testes PASS; integração de revisão/lock/autoridade formal e Execution Freeze pendentes. Gates/OES intactos.
 
 - **CP93 — 2026-12-30:** incremento 51, revisão privada sintética vinculada à seleção/referências/replays, quatro painéis e respostas simuladas, 93 testes PASS; autoridade/persistência de produção, validação conectada e Execution Freeze pendentes. Gates/OES intactos.
+
+- **CP94 — 2026-12-30:** incremento 52, candidato offline de autoridade única, leitura limitada e persistência privada; 98 testes PASS, inventário de 64 objetos por metadados, SQL draft e identidade candidata; preflight conectado e Execution Freeze pendentes. Gates/OES intactos.
