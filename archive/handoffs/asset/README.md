@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP76 — 2026-12-29**
+**CP77 — 2026-12-29**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP76.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP77.md`
 
 Checkpoint anterior:
 
-`CP75`
+`CP76`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -191,4 +191,6 @@ em **Modo Continuidade**.
 
 - **CP75 — 2026-12-29:** chave de governança provisionada, prova fixa hospedada e verificação independente PASS não autorizador, PAT temporário revogado e Codespace parado; mailbox/handoff e ativação real pendentes à época; checkpoint anterior.
 
-- **CP76 — 2026-12-29:** três decisões de simplificação aprovadas, autoridade independente adiada, contrato de ativação offline PASS e integração CLI pendente; sem execução real, gates/OES intactos; checkpoint vigente.
+- **CP76 — 2026-12-29:** três decisões de simplificação aprovadas, autoridade independente adiada, contrato de ativação offline PASS e integração CLI pendente; sem execução real, gates/OES intactos; checkpoint anterior.
+
+- **CP77 — 2026-12-29:** CLI simplificada candidata, 18 testes locais/hospedados e admissão GitHub read-only PASS, disputa SQL sintética/replay PASS, live entry desativada; decisão única de prontidão e autorização real pendentes; checkpoint vigente.
