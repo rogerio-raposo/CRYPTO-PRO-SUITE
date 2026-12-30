@@ -1,5 +1,5 @@
 # Approved DEV-only manual dispatch. No push/schedule/formal execution.
-name: Asset D1-002 real DEV preparation only (authorized retry 03)
+name: Asset D1-002 real DEV preparation only (authorized retry 04)
 'on':
   workflow_dispatch:
     inputs:
@@ -40,10 +40,12 @@ jobs:
       run: 'sha256sum -c CANDIDATE_SHA256SUMS
 
         for f in CP67_SHA256SUMS CP68_SHA256SUMS CP69_SHA256SUMS CP70_SHA256SUMS CP71_SHA256SUMS
-        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS; do sha256sum -c "$f" || exit
+        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS CP87_SHA256SUMS; do sha256sum -c "$f" || exit
         1; done
 
         (cd cp82_quarantine && sha256sum -c CP82_SHA256SUMS) || exit 1
+
+        (cd cp86_quarantine && sha256sum -c CP86_SHA256SUMS) || exit 1
 
         python3 -c ''import sys,platform; assert sys.version_info[:2]==(3,12) and
         platform.machine()=="x86_64" and sys.platform=="linux"''
@@ -55,6 +57,12 @@ jobs:
         --no-deps --no-cache-dir -r requirements-hosted.lock
 
         "$RUNNER_TEMP/cps-realdev-venv/bin/python" -m pip check'
+    - name: Offline CP86/CP87 regression before admission
+      working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
+      run: |
+        "$RUNNER_TEMP/cps-realdev-venv/bin/python" -m unittest -v test_stage_cli_release_v4
+        cd cp86_quarantine
+        PYTHONPATH=.:.. "$RUNNER_TEMP/cps-realdev-venv/bin/python" -m unittest -v test_cp86_quarantine
     - name: Admission before operational credentials
       working-directory: 03-componentes/24-asset/experimental/P1/D1-002/realdev_runtime
       env:
@@ -62,7 +70,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py offline
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py offline
         precheck'
     - name: Run owner-authorized DEV preparation stage
       id: stage
@@ -72,7 +80,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py offline
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py offline
         execute'
   authority:
     if: github.ref == 'refs/heads/experiment/asset-p1-d1-002-real-dev-runner' && github.run_attempt
@@ -97,10 +105,12 @@ jobs:
       run: 'sha256sum -c CANDIDATE_SHA256SUMS
 
         for f in CP67_SHA256SUMS CP68_SHA256SUMS CP69_SHA256SUMS CP70_SHA256SUMS CP71_SHA256SUMS
-        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS; do sha256sum -c "$f" || exit
+        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS CP87_SHA256SUMS; do sha256sum -c "$f" || exit
         1; done
 
         (cd cp82_quarantine && sha256sum -c CP82_SHA256SUMS) || exit 1
+
+        (cd cp86_quarantine && sha256sum -c CP86_SHA256SUMS) || exit 1
 
         python3 -c ''import sys,platform; assert sys.version_info[:2]==(3,12) and
         platform.machine()=="x86_64" and sys.platform=="linux"''
@@ -119,7 +129,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py authority
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py authority
         precheck'
     - name: Run owner-authorized DEV preparation stage
       id: stage
@@ -132,7 +142,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py authority
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py authority
         execute'
     outputs:
       grant: ${{ steps.stage.outputs.grant }}
@@ -161,10 +171,12 @@ jobs:
       run: 'sha256sum -c CANDIDATE_SHA256SUMS
 
         for f in CP67_SHA256SUMS CP68_SHA256SUMS CP69_SHA256SUMS CP70_SHA256SUMS CP71_SHA256SUMS
-        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS; do sha256sum -c "$f" || exit
+        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS CP87_SHA256SUMS; do sha256sum -c "$f" || exit
         1; done
 
         (cd cp82_quarantine && sha256sum -c CP82_SHA256SUMS) || exit 1
+
+        (cd cp86_quarantine && sha256sum -c CP86_SHA256SUMS) || exit 1
 
         python3 -c ''import sys,platform; assert sys.version_info[:2]==(3,12) and
         platform.machine()=="x86_64" and sys.platform=="linux"''
@@ -183,7 +195,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py executor
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py executor
         precheck'
     - name: Run owner-authorized DEV preparation stage
       id: stage
@@ -199,7 +211,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py executor
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py executor
         execute'
     outputs:
       execution: ${{ steps.stage.outputs.execution }}
@@ -229,10 +241,12 @@ jobs:
       run: 'sha256sum -c CANDIDATE_SHA256SUMS
 
         for f in CP67_SHA256SUMS CP68_SHA256SUMS CP69_SHA256SUMS CP70_SHA256SUMS CP71_SHA256SUMS
-        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS; do sha256sum -c "$f" || exit
+        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS CP87_SHA256SUMS; do sha256sum -c "$f" || exit
         1; done
 
         (cd cp82_quarantine && sha256sum -c CP82_SHA256SUMS) || exit 1
+
+        (cd cp86_quarantine && sha256sum -c CP86_SHA256SUMS) || exit 1
 
         python3 -c ''import sys,platform; assert sys.version_info[:2]==(3,12) and
         platform.machine()=="x86_64" and sys.platform=="linux"''
@@ -251,7 +265,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py verifier
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py verifier
         precheck'
     - name: Run owner-authorized DEV preparation stage
       id: stage
@@ -270,7 +284,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py verifier
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py verifier
         execute'
     outputs:
       verified: ${{ steps.stage.outputs.verified }}
@@ -301,10 +315,12 @@ jobs:
       run: 'sha256sum -c CANDIDATE_SHA256SUMS
 
         for f in CP67_SHA256SUMS CP68_SHA256SUMS CP69_SHA256SUMS CP70_SHA256SUMS CP71_SHA256SUMS
-        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS; do sha256sum -c "$f" || exit
+        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS CP87_SHA256SUMS; do sha256sum -c "$f" || exit
         1; done
 
         (cd cp82_quarantine && sha256sum -c CP82_SHA256SUMS) || exit 1
+
+        (cd cp86_quarantine && sha256sum -c CP86_SHA256SUMS) || exit 1
 
         python3 -c ''import sys,platform; assert sys.version_info[:2]==(3,12) and
         platform.machine()=="x86_64" and sys.platform=="linux"''
@@ -323,7 +339,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py signer
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py signer
         precheck'
     - name: Run owner-authorized DEV preparation stage
       id: stage
@@ -338,7 +354,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py signer
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py signer
         execute'
     outputs:
       terminal: ${{ steps.stage.outputs.terminal }}
@@ -369,10 +385,12 @@ jobs:
       run: 'sha256sum -c CANDIDATE_SHA256SUMS
 
         for f in CP67_SHA256SUMS CP68_SHA256SUMS CP69_SHA256SUMS CP70_SHA256SUMS CP71_SHA256SUMS
-        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS; do sha256sum -c "$f" || exit
+        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS CP87_SHA256SUMS; do sha256sum -c "$f" || exit
         1; done
 
         (cd cp82_quarantine && sha256sum -c CP82_SHA256SUMS) || exit 1
+
+        (cd cp86_quarantine && sha256sum -c CP86_SHA256SUMS) || exit 1
 
         python3 -c ''import sys,platform; assert sys.version_info[:2]==(3,12) and
         platform.machine()=="x86_64" and sys.platform=="linux"''
@@ -391,7 +409,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py publisher
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py publisher
         precheck'
     - name: Run owner-authorized DEV preparation stage
       id: stage
@@ -405,7 +423,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py publisher
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py publisher
         execute'
     outputs:
       publication: ${{ steps.stage.outputs.publication }}
@@ -438,10 +456,12 @@ jobs:
       run: 'sha256sum -c CANDIDATE_SHA256SUMS
 
         for f in CP67_SHA256SUMS CP68_SHA256SUMS CP69_SHA256SUMS CP70_SHA256SUMS CP71_SHA256SUMS
-        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS; do sha256sum -c "$f" || exit
+        CP76_SHA256SUMS CP77_SHA256SUMS CP78_SHA256SUMS CP79_SHA256SUMS CP80_SHA256SUMS CP83_SHA256SUMS CP87_SHA256SUMS; do sha256sum -c "$f" || exit
         1; done
 
         (cd cp82_quarantine && sha256sum -c CP82_SHA256SUMS) || exit 1
+
+        (cd cp86_quarantine && sha256sum -c CP86_SHA256SUMS) || exit 1
 
         python3 -c ''import sys,platform; assert sys.version_info[:2]==(3,12) and
         platform.machine()=="x86_64" and sys.platform=="linux"''
@@ -460,7 +480,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py finish
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py finish
         precheck'
     - name: Run owner-authorized DEV preparation stage
       id: stage
@@ -478,7 +498,7 @@ jobs:
         APPROVAL_COMMIT: ${{ inputs.approval_commit }}
         APPROVAL_SHA: ${{ inputs.approval_sha }}
         EXPECTED_RUNNER_SHA: ${{ inputs.expected_runner_sha }}
-      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v3.py finish
+      run: '"$RUNNER_TEMP/cps-realdev-venv/bin/python" stage_cli_release_v4.py finish
         execute'
     outputs:
       completion: ${{ steps.stage.outputs.completion }}
