@@ -25,6 +25,7 @@ Este documento recupera problemas, dilemas, impasses, falhas, decisões de desen
 | Neon não gera a primeira senha SQL / Reset password | [LL-027](#ll-027) |
 | GitHub Actions QUEUED / waiting for runner | [LL-048](#ll-048) |
 | workflow_dispatch / environment bloqueia branch | [LL-047](#ll-047) |
+| GitHub recusa salvar novo environment | [LL-053](#ll-053) |
 | HTTP 403 no S3 | [LL-025](#ll-025) |
 | ARCHIVE_TIMESTAMP / fechamento impossível | [LL-043](#ll-043) |
 | Nova anomalia após corrigir uma anterior | [LL-044](#ll-044) |
@@ -46,11 +47,11 @@ Este documento recupera problemas, dilemas, impasses, falhas, decisões de desen
 - [Metodologia experimental, qualidade científica e revisão humana](#metodologia) — LL-010 a LL-022
 - [Ferramentas, ambiente, infraestrutura e credenciais](#infraestrutura) — LL-023 a LL-039
 - [Aquisição, Data Feed e integridade dos dados](#dados) — LL-040 a LL-046
-- [GitHub Actions, evidência e recuperação operacional](#execucao) — LL-047 a LL-052
+- [GitHub Actions, evidência e recuperação operacional](#execucao) — LL-047 a LL-053
 
 ## Catálogo de lições
 
-Cada lição contém a situação, a resposta registrada, a aprendizagem reutilizável, o estado e fontes documentais. O estado corresponde à **base CP111**, não deve ser interpretado como condição atual de infraestrutura ou autorização; consultar sempre o ponteiro vigente.
+Cada lição contém a situação, a resposta registrada, a aprendizagem reutilizável, o estado e fontes documentais. O estado corresponde à **base CP111 e atualizações posteriores explicitadas**, não deve ser interpretado como condição atual de infraestrutura ou autorização; consultar sempre o ponteiro vigente.
 
 <a id="governanca"></a>
 
@@ -303,7 +304,7 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 **NOLOGIN sem senha inicial não permite reset** — *Resolvido para bloqueio; seis custódias e autenticação pendentes no CP111*
 
 - **Situação:** CP56: Neon rejeitou reset inicial; CP110 repetiu a dificuldade (diálogo sem confirmação). Habilitar LOGIN sem senha não resolveu, revertido.
-- **Tratamento / resultado:** CP56 procedimento: sob administrador autorizado, criar senha inicial aleatória dentro do PostgreSQL por DO (duas gen_random_uuid(), sem retorno nem literal, NOLOGIN e validade). Depois reset final pelo Console, cofre GitHub environment restrito, conferência sem revelar valor, só habilitar LOGIN após custódia. CP111 reproduziu reset e cofre da claim; 7/7 senhas iniciais internas, 1/7 finais no cofre, tudo NOLOGIN.
+- **Tratamento / resultado:** CP56 procedimento: sob administrador autorizado, criar senha inicial aleatória dentro do PostgreSQL por DO (duas gen_random_uuid(), sem retorno nem literal, NOLOGIN e validade). Depois reset final pelo Console, cofre GitHub environment restrito, conferência sem revelar valor, só habilitar LOGIN após custódia. CP111 reproduziu reset e cofre da claim; 7/7 senhas iniciais internas, 1/7 finais no cofre, tudo NOLOGIN. CP113 reproduziu com sucesso finalize e verify, 3/7 finais em custódia (Control 3/3); quatro DEV pendentes por recusa externa de criar environment, não por falha Neon (LL-053).
 - **Lição reutilizável:** Antes de repetir reset, localizar CP56 / TECHNICAL_INCREMENT_14. Confirmar role/branch certa, pré-condições, log seguro, validade, menor privilégio, confirmação de reset e persistência nominal. Não reexecutar DO/reset já concluídos, nem transferir senha no chat, arquivo ou log. Clipboard vazio não comprova transferência; conferir campo visível/igualdade em memória sem emitir segredo.
 - **Evidência:** [CP55](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP55.md), [CP56](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP56.md), [CP61](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP61.md), [CP66](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP66.md), [CP110](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP110.md), [CP111](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP111.md).
 
@@ -541,6 +542,15 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 - **Lição reutilizável:** testar os contratos do provedor que importam ao runtime com marcador artificial e negativa concreta; range precisa ContentRange e tamanho exatos. Não confundir guarda condicional por operação com garantia IAM de impossibilidade de DeleteObject/overwrite pela mesma identidade (consultar as lições sobre Isolamento S3 e Saídas analíticas).
 - **Evidência:** [CP57](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP57.md), [CP62](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP62.md), [CP64](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP64.md), [CP65](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP65.md), [CP102](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP102.md), [CP103](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP103.md).
 
+### LL-053
+
+**GitHub recusa a criação de novo environment** — *Aberto; causa não determinada*
+
+- **Situação:** CP113, depois de dois environments Control novos criados e protegidos, a UI GitHub retornou "There was an error saving your new environment." para o primeiro environment DEV, sem diagnóstico específico.
+- **Tratamento / resultado:** Reconciliada a lista, ausência confirmada; uma tentativa controlada adicional com o nome exato foi recusada. Inventário final confirmou ausência dos quatro DEV e signer, três Control preservados. Nenhuma credencial DEV foi resetada e nenhum login/dispatch ativado. GitHub Status indicava incidente recente de fila de runners resolvido, sem nexo causal demonstrado com a operação de environments.
+- **Lição reutilizável:** Configurar e confirmar destino restrito antes de reset/transferência; reconciliar efeitos externos após erro genérico antes de qualquer repetição, preservar segredos já custodiados, distinguir falha UI de limite de plano ou incidente e investigar rota autorizada alternativa antes de nova tentativa. Não ampliar proteção ou compartilhar cofre para contornar falha. Este é tratamento seguro do impasse, ainda não solução comprovada.
+- **Evidência:** [CP113](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP113.md), [workflow candidato CP109](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/blob/3ff5ee7ac3a88829b2527ffe04bf02a5a762ddc0/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_TECHNICAL_WORKFLOW_CANDIDATE.yml), [GitHub Status](https://www.githubstatus.com/history).
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -594,3 +604,4 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | Data | Entradas | Base / motivação |
 |---|---|---|
 | 2026-12-31 | LL-001–LL-052 | Criação solicitada pelo proprietário após recorrência do impedimento Neon CP110–111; consolidação CP01–CP111 e documentação técnica. |
+| 2026-12-31 | LL-027, LL-053 | CP113: dois resets/custódias Control confirmados; recusa GitHub de novo environment DEV registrada como aberta. |
