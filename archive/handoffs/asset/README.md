@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP103 — 2026-12-31**
+**CP104 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP103.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP104.md`
 
 Checkpoint anterior:
 
-`CP102`
+`CP103`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -246,3 +246,4 @@ em **Modo Continuidade**.
 - **CP102 — 2026-12-31:** incremento 60, limitação IAM S3 de branch identificada, alternativa de saída privada PostgreSQL DEV proposta (não aprovada), consulta ACL candidata e medição sintética de volume registradas; decisão de persistência pendente, nenhum acesso conectado. Gates/OES intactos.
 
 - **CP103 — 2026-12-31:** incremento 61, saída PostgreSQL DEV aprovada, DDL/ACL/port relacional candidatos offline e correção material de cegamento; 113 regressões PASS, formal desativado, integração analítica e validação conectada dos novos controles pendentes. Gates/OES intactos.
+- **CP104 — 2026-12-31:** Incremento 62: candidato integrado admissão/seleção/RESULT relacional/recibo e revisão sintética offline, 121 regressões PASS; portas formais, runner/ACL/signer/CAS reais e validação conectada pendentes. Formal entry desativada; gates/OES intactos.
