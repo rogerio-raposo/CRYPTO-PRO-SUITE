@@ -35,10 +35,15 @@ def read_answers(text,manifests):
     return out|{"sha256":sha256_obj(out)}
 
 def prepare_panels(manifest,ordinal,rows,w,profile_runs,alias_map):
-    """Verify frozen sample and exact selected focal; render no future candles."""
+    """Synthetic-only public preparation route."""
+    if any(x.get("instrument")!="SYNTHETIC_ONLY" for x in rows):raise ValueError("real review rendering disabled")
+    return _prepare_admitted_panels(manifest,ordinal,rows,w,profile_runs,alias_map,instrument="SYNTHETIC_ONLY")
+
+def _prepare_admitted_panels(manifest,ordinal,rows,w,profile_runs,alias_map,*,instrument):
+    """Private shared computation; admission contract is the caller's responsibility."""
+    if not rows or any(x.get("instrument")!=instrument for x in rows):raise ValueError("review instrument identity")
     if manifest.get("manifest_sha256")!=sha256_obj({k:v for k,v in manifest.items() if k!="manifest_sha256"}):raise ValueError("manifest hash mismatch")
     if alias_map!=blinded_alias_map(list(profile_runs)) or manifest["alias_map_sha256"]!=sha256_obj(alias_map):raise ValueError("alias identity")
-    if any(x.get("instrument")!="SYNTHETIC_ONLY" for x in rows):raise ValueError("real review rendering disabled")
     if type(ordinal)!=int or not 1<=ordinal<=len(manifest["cases"]):raise ValueError("invalid ordinal")
     c=manifest["cases"][ordinal-1]
     if c["status"]!="SELECTED":raise ValueError("no selected case")
