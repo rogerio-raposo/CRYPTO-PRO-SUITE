@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP113 — 2026-12-31**
+**CP114 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP113.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP114.md`
 
 Checkpoint anterior:
 
-`CP112`
+`CP113`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -266,3 +266,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP112 — 2026-12-31:** Registro vivo de conhecimento Asset PRO criado com 52 lições e referências CP01–111; estado técnico, autorização, ponto de retomada e gates CP111 preservados, sem novas operações conectadas.
 
 - **CP113 — 2026-12-31:** Incremento 70: Control 3/3 credenciais em custódia protegida, 3/7 total; criação do primeiro environment DEV recusada duas vezes, ausência confirmada, causa aberta; quatro resets DEV e signer restantes. LL-027 atualizada, LL-053 nova; autorização não consumida, sem dispatch/seed/LOGIN e gates/OES intactos.
+
+- **CP114 — 2026-12-31:** Incremento 71: contraprova GitHub com ambiente DEV Verify também recusada; Free público suporta environments, sem teto documentado de 12; causa aberta, rota REST administrativa mínima proposta, autorização específica pendente. Control 3/7 preservado, sem reset/LOGIN/dispatch. LL-053 atualizada; gates/OES intactos.
