@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP110 — 2026-12-31**
+**CP111 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP110.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP111.md`
 
 Checkpoint anterior:
 
-`CP109`
+`CP110`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -256,3 +256,5 @@ em **Modo Continuidade**.
 - **CP109 — 2026-12-31:** Incremento 67: correção SQL mínima offline, CA Certifi upstream medido e bundle CP109, 139 regressões PASS; nova aplicação DEV e ciclo artificial único aguardam autorização renovada. Control 98/98 preservado, gates/OES intactos.
 
 - **CP110 — 2026-12-31:** Incremento 68: migração DEV corrigida PASS, ACL 100/100; sete identidades NOLOGIN, branch runner e environment claim protegido criados; geração de credencial UI sem confirmação, HOLD operacional. Sem dispatch ou seed; gates/OES intactos.
+
+- **CP111 — 2026-12-31:** Incremento 69: workaround CP56 reproduzido, 7/7 senhas iniciais internas com NOLOGIN, reset e custódia claim 1/7 confirmados; seis resets/custódias e demais preparativos pendentes. Sem dispatch/seed; gates/OES intactos.
