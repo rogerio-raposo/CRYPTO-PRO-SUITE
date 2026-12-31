@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP107 — 2026-12-31**
+**CP108 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP107.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP108.md`
 
 Checkpoint anterior:
 
-`CP106`
+`CP107`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -250,3 +250,5 @@ em **Modo Continuidade**.
 - **CP105 — 2026-12-31:** Incremento 63: portas formais SQL candidatas offline, vínculo session_user no draft Control, 126 regressões PASS; hosted/ACL/driver/lock/signer/CAS e validação conectada pendentes, entrada live desativada. Gates/OES intactos.
 - **CP106 — 2026-12-31:** Incremento 64: terminal segregado/signer/CAS mock, driver TLS e lock/inventário formal 103 arquivos candidatos, 130 regressões PASS e 4 direcionados finais PASS; runner real, cap, validação conectada e Freeze pendentes. Live desativado; gates/OES intactos.
 - **CP107 — 2026-12-31:** Incremento 65: candidato hospedado artificial, propósito SQL segregado, 14 jobs inativos, 134 regressões PASS e 7 direcionados finais PASS; plano único técnico conectado preparado, autorização pendente. Formal DEV desativado; gates/OES intactos.
+
+- **CP108 — 2026-12-31:** Incremento 66: plano artificial autorizado, Free confirmado, Control DDL aplicado e ACL 98/98 PASS; DEV DDL rejeitado 42601, rollback integral verificado; HOLD técnico, nenhum dispatch/seed/login; correção mínima e retomada pendentes. Gates/OES intactos.
