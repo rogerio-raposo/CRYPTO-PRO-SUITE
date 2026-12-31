@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP114 — 2026-12-31**
+**CP115 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP114.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP115.md`
 
 Checkpoint anterior:
 
-`CP113`
+`CP114`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -268,3 +268,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP113 — 2026-12-31:** Incremento 70: Control 3/3 credenciais em custódia protegida, 3/7 total; criação do primeiro environment DEV recusada duas vezes, ausência confirmada, causa aberta; quatro resets DEV e signer restantes. LL-027 atualizada, LL-053 nova; autorização não consumida, sem dispatch/seed/LOGIN e gates/OES intactos.
 
 - **CP114 — 2026-12-31:** Incremento 71: contraprova GitHub com ambiente DEV Verify também recusada; Free público suporta environments, sem teto documentado de 12; causa aberta, rota REST administrativa mínima proposta, autorização específica pendente. Control 3/7 preservado, sem reset/LOGIN/dispatch. LL-053 atualizada; gates/OES intactos.
+
+- **CP115 — 2026-12-31:** Incremento 72: API REST criou e protegeu os cinco environments restantes, 8/8 regras exatas reconciliadas; PAT temporário revogado, Codespace inativo. Custódia SQL 3/7, quatro resets DEV e signer pendentes. LL-053 resolvida no escopo, causa UI indeterminada; gates/OES intactos.
