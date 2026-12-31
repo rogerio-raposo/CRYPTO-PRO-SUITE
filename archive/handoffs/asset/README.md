@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP100 — 2026-12-31**
+**CP101 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP100.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP101.md`
 
 Checkpoint anterior:
 
-`CP99`
+`CP100`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -240,3 +240,5 @@ em **Modo Continuidade**.
 - **CP99 — 2026-12-31:** incremento 57, preflight conectado read-only #3 PASS, 32 células/64 objetos/96 ilhas e hashes reconciliados, autorização consumida e entrada temporária retirada; recuperação corpus atual requer autorização própria. Gates/OES intactos.
 
 - **CP100 — 2026-12-31:** incremento 58, recuperação proporcional integral CP89 autorizada e despachada em destino privado, run #1 52906109116 em progresso; acompanhar somente este run, sem novo acesso ou retry. Gates/OES intactos.
+
+- **CP101 — 2026-12-31:** incremento 59, recuperação lógica integral do corpus DEV CP89 PASS, 329 objetos/13.199.220 bytes, dois jobs SUCCESS, commit/blob/hashes reconciliados no destino privado; fechamento formal SQL/ACL/finalizador/revisor e Execution Freeze pendentes. Gates/OES intactos.
