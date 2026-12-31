@@ -39,33 +39,53 @@ class FixedRoleSql:
     Always require direct session identity and TLS, and close the connection.
     TLS hostname/certificate verification belongs to the future driver factory.
     """
-    def __init__(self,binding,factory):
+    def __init__(self,binding,factory,*,observe=None):
         require(type(binding) is Binding and binding.role in ROLE_SQL and
                 all(type(x) is str and re.fullmatch(r'[a-z_][a-z0-9_]{0,62}',x)
                     for x in (binding.login,binding.database)),'role binding')
         self.binding,self.factory=binding,factory
+        self.mark=observe or (lambda _:None)
 
     def __call__(self,role,sql,args):
+        self.mark('SQL_FIXED_QUERY')
         expected,n,write,width=ROLE_SQL[self.binding.role]
         require(role==self.binding.role and sql==expected and type(args) is tuple and len(args)==n,'fixed role query')
+        self.mark('SQL_CONNECT')
         db=self.factory()
         try:
+            self.mark('SQL_TRANSACTION')
             require(db.autocommit is False,'explicit transaction required')
             with db.cursor() as c:
                 if not write:c.execute('SET TRANSACTION READ ONLY')
+                self.mark('SQL_IDENTITY_QUERY')
                 c.execute(IDENTITY)
-                require(c.fetchone()==(self.binding.login,self.binding.login,self.binding.database,True)
+                self.mark('SQL_SESSION_IDENTITY')
+                identity=c.fetchone()
+                if identity==(self.binding.login,self.binding.login,self.binding.database,False):
+                    self.mark('SQL_TLS_EVIDENCE')
+                require(identity==(self.binding.login,self.binding.login,self.binding.database,True)
                         and c.fetchone() is None,'session role/database/TLS')
+                self.mark('SQL_EXECUTE')
                 c.execute(sql,args)
+                self.mark('SQL_RESULT_SHAPE')
                 row=c.fetchone()
                 require(type(row) is tuple and len(row)==width and c.fetchone() is None,'exact result row')
+            self.mark('SQL_COMMIT' if write else 'SQL_READ_ROLLBACK')
             if write:db.commit()
             else:db.rollback()
-            return row[0] if width==1 else row
         except BaseException:
-            db.rollback()
+            try:db.rollback()
+            except BaseException:
+                self.mark('SQL_ROLLBACK_FAILURE')
+                raise
             raise
-        finally:db.close()
+        finally:
+            try:db.close()
+            except BaseException:
+                self.mark('SQL_CLOSE_FAILURE')
+                raise
+        self.mark('PROTOCOL_AFTER_SQL')
+        return row[0] if width==1 else row
 
 def _evidence_values(s,e):
     require(type(e) is dict and set(e)=={'scope_sha','approval_sha','authorization_id','run_id','attempt'}
