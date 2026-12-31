@@ -61,10 +61,19 @@ def _selection(result, pin, identity, ledger):
         row = db.execute('SELECT manifest,status,result FROM claims WHERE identity=?',
                          (identity,)).fetchone()
     require(row == (pin, 'COMPLETE', h), 'no matching completed selection claim')
+    return _selection_contents(result,h)
+
+
+def _selection_evidence(result):
     groups, ev = _entries(result['groups']), _entries(result['evidence'])
     require(set(groups) == set(ev) == set(GROUPS), 'group scope')
     selection = plain(compose_all(groups))
     require(selection == result['selection'], 'selection group identity')
+    return selection,ev
+
+
+def _selection_contents(result,h):
+    selection,ev=_selection_evidence(result)
     ids = selection['candidates']
     require(selection['status'] == 'DIAGNOSTIC_PROPOSAL' and bool(ids),
             'review blocked without complete diagnostic proposal')
@@ -183,6 +192,15 @@ class _ReviewClaim:
 def prepare_review(manifest, pin, identity, selection, selection_ledger, review_store, read_blob):
     ids, ev, result_pin = _selection(selection, pin, identity, selection_ledger)
     cells = _read_fixture(manifest, pin, identity, _ReviewClaim(review_store, result_pin), read_blob)
+    binding,packet=_review_documents(cells,ids,ev,result_pin,identity,pin,
+                                    mode='SYNTHETIC_ONLY',renderer=prepare_panels)
+    review_store.finish(binding, packet)
+    return binding
+
+
+def _review_documents(cells,ids,ev,result_pin,identity,pin,*,mode,renderer):
+    """Shared recomputation of selected profiles and private/blind documents."""
+    require(set(cells)==set(scope('DEV')),'complete review input')
     reg = _profiles()
     runs, records, aliases = {}, [], {}
     # Validate all selected replay identities, metrics and references before sampling.
@@ -231,7 +249,7 @@ def prepare_review(manifest, pin, identity, selection, selection_ledger, review_
                 if c['status'] != 'SELECTED':
                     continue
                 k = a, tf, c['window']['segment']
-                panel = prepare_panels(m,j,cells[k]['rows'],scope('DEV')[k],
+                panel = renderer(m,j,cells[k]['rows'],scope('DEV')[k],
                                        {p:runs[p,k] for p in selected},alias)
                 require(panel['candles'][-1]['interval_end_us'] == panel['focal_us'],
                         'panel beyond focal')
@@ -239,11 +257,11 @@ def prepare_review(manifest, pin, identity, selection, selection_ledger, review_
     require(len(panels) <= 8, 'DEV review capacity')
     # Legacy manifest hashes use Decimal-as-string canonicalization. Round-trip
     # that same representation, not the selection adapter's tagged Decimal form.
-    packet = json.loads(canonical_bytes({'experiment':EXPERIMENT,'mode':'SYNTHETIC_ONLY',
+    packet = json.loads(canonical_bytes({'experiment':EXPERIMENT,'mode':mode,
              'phase':'DEV','manifests':manifests,'panels':panels,
              'no_selected_profiles':omitted,'answer_template':answer_template(manifests)}))
     # Private identity map is excluded from the reviewer packet.
-    binding = {'experiment':EXPERIMENT,'mode':'SYNTHETIC_ONLY','phase':'DEV',
+    binding = {'experiment':EXPERIMENT,'mode':mode,'phase':'DEV',
                'identity':identity,'manifest_sha256':pin,'result_sha256':result_pin,
                'records':records,'reference_sha256':sha(canonical([{
                    'profile_id':r['profile_id'],'reference_sha256':r['reference_sha256']} for r in records])),
@@ -251,5 +269,4 @@ def prepare_review(manifest, pin, identity, selection, selection_ledger, review_
                'status':'PENDING_HUMAN_REVIEW' if panels else 'HOLD_NO_ELIGIBLE_CASE',
                'candidate_lock':None,'formal_execution_authorized':False}
     binding['binding_sha256'] = sha(canonical(binding))
-    review_store.finish(binding, packet)
-    return binding
+    return binding,packet
