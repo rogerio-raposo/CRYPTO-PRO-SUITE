@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP116 — 2026-12-31**
+**CP117 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP116.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP117.md`
 
 Checkpoint anterior:
 
-`CP115`
+`CP116`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -272,3 +272,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP115 — 2026-12-31:** Incremento 72: API REST criou e protegeu os cinco environments restantes, 8/8 regras exatas reconciliadas; PAT temporário revogado, Codespace inativo. Custódia SQL 3/7, quatro resets DEV e signer pendentes. LL-053 resolvida no escopo, causa UI indeterminada; gates/OES intactos.
 
 - **CP116 — 2026-12-31:** Incremento 73: sete credenciais SQL em custódia, sete LOGIN e autenticação via conector PASS, 176/176 comparações de privilégios sem divergência. Signer, âncora, seed, variáveis e despacho artificial único pendentes; TLS direto pendente. LL-027/028 atualizadas, gates/OES intactos.
+
+- **CP117 — 2026-12-31:** Incremento 74: signer Ed25519 dedicado, prova local positiva/negativa PASS, oito segredos segregados; branch de recibos inicializada sem autorização, seed/owner record, vars, ativação e despacho único pendentes. Gates/OES intactos.
