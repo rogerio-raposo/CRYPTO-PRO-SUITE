@@ -61,15 +61,22 @@ def fixture_cells(spec,tf,family="S1",variant=0):
     return out
 
 def measured_detector_evidence(spec,tf,method,cells):
-    if set(cells)!=set(CELLS):raise ValueError("incomplete synthetic cells")
+    return _measure_detectors(spec,tf,method,cells,
+        lambda c,source:verify_fixture_rows(source["rows"],"DEV",(c[0],tf,c[1]),expected_sha256=source["sha256"]))
+
+def _measure_detectors(spec,tf,method,cells,validate_source):
+    """Shared computation; caller supplies scope-specific admission before replay."""
+    if set(cells)!=set(CELLS):raise ValueError("incomplete admitted cells")
     ds=registry(tf,method);ev={};compiled={}
     edges=edge_population(tf,method,{})["edges"]
     out_edges={e:{} for e in edges}
     for d,config in ds.items():
         measures={}
         for c,source in cells.items():
-            w=verify_fixture_rows(source["rows"],"DEV",(c[0],tf,c[1]),expected_sha256=source["sha256"])
+            w=validate_source(c,source)
             result=detector_cell(source["rows"],w,config)
+            if "coverage" in source and result["counts"]["scored_bars"]!=source["coverage"]["score_kept"]:
+                raise ValueError("detector scored exposure mismatch")
             measures[c]=result["metrics"];compiled[d,c]=result
         # The technical invariant audit validates detected swing timestamps;
         # comprehensive prefix tests remain separate from this rehearsal.
