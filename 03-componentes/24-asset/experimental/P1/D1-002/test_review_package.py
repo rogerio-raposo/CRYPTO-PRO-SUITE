@@ -29,6 +29,15 @@ class ReviewPackageTest(unittest.TestCase):
         self.assertEqual(case["candles"][-1]["interval_end_us"],case["focal_us"])
         self.assertLessEqual(len(case["panels"]),2)
         self.assertTrue(all(p["alias"].startswith("R") for p in case["panels"]))
+        self.assertTrue(any(p["swings"] for p in case["panels"]))
+        for panel in case["panels"]:
+            for swing in panel["swings"]:
+                self.assertEqual(set(swing),{"kind","extremum_index","extremum_open_us","price",
+                                            "confirmation_index","confirmation_end_us"})
+            for event in panel["events"]+panel["protected"]:
+                self.assertNotIn("buffer",event)
+        self.assertTrue(any("profile_id" in s for r in runs.values()
+                            for island in r["islands"] for s in island["swings"]))
         with tempfile.TemporaryDirectory() as td:
             path=Path(td)/"synthetic.pdf"
             with PdfPages(path) as pdf:render_page(pdf,case)
