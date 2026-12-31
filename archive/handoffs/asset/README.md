@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP119 — 2026-12-31**
+**CP120 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP119.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP120.md`
 
 Checkpoint anterior:
 
-`CP118`
+`CP119`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -278,3 +278,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP118 — 2026-12-31:** Incremento 75: seed técnico e cinco vars reconciliados, runner restrito e main inerte; despacho único run #1 53053216643 em progresso; acompanhar exclusivamente esse run. Gates/OES intactos.
 
 - **CP119 — 2026-12-31:** Incremento 76: run único #1 FAILURE (admit PASS, claim stage FAIL, 12 SKIPPED), zero claim/package/recibo, autorização expirada e scope fechado, main temporária retirada. HOLD diagnóstico offline, sem retry; LL-054 registrada. Gates/OES intactos.
+
+- **CP120 — 2026-12-31:** Incremento 77: diagnóstico offline, causa original indeterminada, instrumentação sanitizada candidata, 141/141 regressões Asset e 15/15 Data Feed PASS; novo ensaio artificial único aguarda autorização específica. Runner CP118 e gates/OES preservados; LL-054 atualizada.

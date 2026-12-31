@@ -563,11 +563,13 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 - **Lição reutilizável:** Planejar observabilidade segura antes de ensaio one-shot. Informar estágio/subetapa, classe de falha em allowlist (incluindo SQLSTATE permitido), sem exception message, traceback, DSN, segredos ou payload. Diferenciar admission repetida, needs, driver, shape/identidade secret, CA/TLS, sessão SQL, negativa esperada, execução/commit; testar offline redação e contraprovas antes de novo ciclo. Conector direto interno não garante TLS externo. Não confundir PASS do precheck com PASS do role stage.
 - **Evidência:** [CP118](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP118.md), [CP119](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP119.md), [run #1](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/actions/runs/53053216643).
 
+- **Atualização CP120 (2026-12-31):** releitura do log confirmou instalação das versões e pip check, mas não o vínculo do segredo nem autenticação. Candidato offline implementa códigos fixos de operação/fase/SQLSTATE, sem conteúdo sensível; testes 141/141 Asset, 15/15 Data Feed e medição do bundle 111/111 (driver real ausente localmente). Causa do ensaio anterior ainda indeterminada; nenhum novo despacho. [CP120](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP120.md), [incremento 77](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/blob/8b2387f31a4a5ca0859c30762246135709437477/03-componentes/24-asset/experimental/P1/D1-002/TECHNICAL_INCREMENT_77.md).
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
 |---|---|
-| D1-002 — validação técnica artificial conectada | CP119: run único artificial terminal HOLD; admission PASS, claim role stage FAIL genérico, 12 skipped. Zero claim/package/recibo; scope encerrado e autorização expirada. Diagnóstico offline e autorização de eventual novo ensaio pendentes. Não repetir DDL, resets ou despacho; TLS direto pendente. |
+| D1-002 — validação técnica artificial conectada | CP119: run único artificial terminal HOLD; admission PASS, claim role stage FAIL genérico, 12 skipped. Zero claim/package/recibo; scope encerrado e autorização expirada. CP120: diagnóstico offline concluído, instrumentação candidata testada; causa original indeterminada; autorização específica para novo ensaio único pendente. Não repetir DDL ou resets; TLS direto pendente. |
 | D1-002 — Execution Freeze, execução formal DEV, VAL, HOLDOUT | Não autorizados por este documento; etapas próprias, preservadas. |
 | DF-QA-001 | Aberto/adiado no [Data Feed](https://github.com/rogerio-raposo/crypto-pro-datafeed/pull/2); qualidade histórica transversal deve ser revisitada no roadmap. |
 | Autoridade de governança independente | Adiada CP76, recursos preservados; reavaliar se houver necessidade material ou risco pré-comercial. |
@@ -623,3 +625,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2026-12-31 | LL-027, LL-028 | CP116: custódia SQL 7/7, autenticação por conector e equivalência de privilégios, runtime TLS pendente. |
 
 | 2026-12-31 | LL-054 | CP119: primeira role stage falhou sem causa específica; ensaio encerrado de modo seguro, diagnóstico dirigido offline. |
+
+| 2026-12-31 | LL-054 | CP120: diagnóstico offline, códigos sanitizados e regressões; causa original indeterminada, novo ensaio sujeito a autorização. |
