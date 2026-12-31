@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP105 — 2026-12-31**
+**CP106 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP105.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP106.md`
 
 Checkpoint anterior:
 
-`CP104`
+`CP105`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -248,3 +248,4 @@ em **Modo Continuidade**.
 - **CP103 — 2026-12-31:** incremento 61, saída PostgreSQL DEV aprovada, DDL/ACL/port relacional candidatos offline e correção material de cegamento; 113 regressões PASS, formal desativado, integração analítica e validação conectada dos novos controles pendentes. Gates/OES intactos.
 - **CP104 — 2026-12-31:** Incremento 62: candidato integrado admissão/seleção/RESULT relacional/recibo e revisão sintética offline, 121 regressões PASS; portas formais, runner/ACL/signer/CAS reais e validação conectada pendentes. Formal entry desativada; gates/OES intactos.
 - **CP105 — 2026-12-31:** Incremento 63: portas formais SQL candidatas offline, vínculo session_user no draft Control, 126 regressões PASS; hosted/ACL/driver/lock/signer/CAS e validação conectada pendentes, entrada live desativada. Gates/OES intactos.
+- **CP106 — 2026-12-31:** Incremento 64: terminal segregado/signer/CAS mock, driver TLS e lock/inventário formal 103 arquivos candidatos, 130 regressões PASS e 4 direcionados finais PASS; runner real, cap, validação conectada e Freeze pendentes. Live desativado; gates/OES intactos.
