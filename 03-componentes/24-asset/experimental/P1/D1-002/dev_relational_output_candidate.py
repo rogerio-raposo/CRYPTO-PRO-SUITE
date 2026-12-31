@@ -77,8 +77,9 @@ def _answer_contract(answers,prior,packet):
     require(read_answers(answers['raw_csv'],packet['manifests'])==answers.get('answers'),'CSV/parsed answer mismatch')
 
 
-def make_package(scope,stage,result,docs,cap,*,prior=None,review_packet=None):
-    s=_scope(scope)
+def _make_package(scope,stage,result,docs,cap,*,prior=None,review_packet=None):
+    s=check_scope(scope)
+    require(s["purpose"]!="READONLY_BYTES_PREFLIGHT","output purpose")
     require(stage in STAGES and type(docs) is dict,'stage/roster')
     prior_pin=_previous(s,stage,result,prior)
     _output_scope(s,stage,result,docs)
@@ -98,9 +99,13 @@ def make_package(scope,stage,result,docs,cap,*,prior=None,review_packet=None):
     return Package(stage,sha(raw),raw,bodies[0],bodies[1] if len(bodies)==2 else None)
 
 
-def verify_readback(scope,stage,result,expected_pin,package,cap,*,prior=None,review_packet=None):
+def make_package(scope,stage,result,docs,cap,*,prior=None,review_packet=None):
+    return _make_package(_scope(scope),stage,result,docs,cap,prior=prior,review_packet=review_packet)
+
+
+def _verify_readback(scope,stage,result,expected_pin,package,cap,*,prior=None,review_packet=None):
     """Independently recompute canonical manifest and all document semantics."""
-    s=_scope(scope)
+    s=check_scope(scope)
     require(type(package) is Package and package.stage==stage and stage in STAGES
             and pin_nonzero(expected_pin) and package.pin==expected_pin
             and type(package.manifest) is bytes and sha(package.manifest)==expected_pin,
@@ -113,13 +118,17 @@ def verify_readback(scope,stage,result,expected_pin,package,cap,*,prior=None,rev
     except (ValueError,UnicodeError) as e:
         raise CandidateError('invalid document encoding') from e
     require(all(type(d) is dict for d in docs.values()),'document type')
-    require(make_package(s,stage,result,docs,cap,prior=prior,review_packet=review_packet)==package,
+    require(_make_package(s,stage,result,docs,cap,prior=prior,review_packet=review_packet)==package,
             'noncanonical or altered package')
     out={'stage':stage,'scope_sha':scope_digest(s),'result_sha256':result,'package_sha256':expected_pin}
     if stage=='REVIEW':
         out.update(binding_sha256=docs['binding.json']['binding_sha256'],
                    packet_sha256=docs['binding.json']['packet_sha256'],review_status=docs['binding.json']['status'])
     return out
+
+
+def verify_readback(scope,stage,result,expected_pin,package,cap,*,prior=None,review_packet=None):
+    return _verify_readback(_scope(scope),stage,result,expected_pin,package,cap,prior=prior,review_packet=review_packet)
 
 
 class OutputSqlPort:

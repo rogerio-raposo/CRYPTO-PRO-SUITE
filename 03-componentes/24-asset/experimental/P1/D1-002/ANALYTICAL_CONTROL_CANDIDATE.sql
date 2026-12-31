@@ -24,6 +24,9 @@ CREATE TABLE cps_asset_analytics.authorization (
     freeze_sha cps_asset_analytics.hex64 NOT NULL,
     scope_sha cps_asset_analytics.hex64 NOT NULL UNIQUE,
     approval_sha cps_asset_analytics.hex64 NOT NULL UNIQUE,
+    claim_login name NOT NULL,
+    finalize_login name NOT NULL,
+    CHECK(claim_login<>finalize_login),
     not_before bigint NOT NULL,
     expires bigint NOT NULL CHECK(expires>not_before AND expires-not_before<=86400)
 );
@@ -47,7 +50,8 @@ DECLARE a cps_asset_analytics.authorization%ROWTYPE; h cps_asset_analytics.hex64
 BEGIN
   SELECT * INTO STRICT a FROM cps_asset_analytics.authorization WHERE authorization_id=p_id FOR UPDATE;
   now_s := floor(extract(epoch FROM clock_timestamp()))::bigint;
-  IF p_scope IS DISTINCT FROM a.scope_sha OR p_approval IS DISTINCT FROM a.approval_sha OR
+  IF session_user IS DISTINCT FROM a.claim_login OR
+     p_scope IS DISTINCT FROM a.scope_sha OR p_approval IS DISTINCT FROM a.approval_sha OR
      p_run IS NULL OR p_run<=0 OR p_attempt IS DISTINCT FROM 1 OR
      NOT(a.not_before<=now_s AND now_s<a.expires)
      THEN RAISE EXCEPTION 'analytical claim rejected'; END IF;
@@ -65,7 +69,8 @@ DECLARE a cps_asset_analytics.authorization%ROWTYPE; now_s bigint;
 BEGIN
   SELECT * INTO STRICT a FROM cps_asset_analytics.authorization WHERE authorization_id=p_id FOR UPDATE;
   now_s := floor(extract(epoch FROM clock_timestamp()))::bigint;
-  IF p_scope IS DISTINCT FROM a.scope_sha OR p_approval IS DISTINCT FROM a.approval_sha OR
+  IF session_user IS DISTINCT FROM a.finalize_login OR
+     p_scope IS DISTINCT FROM a.scope_sha OR p_approval IS DISTINCT FROM a.approval_sha OR
      p_package IS NULL OR NOT(a.not_before<=now_s AND now_s<a.expires)
      THEN RAISE EXCEPTION 'analytical completion rejected'; END IF;
   UPDATE cps_asset_analytics.state SET status='COMPLETE',result_package_sha=p_package
