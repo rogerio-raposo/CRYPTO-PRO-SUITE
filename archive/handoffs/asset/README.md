@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP101 — 2026-12-31**
+**CP102 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP101.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP102.md`
 
 Checkpoint anterior:
 
-`CP100`
+`CP101`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -242,3 +242,5 @@ em **Modo Continuidade**.
 - **CP100 — 2026-12-31:** incremento 58, recuperação proporcional integral CP89 autorizada e despachada em destino privado, run #1 52906109116 em progresso; acompanhar somente este run, sem novo acesso ou retry. Gates/OES intactos.
 
 - **CP101 — 2026-12-31:** incremento 59, recuperação lógica integral do corpus DEV CP89 PASS, 329 objetos/13.199.220 bytes, dois jobs SUCCESS, commit/blob/hashes reconciliados no destino privado; fechamento formal SQL/ACL/finalizador/revisor e Execution Freeze pendentes. Gates/OES intactos.
+
+- **CP102 — 2026-12-31:** incremento 60, limitação IAM S3 de branch identificada, alternativa de saída privada PostgreSQL DEV proposta (não aprovada), consulta ACL candidata e medição sintética de volume registradas; decisão de persistência pendente, nenhum acesso conectado. Gates/OES intactos.
