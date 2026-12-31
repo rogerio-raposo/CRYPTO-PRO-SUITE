@@ -60,12 +60,19 @@ def prepare_panels(manifest,ordinal,rows,w,profile_runs,alias_map):
         anchor=sub
         # Swings visible only when confirmed by focal. Pre-window extrema are
         # separately counted, not drawn outside the visible candle range.
-        sc=[s for s in i["swings"] if start<=s["confirmation_index"]<=end]
-        def clean(items,index):
-            return [dict(x,display_index=x[index]-start) for x in items if start<=x[index]<=end]
+        # Export only visible review fields. Internal detector method/profile,
+        # volatility reference and structural buffer disclose blind parameters.
+        # Replay and private evidence remain unchanged.
+        swing_fields=("kind","extremum_index","extremum_open_us","price","confirmation_index","confirmation_end_us")
+        sc=[{k:s[k] for k in swing_fields} for s in i["swings"] if start<=s["confirmation_index"]<=end]
+        event_fields=("event_id","event_type","bar_index","timestamp_us","reference_id","reference_kind",
+                      "reference_price","regime_before","detail")
+        protected_fields=("snapshot_id","bar_index","timestamp_us","action","kind","extremum_index","price")
+        def clean(items,index,fields):
+            return [dict({k:x[k] for k in fields},display_index=x[index]-start) for x in items if start<=x[index]<=end]
         panels.append({"alias":alias,"swings":sc,"start_index":start,
                        "boundary_swings":sum(s["extremum_index"]<start for s in sc),
-                       "events":clean(i["events"],"bar_index"),"protected":clean(i["protected_swings"],"bar_index"),
+                       "events":clean(i["events"],"bar_index",event_fields),"protected":clean(i["protected_swings"],"bar_index",protected_fields),
                        "regimes":i["regime_by_bar"][start:end+1]})
     return {"case":f'{manifest["asset"]}-{manifest["timeframe"]}-C{ordinal:02d}',
             "candles":anchor,"panels":panels,"focal_us":a["focal_us"],"truncated":c["truncated_context"]}
