@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP111 — 2026-12-31**
+**CP112 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP111.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP112.md`
 
 Checkpoint anterior:
 
-`CP110`
+`CP111`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -39,6 +39,10 @@ em **Modo Continuidade**.
 5. apresentar o **Diagnóstico de Continuidade** antes de retomar desenvolvimento;
 6. se não houver alteração material, retomar exatamente do **Ponto exato de retomada** registrado no checkpoint vigente;
 7. se houver alteração material, registrar divergências e ajustar o ponto de retomada conforme a hierarquia documental do projeto.
+
+## Registro vivo de lições aprendidas
+
+Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes-aprendidas/ASSET_PRO_LICOES_APRENDIDAS.md) quando surgir um problema, dilema ou impasse, antes de repetir procedimentos ou construir alternativas. Reutilizar evidência válida no escopo, registrar novas ocorrências ou recorrências relevantes junto à entrega/checkpoint, preservando as políticas e a autoridade documental. O registro é de conhecimento, não um gate adicional nem fonte de autorização.
 
 ## Prompt operacional de retomada
 
@@ -258,3 +262,5 @@ em **Modo Continuidade**.
 - **CP110 — 2026-12-31:** Incremento 68: migração DEV corrigida PASS, ACL 100/100; sete identidades NOLOGIN, branch runner e environment claim protegido criados; geração de credencial UI sem confirmação, HOLD operacional. Sem dispatch ou seed; gates/OES intactos.
 
 - **CP111 — 2026-12-31:** Incremento 69: workaround CP56 reproduzido, 7/7 senhas iniciais internas com NOLOGIN, reset e custódia claim 1/7 confirmados; seis resets/custódias e demais preparativos pendentes. Sem dispatch/seed; gates/OES intactos.
+
+- **CP112 — 2026-12-31:** Registro vivo de conhecimento Asset PRO criado com 52 lições e referências CP01–111; estado técnico, autorização, ponto de retomada e gates CP111 preservados, sem novas operações conectadas.

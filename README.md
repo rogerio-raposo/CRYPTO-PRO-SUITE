@@ -41,7 +41,8 @@ CRYPTO-PRO-SUITE/
     ├── 40-state/
     ├── 41-historico-cit/
     ├── 42-historico-cenarios/
-    └── 43-historico-indicadores/
+    ├── 43-historico-indicadores/
+    └── 44-licoes-aprendidas/
 ```
 
 As pastas são materializadas no Git apenas quando contêm documentação ou um arquivo de orientação; o Git não versiona diretórios vazios.
@@ -55,6 +56,10 @@ As pastas são materializadas no Git apenas quando contêm documentação ou um 
 **Volume III — Componentes** documenta os módulos funcionais: Macro, Rotation, Institutional, Ranking, Asset e CSE.
 
 **Volume IV — Conhecimento** mantém catálogo, fichas, fontes, estado e históricos necessários à continuidade e auditabilidade do sistema.
+
+## Lições aprendidas
+
+[Asset PRO — Registro vivo de lições aprendidas](04-conhecimento/44-licoes-aprendidas/ASSET_PRO_LICOES_APRENDIDAS.md) — conhecimento de desenvolvimento, arquitetura, ferramentas, testes e resolução de problemas, como referência para toda a Suite.
 
 ## Ranking Institucional Simplificado
 

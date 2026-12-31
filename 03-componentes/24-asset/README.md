@@ -14,3 +14,7 @@ Documentação dos componentes de análise por ativo.
 - [experimental/P0/README.md](experimental/P0/README.md) — P0: Data & Causal Replay Integrity.
 
 Os artefatos em `experimental/` são **WORKING / NON-NORMATIVE** e não alteram automaticamente a metodologia do módulo.
+
+## Conhecimento operacional
+
+- [Asset PRO — Registro vivo de lições aprendidas](../../04-conhecimento/44-licoes-aprendidas/ASSET_PRO_LICOES_APRENDIDAS.md) — consultar antes de repetir um diagnóstico ou procedimento; não substitui os documentos canônicos e checkpoints.
