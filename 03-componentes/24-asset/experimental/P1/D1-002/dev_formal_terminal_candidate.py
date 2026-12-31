@@ -6,7 +6,7 @@ not arbitrary dispatch inputs. No signer key, Git credentials or DB client.
 from dev_formal_flow_candidate import (
     receipt_body, verify_signed_receipt, _result_scope, _control_complete,
 )
-from dev_runtime_candidate import check_scope, scope_digest, pin_nonzero, require, sha, canonical
+from dev_runtime_candidate import check_scope, scope_digest, pin_nonzero, require, sha, canonical, MANIFEST, DECISION
 from dev_formal_ports_candidate import claim_pin
 import base64
 import hashlib
@@ -75,9 +75,9 @@ class ReceiptAnchorCandidate:
     No HTTP client, token, created ref, retry or arbitrary path. The future
     runner must bind the dedicated branch and publisher permission at Freeze.
     """
-    def __init__(self,request,public):
-        require(pin_nonzero(public),'signer pin')
-        self.request,self.public=request,public
+    def __init__(self,request,public,*,technical=False):
+        require(pin_nonzero(public) and type(technical) is bool,'signer pin')
+        self.request,self.public,self.technical=request,public,technical
         self.root='/repos/'+REPO
 
     def _call(self,method,path,data=None):
@@ -91,7 +91,7 @@ class ReceiptAnchorCandidate:
 
     def _path(self,pin):
         require(pin_nonzero(pin),'receipt pin')
-        return 'receipts/asset-dev/'+pin+'.json'
+        return 'receipts/asset-dev/'+('technical/' if self.technical else '')+pin+'.json'
 
     def read(self,commit,pin):
         require(pin_nonzero(commit,40),'commit pin')
@@ -111,13 +111,16 @@ class ReceiptAnchorCandidate:
             'github_run_id','attempt','claim_head','dataset_manifest','adjudication','freeze_sha','input_sha256',
             'result_sha256','package_sha256','status','formal_execution_authorized','candidate_lock'}
             and body['kind']=='ASSET_DEV_ANALYTICAL_RESULT_RECEIPT'
-            and body['mode']=='REAL_DEV_ANALYTICAL_CANDIDATE' and body['experiment']=='ASSET-P1-D1-002'
+            and body['mode']==('SYNTHETIC_ONLY' if self.technical else 'REAL_DEV_ANALYTICAL_CANDIDATE') and body['experiment']=='ASSET-P1-D1-002'
             and body['phase']=='DEV' and body['status']=='COMPLETE_RESULT_ONLY'
             and body['formal_execution_authorized'] is False and body['candidate_lock'] is None
             and type(body['github_run_id']) is int and body['github_run_id']>0 and body['attempt']==1
             and type(body['authorization_id']) is str and re.fullmatch(r'[0-9a-f]{32}',body['authorization_id'])
             and all(pin_nonzero(body[k]) for k in ('scope_sha','approval_sha','claim_head','dataset_manifest',
-                'adjudication','freeze_sha','input_sha256','result_sha256','package_sha256')),'metadata only')
+                'adjudication','input_sha256','result_sha256','package_sha256'))
+            and ((self.technical and body['freeze_sha'] is None and body['dataset_manifest']!=MANIFEST and body['adjudication']!=DECISION)
+                 or (not self.technical and pin_nonzero(body['freeze_sha']) and body['dataset_manifest']==MANIFEST and body['adjudication']==DECISION)),
+            'metadata only')
         verify_signed_receipt(raw,pin,body,self.public)
         parent=self._call('GET','/git/commits/'+old)
         require(parent.get('sha')==old and pin_nonzero(parent['tree']['sha'],40),'anchor parent')

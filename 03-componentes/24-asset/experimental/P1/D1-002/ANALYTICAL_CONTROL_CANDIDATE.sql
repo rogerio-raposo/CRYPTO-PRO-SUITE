@@ -14,14 +14,21 @@ CREATE TABLE cps_asset_analytics.authorization (
     authorization_id text PRIMARY KEY CHECK(authorization_id ~ '^[0-9a-f]{32}$'),
     experiment text NOT NULL CHECK(experiment='ASSET-P1-D1-002'),
     phase text NOT NULL CHECK(phase='DEV'),
-    purpose text NOT NULL CHECK(purpose='FORMAL_DEV_ANALYSIS'),
-    dataset_manifest cps_asset_analytics.hex64 NOT NULL CHECK(dataset_manifest='faae1e38fa02c05956da6aaa8b20b1c0bd90a95b8f8aa82e5546a8afcbb14050'),
-    adjudication cps_asset_analytics.hex64 NOT NULL CHECK(adjudication='33f0a3e5c8655e57232e32f3a18514706a1a8f668d771cf5b4723695d319c0c1'),
+    purpose text NOT NULL CHECK(purpose IN ('FORMAL_DEV_ANALYSIS','SYNTHETIC_ANALYTICAL_REHEARSAL')),
+    dataset_manifest cps_asset_analytics.hex64 NOT NULL,
+    adjudication cps_asset_analytics.hex64 NOT NULL,
     runner_sha text NOT NULL CHECK(runner_sha ~ '^[0-9a-f]{40}$' AND runner_sha<>repeat('0',40)),
     code_sha cps_asset_analytics.hex64 NOT NULL,
     config_sha cps_asset_analytics.hex64 NOT NULL,
     dependencies_sha cps_asset_analytics.hex64 NOT NULL,
-    freeze_sha cps_asset_analytics.hex64 NOT NULL,
+    freeze_sha cps_asset_analytics.hex64,
+    -- Technical rehearsal is a distinct scope, never a formal authorization.
+    CHECK((purpose='FORMAL_DEV_ANALYSIS' AND freeze_sha IS NOT NULL
+        AND dataset_manifest='faae1e38fa02c05956da6aaa8b20b1c0bd90a95b8f8aa82e5546a8afcbb14050'
+        AND adjudication='33f0a3e5c8655e57232e32f3a18514706a1a8f668d771cf5b4723695d319c0c1')
+      OR (purpose='SYNTHETIC_ANALYTICAL_REHEARSAL' AND freeze_sha IS NULL
+        AND dataset_manifest<>'faae1e38fa02c05956da6aaa8b20b1c0bd90a95b8f8aa82e5546a8afcbb14050'
+        AND adjudication<>'33f0a3e5c8655e57232e32f3a18514706a1a8f668d771cf5b4723695d319c0c1')),
     scope_sha cps_asset_analytics.hex64 NOT NULL UNIQUE,
     approval_sha cps_asset_analytics.hex64 NOT NULL UNIQUE,
     claim_login name NOT NULL,
@@ -30,7 +37,8 @@ CREATE TABLE cps_asset_analytics.authorization (
     not_before bigint NOT NULL,
     expires bigint NOT NULL CHECK(expires>not_before AND expires-not_before<=86400)
 );
--- Owner/admin seed only after separate Execution Freeze and formal DEV decision.
+-- Owner/admin seed only after separate formal decision/Freeze OR explicit
+-- artificial technical-validation authorization. Never promote a rehearsal row.
 -- This draft deliberately provides no seed or issue function to runtime roles.
 CREATE TABLE cps_asset_analytics.state (
     authorization_id text PRIMARY KEY REFERENCES cps_asset_analytics.authorization,

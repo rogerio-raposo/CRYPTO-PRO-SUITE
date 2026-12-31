@@ -17,12 +17,13 @@ CREATE TABLE cps_asset_output.scope (
     authorization_id text PRIMARY KEY CHECK(authorization_id ~ '^[0-9a-f]{32}$'),
     experiment text NOT NULL CHECK(experiment='ASSET-P1-D1-002'),
     phase text NOT NULL CHECK(phase='DEV'),
-    purpose text NOT NULL CHECK(purpose='FORMAL_DEV_ANALYSIS'),
+    purpose text NOT NULL CHECK(purpose IN ('FORMAL_DEV_ANALYSIS','SYNTHETIC_ANALYTICAL_REHEARSAL')),
     scope_sha cps_asset_output.hex64 NOT NULL UNIQUE,
     publish_login name NOT NULL, verify_login name NOT NULL,
     delivery_login name NOT NULL, answer_login name NOT NULL,
     active boolean NOT NULL DEFAULT true,
     max_total_bytes bigint NOT NULL CHECK(max_total_bytes BETWEEN 1 AND 268435456),
+    CHECK(purpose<>'SYNTHETIC_ANALYTICAL_REHEARSAL' OR max_total_bytes<=8388608),
     CHECK(publish_login<>verify_login AND publish_login<>delivery_login AND publish_login<>answer_login
       AND verify_login<>delivery_login AND verify_login<>answer_login AND delivery_login<>answer_login)
 );
@@ -81,7 +82,7 @@ BEGIN
     IF p_stage='REVIEW' THEN
       objs := objs||jsonb_build_array(jsonb_build_object('name','packet.json','bytes',octet_length(p_doc2),'sha256',encode(sha256(p_doc2),'hex')));
     END IF;
-    expected := jsonb_build_object('experiment',a.experiment,'phase','DEV','mode','REAL_DEV_ANALYTICAL_CANDIDATE',
+    expected := jsonb_build_object('experiment',a.experiment,'phase','DEV','mode',CASE WHEN a.purpose='FORMAL_DEV_ANALYSIS' THEN 'REAL_DEV_ANALYTICAL_CANDIDATE' ELSE 'SYNTHETIC_ONLY' END,
         'stage',p_stage,'scope_sha',p_scope,'result_sha256',p_result,'prior_sha256',p_prior,'objects',objs);
     -- JSONB equality checks content/roster; canonical bytes and semantic linkage
     -- are independently checked by finalizer (JSONB cannot prove canonicalization).
