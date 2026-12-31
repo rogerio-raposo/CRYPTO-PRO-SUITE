@@ -113,12 +113,13 @@ def _structure(spec, tf, method, retained, cells):
     return assessments, edges, evidence
 
 
-def _groups(spec, cells):
+def _groups(spec, cells, *, detector_measure=None):
     require(set(cells) == set(scope('DEV')), 'incomplete DEV scope')
+    detector_measure = measured_detector_evidence if detector_measure is None else detector_measure
     data = {tf: {(a, s): cells[a, tf, s] for a, s in CELLS} for tf in ('4h', '1d')}
     detector_results, group_results, evidence = {}, {}, {}
     for tf, method in GROUPS:
-        ev, edges = measured_detector_evidence(spec, tf, method, data[tf])
+        ev, edges = detector_measure(spec, tf, method, data[tf])
         require(set(ev) == set(registry(tf, method)) and
                 all(set(v['cells']) == set(CELLS) for v in ev.values()),
                 'incomplete detector evidence')
@@ -162,12 +163,18 @@ def execute_fixture_selection(manifest, pin, identity, ledger, read_blob):
     """
     spec = read_spec(SPEC)
     cells = _read_fixture(manifest, pin, identity, ledger, read_blob)
-    selection, groups, evidence = _groups(spec, cells)
-    body = plain({'experiment': EXPERIMENT, 'mode': 'SYNTHETIC_ONLY', 'phase': 'DEV',
+    result = _result(spec,cells,identity,pin,mode='SYNTHETIC_ONLY')
+    ledger.finish(identity, result['result_sha256'])
+    return result
+
+
+def _result(spec,cells,identity,pin,*,mode,detector_measure=None,context=None):
+    selection, groups, evidence = (_groups(spec,cells) if detector_measure is None
+                                    else _groups(spec,cells,detector_measure=detector_measure))
+    body = plain({'experiment': EXPERIMENT, 'mode': mode, 'phase': 'DEV',
                   'identity': identity, 'manifest_sha256': pin, 'fixture_spec_sha256': SPEC_SHA,
                   'selection': selection, 'groups': groups, 'evidence': evidence,
                   'candidate_lock': None, 'review_status': 'NOT_AUTHORIZED',
                   'formal_execution_authorized': False})
-    result = body | {'result_sha256': sha(canonical(body))}
-    ledger.finish(identity, result['result_sha256'])
-    return result
+    if context is not None:body['admission']=context
+    return body | {'result_sha256': sha(canonical(body))}
