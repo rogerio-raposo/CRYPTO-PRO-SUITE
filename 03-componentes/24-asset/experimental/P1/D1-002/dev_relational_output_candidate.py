@@ -143,12 +143,19 @@ class OutputSqlPort:
         return pin
 
     def verify(self, scope,stage,result,pin,cap,*,prior=None,review_packet=None):
+        return self.verify_documents(scope,stage,result,pin,cap,prior=prior,review_packet=review_packet)[0]
+
+    def verify_documents(self, scope,stage,result,pin,cap,*,prior=None,review_packet=None):
+        # Private verifier only. Delivery capability never receives these docs.
         s=_scope(scope)
         require(stage in STAGES and pin_nonzero(pin),'read scope')
         row=self.call('output_verify','SELECT * FROM cps_asset_output.read_package(%s,%s,%s)',
                       (s['authorization_id'],scope_digest(s),stage))
         require(type(row) is tuple and len(row)==4,'missing package')
-        return verify_readback(s,stage,result,pin,Package(stage,*row),cap,prior=prior,review_packet=review_packet)
+        p=Package(stage,*row)
+        verified=verify_readback(s,stage,result,pin,p,cap,prior=prior,review_packet=review_packet)
+        bodies=(p.doc1,p.doc2) if stage=='REVIEW' else (p.doc1,)
+        return verified,{n:json.loads(b) for n,b in zip(STAGES[stage],bodies)}
 
     def delivery(self, scope,verified,cap):
         """Narrow packet-only read, after independent verification."""
