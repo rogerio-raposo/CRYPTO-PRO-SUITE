@@ -56,7 +56,7 @@ DECLARE a cps_asset_output.scope%ROWTYPE; parent cps_asset_output.package%ROWTYP
 BEGIN
     SELECT * INTO STRICT a FROM cps_asset_output.scope WHERE authorization_id=p_id FOR UPDATE;
     IF NOT a.active OR p_scope IS DISTINCT FROM a.scope_sha
-       OR session_user IS DISTINCT FROM CASE WHEN p_stage='ANSWERS' THEN a.answer_login ELSE a.publish_login END
+       OR session_user IS DISTINCT FROM (CASE WHEN p_stage='ANSWERS' THEN a.answer_login ELSE a.publish_login END)
        OR p_stage IS NULL OR p_stage NOT IN ('RESULT','REVIEW','ANSWERS')
        OR p_result IS NULL OR p_manifest IS NULL OR p_doc1 IS NULL
        OR octet_length(p_manifest) NOT BETWEEN 1 AND 65536 OR octet_length(p_doc1)=0

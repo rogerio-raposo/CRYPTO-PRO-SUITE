@@ -20,6 +20,8 @@ import dev_hosted_validation_candidate as h
 ROOT='/repos/'+h.REPO
 OWNER_PATH='archive/handoffs/asset/authorizations/ASSET_ANALYTICAL_TECHNICAL_OWNER.json'
 SEED_PATH='archive/handoffs/asset/authorizations/ASSET_ANALYTICAL_TECHNICAL_SEED.json'
+CA_PATH='03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_CA_CERTIFI_2026_11_20.pem'
+BUNDLE_PATH='03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_BUNDLE_CP109_CANDIDATE.json'
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
@@ -55,6 +57,16 @@ def _record(call,path,commit,pin):
     d=json.loads(raw);require(canonical(d)==raw,'canonical record')
     return raw,d
 
+def checked_ca(root,seed,manifest):
+    # The checked-in trust bundle is immutable candidate input, not a guess
+    # about the ephemeral hosted system certificate store.
+    path=root/CA_PATH
+    require(seed['ca_path']==CA_PATH and pin_nonzero(seed['ca_pin'])
+            and json.loads(manifest)['files'].get(CA_PATH)==seed['ca_pin']
+            and path.resolve()==path and path.is_file()
+            and sha(path.read_bytes())==seed['ca_pin'],'technical CA identity')
+    return path
+
 def prepare(env,call,stage):
     """No SQL, signer or publisher secret is read during this phase."""
     require(stage in h.JOBS and env.get('GITHUB_REPOSITORY')==h.REPO
@@ -69,8 +81,9 @@ def prepare(env,call,stage):
             and seed['kind']=='ARTIFICIAL_TECHNICAL_SEED_ATTESTATION'
             and seed['owner_pin']==env['CPS_TECH_OWNER_PIN'],'seed attestation')
     root=Path(env['CPS_TECH_ASSEMBLY']).resolve()
-    path=root/'03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_BUNDLE_CP107_CANDIDATE.json'
-    identity=measure(path.read_bytes(),env['CPS_TECH_BUNDLE_PIN'],root,env['GITHUB_SHA'])
+    manifest=(root/BUNDLE_PATH).read_bytes()
+    identity=measure(manifest,env['CPS_TECH_BUNDLE_PIN'],root,env['GITHUB_SHA'])
+    checked_ca(root,seed,manifest)
     a=h.admit(own,env['CPS_TECH_OWNER_PIN'],rec['scope'],identity,run,int(time.time()),seed['control'],seed['output'])
     jobs=call('GET',ROOT+'/actions/runs/'+str(rid)+'/attempts/1/jobs?per_page=100')
     # The fixed attempt route establishes attempt 1 if a provider omits the
@@ -119,7 +132,7 @@ def execute(env,stage,*,precheck=False):
         require(psycopg.pq.__impl__=='binary','locked binary driver')
         b=seed['bindings'][role];require(set(b)=={'host','login','database'},'SQL binding')
         port=bind_tls_candidate(Binding(role,b['login'],b['database']),b['host'],
-            json.loads(env['CPS_TECH_SQL_JSON']),seed['ca_path'],seed['ca_pin'],
+            json.loads(env['CPS_TECH_SQL_JSON']),Path(env['CPS_TECH_ASSEMBLY']).resolve()/CA_PATH,seed['ca_pin'],
             connect=psycopg.connect,environment=env)
         bound.append(port)
         if stage=='claim':

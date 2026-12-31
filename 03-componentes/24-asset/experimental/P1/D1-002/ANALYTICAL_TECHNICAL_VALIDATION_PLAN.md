@@ -1,5 +1,5 @@
 # One connected technical validation — proposed authorization scope
-2026-12-31 | ASSET-P1-D1-002 stage 55 | CP107 candidate. NOT AUTHORIZED, NOT EXECUTION FREEZE, NOT FORMAL DEV.
+2026-12-31 | ASSET-P1-D1-002 stage 55 | CP107 original scope; CP109 continuation after CP108 partial migration and technical HOLD. Renewal required before corrected connected migration; NOT EXECUTION FREEZE, NOT FORMAL DEV.
 
 ## Purpose
 Close only new SQL/ACL, direct TLS driver, staged host identity and signed terminal receipt controls added CP103–107. CP99 bytes proof and CP101 recovery stand. No source S3, CEX, real candles, real detectors, VAL/HOLDOUT, adjudication or candidate lock. The test result, review packet and answers are deterministic artificial transport markers. The test seed has purpose SYNTHETIC_ANALYTICAL_REHEARSAL, synthetic pins, no Freeze, max 1 MiB (technical only). Formal CP90 pins and Freeze remain required by formal SQL constraint. Do not promote technical rows.
@@ -14,3 +14,8 @@ Close only new SQL/ACL, direct TLS driver, staged host identity and signed termi
 
 ## Outside this authorization
 Execution Freeze, real analytical source access, formal DEV dispatch, formal cap, VAL/HOLDOUT, new projects, paid services, repeated connected runs and scientific decision remain out of scope. Formal compute/review entry remains disabled. On PASS, measure actual hosted identity and prepare separate Execution Freeze approval; if material issues, address only those. See CP106/107 and implementation candidates.
+
+## CP109 continuation after CP108
+Control DDL completed and catalog ACL 98/98 PASS; preserve it, do not reapply. DEV transaction rejected with 42601 and catalog confirmed complete rollback. Parenthesize only the CASE operand of IS DISTINCT FROM inside publish_impl; static delimiter regression based on PostgreSQL 17 PL/pgSQL grammar, actual DDL compilation remains pending. On renewed bounded authorization apply only the corrected DEV DDL, verify ACL, then continue steps 2–6 above. No connected retry performed by CP109, zero dispatches to date. No new cost, project, formal data or authorization.
+
+Use the exact checked-in public Mozilla CA bundle from Certifi upstream commit bf6a4859116b0cba96673893e394298bbe529b1f (release 2026.11.20; MPL-2.0 license retained). Seed ca_path is the assembly-relative path `03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_CA_CERTIFI_2026_11_20.pem`; seed ca_pin is SHA-256 `bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1`. The candidate bundle measures these bytes. Hosted admission rejects paths, pin/manifest disagreement, symlinks or byte drift before the role step; the existing driver uses the derived absolute path, verify-full and repeated digest checks. Actual Neon certificate chain/host verification remains part of the single artificial dispatch, not a separate preflight or weaker TLS policy. This replaces the unavailable hosted system CA hash, without trusting a local machine copy or adding a paid resource. Bind CP109 bundle/code/config/lock identity, not CP107, and verify Free headroom immediately before connected change if the billing period has changed.
