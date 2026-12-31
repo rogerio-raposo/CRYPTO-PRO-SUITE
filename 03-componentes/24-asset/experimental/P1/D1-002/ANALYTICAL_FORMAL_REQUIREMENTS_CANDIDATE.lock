@@ -1,0 +1,14 @@
+# Linux x86_64, CPython 3.12; PyPI release file SHA-256, verified 2026-12-29.
+# https://pypi.org/project/cryptography/50.0.0/
+cryptography==50.0.0 --hash=sha256:82148ec5bddac30b51a5b3c1945075f896fa022cb93f8e4a01e9f6ee95292c5f
+# https://pypi.org/project/cffi/2.1.1/
+cffi==2.1.1 --hash=sha256:c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf
+# https://pypi.org/project/pycparser/3.0/
+pycparser==3.0 --hash=sha256:b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992
+# Candidate additions, PyPI release-file hashes observed 2026-12-31.
+# https://pypi.org/project/psycopg/3.3.11/ (universal wheel)
+psycopg==3.3.11 --hash=sha256:df7bcaeacddfe33dd05bf8d83b1ea575af3a1f79346f6a675f5f78d32eccc94e
+# https://pypi.org/project/psycopg-binary/3.3.11/ (CP312 glibc x86_64 wheel)
+psycopg-binary==3.3.11 --hash=sha256:c90031a8381eab3f9229cf1a2e1926a009c646b8af234789542e994e8473b6e4
+# https://pypi.org/project/typing-extensions/4.16.0/ (universal wheel)
+typing-extensions==4.16.0 --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
