@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP118 — 2026-12-31**
+**CP119 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP118.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP119.md`
 
 Checkpoint anterior:
 
-`CP117`
+`CP118`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -276,3 +276,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP117 — 2026-12-31:** Incremento 74: signer Ed25519 dedicado, prova local positiva/negativa PASS, oito segredos segregados; branch de recibos inicializada sem autorização, seed/owner record, vars, ativação e despacho único pendentes. Gates/OES intactos.
 
 - **CP118 — 2026-12-31:** Incremento 75: seed técnico e cinco vars reconciliados, runner restrito e main inerte; despacho único run #1 53053216643 em progresso; acompanhar exclusivamente esse run. Gates/OES intactos.
+
+- **CP119 — 2026-12-31:** Incremento 76: run único #1 FAILURE (admit PASS, claim stage FAIL, 12 SKIPPED), zero claim/package/recibo, autorização expirada e scope fechado, main temporária retirada. HOLD diagnóstico offline, sem retry; LL-054 registrada. Gates/OES intactos.

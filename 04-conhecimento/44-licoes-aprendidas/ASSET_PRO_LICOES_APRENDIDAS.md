@@ -26,6 +26,7 @@ Este documento recupera problemas, dilemas, impasses, falhas, decisões de desen
 | GitHub Actions QUEUED / waiting for runner | [LL-048](#ll-048) |
 | workflow_dispatch / environment bloqueia branch | [LL-047](#ll-047) |
 | GitHub recusa salvar novo environment | [LL-053](#ll-053) |
+| Precheck PASS, role stage FAIL sem causa visível | [LL-054](#ll-054) |
 | HTTP 403 no S3 | [LL-025](#ll-025) |
 | ARCHIVE_TIMESTAMP / fechamento impossível | [LL-043](#ll-043) |
 | Nova anomalia após corrigir uma anterior | [LL-044](#ll-044) |
@@ -47,7 +48,7 @@ Este documento recupera problemas, dilemas, impasses, falhas, decisões de desen
 - [Metodologia experimental, qualidade científica e revisão humana](#metodologia) — LL-010 a LL-022
 - [Ferramentas, ambiente, infraestrutura e credenciais](#infraestrutura) — LL-023 a LL-039
 - [Aquisição, Data Feed e integridade dos dados](#dados) — LL-040 a LL-046
-- [GitHub Actions, evidência e recuperação operacional](#execucao) — LL-047 a LL-053
+- [GitHub Actions, evidência e recuperação operacional](#execucao) — LL-047 a LL-054
 
 ## Catálogo de lições
 
@@ -553,11 +554,20 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 - **Resolução CP115:** proprietário autorizou PAT fino e Codespace temporário existente sob franquia US$0 bloqueada; Administração write + Metadata read, único repo, validade mínima. Busca filtrada corrigiu seleção errada antes de emitir. API oficial PUT environments e POST branch policy com GET readback criou os cinco destinos exatos; 8/8 regras reconciliadas com GET público independente. O erro UI não foi causalmente identificado. PAT revogado após interrupção e nova verificação Mobile; Codespace inativo. Usar rota REST autorizada e evitar reemissão/novos recursos quando já concluído. [CP115](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP115.md). [CP114](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP114.md), [docs de environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments), [API](https://docs.github.com/en/rest/deployments/environments), [limites](https://docs.github.com/en/actions/reference/limits).
 - **Evidência:** [CP113](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP113.md), [workflow candidato CP109](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/blob/3ff5ee7ac3a88829b2527ffe04bf02a5a762ddc0/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_TECHNICAL_WORKFLOW_CANDIDATE.yml), [GitHub Status](https://www.githubstatus.com/history).
 
+### LL-054
+
+**Precheck hospedado PASS, primeira role stage FAIL com diagnóstico genérico** — *Aberto; ensaio encerrado em HOLD*
+
+- **Situação:** CP118/119, run único 53053216643. Admission e precheck de claim passaram, Execute single role stage falhou com exit 1 e mensagem genérica ARTIFICIAL TECHNICAL STAGE FAILED; 12 jobs skipped. Não houve claim persistida, package ou recibo.
+- **Tratamento / resultado:** Conciliação administrativa dos dois projetos e âncora; autorização expirada e scope desativado sem excluir registros; temporária main retirada. Preservados segredos CP40. Causa indeterminada porque wrapper suprime exceção; não repetir despacho nem resetar credenciais por hipótese.
+- **Lição reutilizável:** Planejar observabilidade segura antes de ensaio one-shot. Informar estágio/subetapa, classe de falha em allowlist (incluindo SQLSTATE permitido), sem exception message, traceback, DSN, segredos ou payload. Diferenciar admission repetida, needs, driver, shape/identidade secret, CA/TLS, sessão SQL, negativa esperada, execução/commit; testar offline redação e contraprovas antes de novo ciclo. Conector direto interno não garante TLS externo. Não confundir PASS do precheck com PASS do role stage.
+- **Evidência:** [CP118](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP118.md), [CP119](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP119.md), [run #1](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/actions/runs/53053216643).
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
 |---|---|
-| D1-002 — validação técnica artificial conectada | CP116: custódia SQL 7/7, LOGIN e conector 7/7 PASS; signer, seed, receipt branch, variáveis, ativação, despacho único e reconciliação pendentes. Não repetir DDL ou resets; TLS direto pendente. |
+| D1-002 — validação técnica artificial conectada | CP119: run único artificial terminal HOLD; admission PASS, claim role stage FAIL genérico, 12 skipped. Zero claim/package/recibo; scope encerrado e autorização expirada. Diagnóstico offline e autorização de eventual novo ensaio pendentes. Não repetir DDL, resets ou despacho; TLS direto pendente. |
 | D1-002 — Execution Freeze, execução formal DEV, VAL, HOLDOUT | Não autorizados por este documento; etapas próprias, preservadas. |
 | DF-QA-001 | Aberto/adiado no [Data Feed](https://github.com/rogerio-raposo/crypto-pro-datafeed/pull/2); qualidade histórica transversal deve ser revisitada no roadmap. |
 | Autoridade de governança independente | Adiada CP76, recursos preservados; reavaliar se houver necessidade material ou risco pré-comercial. |
@@ -611,3 +621,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2026-12-31 | LL-053 | CP115: criação e proteção REST dos cinco environments confirmadas; PAT revogado. Solução comprovada, causa UI indeterminada. |
 
 | 2026-12-31 | LL-027, LL-028 | CP116: custódia SQL 7/7, autenticação por conector e equivalência de privilégios, runtime TLS pendente. |
+
+| 2026-12-31 | LL-054 | CP119: primeira role stage falhou sem causa específica; ensaio encerrado de modo seguro, diagnóstico dirigido offline. |
