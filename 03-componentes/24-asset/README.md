@@ -27,6 +27,8 @@ Documentação dos componentes de análise por ativo.
 
 ## Área experimental
 
+- [CSM — implementação e review offline](experimental/CSM/CSM_OFFLINE_REVIEW.md) — 10/10 PASS de consistência artificial contextual, encerramento técnico-sintético proposto; não CSM real nem P9 formal.
+
 - [Confidence — implementação e review offline](experimental/CONFIDENCE/CONFIDENCE_OFFLINE_REVIEW.md) — 12/12 PASS de consistência artificial claim-specific, etapa técnico-sintética encerrada por aprovação CP160; não cálculo real nem P8 formal.
 
 - [Setup Hypothesis/Lifecycle — implementação e review offline](experimental/SETUP/SETUP_LIFECYCLE_OFFLINE_REVIEW.md) — 16/16 PASS de consistência artificial, etapa técnico-sintética encerrada por aprovação CP158; não P7 formal nem confirmação real.
