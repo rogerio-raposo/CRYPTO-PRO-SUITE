@@ -1,5 +1,5 @@
 # Asset PRO — D2: conditional Structural Reference Zone and Technical Room contract
-**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / NOT IMPLEMENTED.
+**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / IMPLEMENTED AND TESTED OFFLINE (CP149), CLOSURE PROPOSED.
 **Date:** 2027-01-01 (Recife) | Increment 105 | CP148.
 **Scope:** exogenous synthetic reference-map geometry, structural position and scenario-relative room only. Not formal P2, Experiment Manifest, Design Freeze, D1 swing/zone generator, or real structural assessment.
 Owner approved D5 isolated technical-synthetic closure CP147 (20/20 PASS) and preparation of this documentary package. Implementation/execution and empirical validation/acquisition are not authorized by that approval.
@@ -54,7 +54,7 @@ Initial Room computed once at trusted externally supplied confirmation observati
 
 Price/anchor/bounds/path distances finite exact decimal, no binary float, no NaN/Inf, zero/negative invalid price. Exact arithmetic (rational of decimal), canonical plain strings for raw price, width and signed distances, ratio display 12 fractional places half-even, reconstructible from exact numerator/denominator. No round-before-membership, no tolerance or price quantization; tiny positive distance rounded zero remains positive raw. Ratios are fractions, percent display optional. Snapshot includes price/detection, scenario ID/direction/horizon, map identity/revision/hash/coverage, active leaf IDs/revisions + evidence and all positions, conditional composite groups, supplied range coordinate, local reason per group, current/initial room/known geometry/closest IDs and compare reason, quality/provenance and input P0 envelope. Canonically sort semantically unordered reference and evidence lists with stable keys. Never expose future map revisions. Initial immutable; prior emission cannot be revised. If later implementing a fixture replay, use original P0 CausalReplay and canonical serializer/hash/position checks, plus trusted expected map/scenario/profile/dataset/checkpoint identity; no replacement replay or production persistence. Exact restart equivalence, no mutation on incomplete/blocked inputs. Validate only externally supplied fixture map structure/geometry, not evidence truth or market selection.
 
-## 7. Proposed synthetic cases — not implemented or executed
+## 7. Synthetic cases — original CP148 proposed expectations
 
 Default fixture: synthetic same-market canonical P=100, same timeframe/horizon, active visible zones with unambiguous unique IDs/anchors, supplied material role and complete map for scenario; all bounds positive and ordered. Unless explicitly stated, R1/R2/R3 eligible and declared material contrary. Numbers illustrative only. Tests are documentation expectations; no real labels or zone calibration.
 
@@ -81,7 +81,7 @@ Default fixture: synthetic same-market canonical P=100, same timeframe/horizon, 
 | T19 | shuffled leaf ordering, independent repeat/restart via original P0, future additional revisions; wrong hash/offset/map/scenario/profile/identity; duplicate IDs | equivalent canonical output/hash, initial immutable, future prefix unchanged, mismatch/duplicate fail closed |
 | T20 | scale prices 10x separate fixture, UP same map geometry, plus tiny positive distance at P=100 with L=100.00000000000001 and distant U | raw distance scales, q and room_fraction invariant; tiny positive raw room not zero despite rounded fraction 0.000000000000; exact boundary inclusion |
 
-Subcases same IDs; assert state/temporal visibility, reasons, exact geometry, role/materiality, origins/flags and immutability, not just distances. No new formal validation gate; 20 planned conditional functional cases, no execution yet. Future implementation should be isolated offline using P0 and candidate fixtures; no real market data, D1 detector, P2 formal, D3/D5 changes, new infrastructure or owner intermediations.
+Subcases same IDs; assert state/temporal visibility, reasons, exact geometry, role/materiality, origins/flags and immutability, not just distances. No new formal validation gate; 20 planned conditional functional cases at CP148; executed in CP149 (see implementation record below). Future implementation should be isolated offline using P0 and candidate fixtures; no real market data, D1 detector, P2 formal, D3/D5 changes, new infrastructure or owner intermediations.
 
 ## 8. Decisions for review and next increment
 
@@ -91,3 +91,6 @@ Proposed conditional choices: closed interval geometry with anchor/bounds distin
 - [CP04](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-01_CP04.md) D2; [CP05](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-02_CP05.md) §§7,9,17,20 and Timing/Extended; [CP143 conditional independence plan](../../04-conhecimento/44-licoes-aprendidas/ASSET_PRO_PLANO_CONTINUIDADE_SEM_HOMOLOGACAO_D1_CP143.md); [CP147](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP147.md).
 - [Market Data Requirements](MARKET_DATA_REQUIREMENTS.md) §7; [Canonical Market Policy](CANONICAL_MARKET_POLICY.md) §§13–18,20; [Data Sufficiency Gate](DATA_SUFFICIENCY_GATE.md) §§6,12,17; [P0 Replay Specification](experimental/P0/P0_REPLAY_SPECIFICATION.md), [P0 Validation Controls](experimental/P0/P0_VALIDATION_CONTROLS.md).
 - No new data corpus, code, executions, empirical evaluation or historical reconstruction alteration.
+
+## 10. Implementation record — CP149
+Owner subsequently authorized the isolated implementation and execution. [Offline review](experimental/D2/D2_STRUCTURAL_LOCATION_OFFLINE_REVIEW.md): 20/20 synthetic functional cases PASS on final source, original P0 reused unchanged. Section 7–8 record the originally proposed contract, not current operational authorization. Technical-synthetic closure proposed, no empirical homologation or formal P2. All methodological dependencies and limits above remain open.

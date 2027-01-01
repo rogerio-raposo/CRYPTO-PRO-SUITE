@@ -618,6 +618,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP148](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP148.md): encerramento sintético D5 aprovado, sem homologação. [D2 contrato condicional](../../03-componentes/24-asset/D2_STRUCTURAL_LOCATION_WORKING_SPEC.md): referência exógena válida como fixture não demonstra origem estrutural D1; distinguir geometria conhecida de cobertura completa, ausência de referência de espaço livre, composite display de leaf contrário material, delta de preço de mudança de mapa. Preservar origens, roles, as-of e initial/current; não converter overlay em confluência/score ou conclusão de mercado. Sem código/execução e sem novo gate.
 
+- **Atualização (2027-01-01):** [CP149](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP149.md): [review D2 isolado](../../03-componentes/24-asset/experimental/D2/D2_STRUCTURAL_LOCATION_OFFLINE_REVIEW.md), 20/20 PASS. Distinguir geometria, papel/materialidade e cobertura declarada; zero ao tocar leaf não equivale a ausência de referência. Preservar o snapshot inicial mesmo se o cenário faltar temporariamente; não preencher retroativamente, exigir revisão nova quando o mapa muda e invalidar comparação após gap ou alteração de conjunto ativo. Prova artificial não resolve seleção D1, cobertura real ou P2 formal. Sem novos ambientes/gates.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -714,3 +716,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP147: D5 implementação isolada 20/20 PASS; referência causal, aritmética assinada, restart P0, ausência por medida; não homologar empiricamente. |
 
 | 2027-01-01 | LL-056 | CP148: fechamento técnico-sintético D5 aprovado, contrato condicional D2 e casos artificiais; ausência de referência não é espaço livre; não confundir geometria com validade estrutural. |
+
+| 2027-01-01 | LL-056 | CP149: D2 condicional 20/20 PASS offline, causalidade/restart P0, sem promover cobertura de fixture ou geometria a validade estrutural. |
