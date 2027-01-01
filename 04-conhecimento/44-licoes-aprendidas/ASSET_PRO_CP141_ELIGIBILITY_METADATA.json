@@ -1,0 +1,248 @@
+{
+  "all_eligible": true,
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+  ],
+  "head_attempts": 64,
+  "method": "HTTP_HEAD_ONLY",
+  "months": [
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12",
+    "2022-01",
+    "2022-02"
+  ],
+  "rows": [
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "BTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "ETHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "SOLUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "XRPUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    }
+  ],
+  "scope": "CP141"
+}

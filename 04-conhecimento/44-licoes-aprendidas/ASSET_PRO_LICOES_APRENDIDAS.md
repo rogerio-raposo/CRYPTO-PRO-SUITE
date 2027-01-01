@@ -604,6 +604,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP141](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP141.md): [ficha de viabilidade](ASSET_PRO_FICHA_VIABILIDADE_AVALIACAO_CP141.md); calendário candidato não pontuado não equivale a amostra independente elegível, e quantidade prevista exatamente no mínimo de agregação implica ausência de margem para perda de células. Antes de investir nova execução, verificar metadata de disponibilidade/exposição, distinguir HEAD de integridade e suporte, considerar stop rule de adiamento; sem mudar critérios ou abrir reserva.
 
+- **Atualização (2027-01-01):** [CP142](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP142.md): qualificação HEAD-only 64/64 HTTP 200, 32/32 pares, [manifesto de metadados](ASSET_PRO_CP141_ELIGIBILITY_METADATA.json) conciliado por SHA-256. Disponibilidade não comprova integridade, inexistência de exposição, oportunidade ou suporte. A matriz candidata tem exatamente o mínimo de células válidas obrigatório, risco material que permanece mesmo com disponibilidade integral; preferir adiamento/simplificação explícita a consumir rodada sem justificativa suficiente. Reusar workflow e prova existente, sem novos ambientes, sem aquisição ou execução analítica.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -686,3 +688,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP140: proposta de revisão focal prospectiva, baseline e stop rule preservadas; pendente de decisão, sem execução. |
 
 | 2027-01-01 | LL-056 | CP141: viabilidade condicional, calendário candidato sem margem amostral, HEAD-only/adiamento a deliberar. |
+
+| 2027-01-01 | LL-056 | CP142: HEAD-only 64/64 PASS, disponibilidade resolvida, risco amostral permanece; alternativa A recomendada. |

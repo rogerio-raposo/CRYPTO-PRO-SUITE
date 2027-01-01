@@ -1,0 +1,46 @@
+# Asset PRO — Continuidade Metodológica — CP142
+Data: 2027-01-01 (Recife). Artefato operacional não normativo e imutável.
+Ponteiro operacional de continuidade: archive/handoffs/asset/README.md
+Checkpoint anterior: CP141 — archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP141.md
+
+## Diagnóstico de continuidade
+CP141 vigente confirmado diretamente em main 0de7e7924e94b65dc356602491340d7e396441d8; Freshness Gate 28/28 inicial confirmado; reconstrução RH/SRC/RPD sem alteração. Uma referência adicional de elegibilidade Data Feed foi atualizada deliberadamente nesta atividade, sem mudar as 28 anteriores. Bundle CP129 124/124 validado CP139; CP138 19/19 ensaios sintéticos e 28/28 regressões PASS; CP139 diagnóstico causal limitado concluído; CP140 proposta prospectiva e CP141 ficha de viabilidade preservadas. Não repetir controles válidos. Etapa 55 ASSET-P1-D1-002. P0 PASS; D1-001 CLOSED/P1-REVISE; DF-01/CL01/CL02/CL03 intactos; RH-0001–0166/SRC-0001–0020, RPD-0008/0009 preservados, Microcaps excluídas. CP89 DEV-only COMPLETE (124 pares, 329 objetos, 81 artefatos, 90.556 linhas válidas, 68 gaps); CP90 32 células adjudicadas, buckets completos/reset por ilha, sem bridging/imputação, NA/INCONCLUSIVE/HOLD; CP99 64 objetos/3.082.322 bytes/96 ilhas PASS; CP101 recuperação integral PASS; CP103 saída PostgreSQL privada; CP108/110 DDL/ACL PASS; CP116 176/176 equivalências e sete autenticações SQL conector; CP123 15/15 Data Feed, CP125 infraestrutura artificial conectada 14/14 PASS, scope fechado, 8 environments/segredos preservados; CP127 composição lógica, 146/146 Asset e 3 dirigidos finais PASS. LL-054 resolvida escopo técnico, CP40/41/49/52/76/77 preservados, autoridade independente adiada, DF-QA-001 aberto/adiado, OES/gates intactos. Não repetir controles válidos.
+
+## Incremento 99 — qualificação HEAD-only e exposição documental
+Proprietário autorizou especificamente verificação de elegibilidade por metadados e HEAD-only conforme CP141. Reutilizado workflow existente CP20 no Data Feed, branch experiment/asset-p1-d1-002-eligibility, pai e87476d733ac88f1eb47a963b373270aa18124df; único arquivo workflow HEAD-only alterado em 2c4bb04b05706dcd222bf08f8fb6900cb5eacbd7, sem retry, sem redirect, sem GET, 32 pares explícitos / 64 tentativas máximas, token contents:read, sem segredos/ambiente novo. Compare 1 ahead/0 behind/1 arquivo e conteúdo exato antes do push não forçado; main Data Feed permaneceu f3e05d4640b4d97969aafffbf9ce06b2a2e16f97. Run 53133173727 SUCCESS, job 164534050879 SUCCESS, 4/4 etapas; 64/64 HTTP 200, 32/32 pares, 8/8 cada ativo, 8 meses jul/2021–fev/2022; nenhuma aquisição de candle ou corpo de CHECKSUM, nenhuma execução analítica, VAL/HOLDOUT ou Neon. [Run](https://github.com/rogerio-raposo/crypto-pro-datafeed/actions/runs/53133173727). Manifesto metadata-only 04-conhecimento/44-licoes-aprendidas/ASSET_PRO_CP141_ELIGIBILITY_METADATA.json reconstruído do JSON do log, 32 chaves únicas e matriz esperada conferidas; SHA-256 recalculado 3c65ddad1f2063c978073e619e474cc435c3e458f1bed5ef1251acff475177e9, coincide com hash do arquivo registrado na run. Artefato ID 18398784733, ZIP 532 bytes, digest informado pelo GitHub 62404268767f5a6953083ce20e675c76a32cf7c5495ecdbe02e2211bbfb7151d; ZIP não baixado nem verificado independentemente (não necessário diante de log reconciliado), retenção 7 dias. Workflow isolado e condicionado a mensagem exata de commit, despacho único por push, não ativar novamente. Custo adicional não medido, sem criação de recurso permanente.
+Auditoria de exposição limitada: calendários CP10/CP19/DF-01 e Data Feed P1_DATASET_PLAN/README em cd461d999d56df6b441a3a571aa118a0b6d25d32 reconciliados (36 meses/ativo, 24 manifestos 001; janela candidata não incluída). CP07/08 P0 Q1/2025; CP141 manifesto 002 0/32 pares pontuáveis candidatos. Busca de mensagens de commit nos dois repositórios por oito meses e 2021H2/2022H1 sem hits; inventário de branches Asset/PCP e metadados de cabeças dirigidas compatíveis com escopos conhecidos; não consultar outputs analíticos. Auditoria não exaustiva (busca não cobre todos commits/branches, execução fora de repositório, conhecimento humano ou saídas não registradas); não identificada evidência material de exposição D1 da janela candidata no escopo examinado, NÃO certificada independência total. HEAD prova disponibilidade aparente, não conteúdo, checksum válido, continuidade, gap, oportunidade ou suporte. Ficha CP141 segue válida: dois blocos de 123/120 dias, 8 células/TF exatamente no mínimo 8/3, nenhuma margem para perda obrigatória, não combinar TF/ilha/prefixo para inflar n; evidências CP135–139 mostram risco material. Não reduzir mínimos. Recomendação não normativa: A (adiar nova rodada ou definir simplificação explícita) é preferível a consumir uma rodada com zero folga; candidato mantido para futura consideração, terceira janela fev–mai/2027 potencial e ainda futura, sem iniciar D1-003. Decisão de escopo proprietário pendente. LL-056 complementada.
+Estado formal preservado: formal DEV run único 53088067380 attempt 1 SUCCESS 12/12, Control COMPLETE, autorização expirada, DEV scope inativo, RESULT único privado sem REVIEW/ANSWERS, seleção global INCONCLUSIVE e sem lock. result SHA-256 24393166bf7efd846fe423d16a63305fbf2d67166658388becfa174e01866735, package SHA-256 a27350579f7073e7e1a90fa0c761e54a72eb430d6fb9cb0f35793461f0622764. Nenhum novo despacho/ativação. Não converter falta de suporte em rejeição conclusiva sem evidência, não flexibilizar critérios com base no DEV observado.
+
+## Ponto exato de retomada
+Freshness Gate 29 refs (28 anteriores + branch de elegibilidade deliberadamente atualizada):
+- CRYPTO-PRO-SUITE / main: CP142 (snapshot e ponteiro; base CP141 0de7e7924e94b65dc356602491340d7e396441d8).
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-implementation: 45eb602ef1b446288dc8d50059bfc3c527d550ab.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-real-dev-runner: 978e429d0a35df7bf0eac883a2033e77c0753599.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor: bd33025b4fe291b03bd9ea39cedc41e4a0774d98.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-connected-int54-runner: 1445f477b56309bbe7c1269e6eebdbd487de3657.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-int54-anchor: 49f4feddbb47561096fc87d183f8330033372c5f.
+- crypto-pro-datafeed / experiment/asset-p1-d1-002-preparation: 10ee2f2e20b01c374968af61f237800ed1c128ae.
+- crypto-pro-datafeed / experiment/asset-p1-d1-002-real-dev-preparation: 81316bcbfb71a37cd0cfd59bf610df914799af7b.
+- cps-asset-recovery / main: 7247f1e79f5b0d767f03be8d777c3f7911e8bf1e.
+- cps-asset-governance / main: f54df4042aeab87e900164ad3c2534f06cda2c90.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor-02: d12ce4df3db4ae451720863ab65556505da969e9.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp81-timestamp-diagnostic: 6a1664117f7273f8a25e590f5513e60290b37f5e.
+- crypto-pro-datafeed / main: f3e05d4640b4d97969aafffbf9ce06b2a2e16f97.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor-03: bd5fd41201c6ab235a717a5124a5c3623943a5ad.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp84-timestamp-diagnostic: 6954d7e8fbc04c26cfbaf080f4d2851f8c267a45.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp85-dev-inventory: d8c0323e0d60443a20544d25c0aa4d0d88c18776.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp86-quarantine-candidate: 8e6079db22b7cc2d20f770e9c6b04c40e485d83d.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor-04: 730eec8c925d1ae70e9de9de38a44bfcb9cdc54c.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp87-owner-record: da6e56939d228662538cc6f4c25d48cd14e7ee00.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor-05: ed194aea0ded51f483b994c284b9367969b87b8d.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp88-owner-record: d6589a7bcf5b1fd67fb0631044283549e09001f2.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-analytical-preflight-runner: 7f1c37d4a6cb62ed4f7c60e65e0d9e7bafe7864c.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-analytical-technical-runner: 48f0da14fd9f84856b07ab60f94bd3800158c407.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-analytical-receipts: ca1daf400531c0bd1fe8b3eb8dcef235e7b3efd7.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp118-technical-runner-archive: 7d30b9b423ecc4ea5b82afe344f102f7a7d710e4.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp120-technical-owner-seed: 13b8c1719b01a95387a0ca77573ae433d026d292.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp121-technical-runner-archive: 22f3a62730173c5f173f2495bec5ca36ae64b73a.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp123-technical-owner-seed: 9f50ed7e35d039c9db5c7ad0ca0a406503a8315d.
+- crypto-pro-datafeed / experiment/asset-p1-d1-002-eligibility: 2c4bb04b05706dcd222bf08f8fb6900cb5eacbd7.
+
+Próximo: deliberar sobre A — adiar nova rodada mantendo métodos/resultado e avaliar simplificação explícita do escopo sem validar componente — recomendada pelo risco de suporte sem folga, ou considerar B somente com fundamentação prospectiva da suficiência e evidência de exposição, sem relaxar critérios, sem aquisição/execução até desenho e autorização posteriores. A qualificação de disponibilidade está concluída; não repetir HEAD nem diagnóstico válido. Sem lock, VAL, HOLDOUT, P1 ou OES.
