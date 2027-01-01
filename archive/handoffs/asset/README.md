@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP125 — 2026-12-31**
+**CP126 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP125.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP126.md`
 
 Checkpoint anterior:
 
-`CP124`
+`CP125`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -290,3 +290,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP124 — 2026-12-31:** Incremento 81: terceiro ensaio artificial único autorizado e despachado, runner CP123, 8/8 ambientes e 5/5 variáveis confirmados; run #3 53067240205 IN_PROGRESS. Acompanhar exclusivamente este run e fechar escopo; gates/OES intactos.
 
 - **CP125 — 2026-12-31:** Incremento 82: run #3 PASS 14/14; TLS direto, negativos SQL, state COMPLETE, três packages, recibo Ed25519 e encadeamento reconciliados; escopo fechado e temporária retirada. LL-054 resolvida no escopo técnico; próximo preparar Execution Freeze para aprovação própria. Gates/OES intactos.
+
+- **CP126 — 2026-12-31:** Incremento 83: Freshness Gate 28/28 e identidade hospedada CP125 conciliada; dossiê preparatório do Execution Freeze documenta lacunas de integração formal, revisão, identidade e cap. Freeze ainda não apto à aprovação; próximo fechamento offline, sem nova operação conectada. Gates/OES intactos.
