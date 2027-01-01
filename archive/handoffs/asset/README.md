@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP127 — 2026-12-31**
+**CP128 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP127.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP128.md`
 
 Checkpoint anterior:
 
-`CP126`
+`CP127`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -294,3 +294,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP126 — 2026-12-31:** Incremento 83: Freshness Gate 28/28 e identidade hospedada CP125 conciliada; dossiê preparatório do Execution Freeze documenta lacunas de integração formal, revisão, identidade e cap. Freeze ainda não apto à aprovação; próximo fechamento offline, sem nova operação conectada. Gates/OES intactos.
 
 - **CP127 — 2026-12-31:** Incremento 84: composição lógica formal hospedada inativa e revisão humana separada candidatas, regressão 146/146 e 3 dirigidos finais PASS; medição de volume sintético e PDF. Binding efetivo, canal privado, lock renderizador e cap formal pendentes. Sem execução conectada ou alteração de gates/OES.
+
+- **CP128 — 2026-12-31:** Incremento 85: binding formal candidato, 12 jobs inativos, canal privado Neon/renderer local, 8/8 dirigidos PASS, sizing 324 perfis e cap candidato 64 MiB. Autorização específica de runner inativo e custódia S3 RO no output-publish pendente; Freeze/DEV não autorizados; gates/OES intactos.
