@@ -594,6 +594,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP136](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP136.md): localização complementar por ativo, janela e configuração em RESULT privado, sem reexecutar. Mapear concentração e distinguir falta de suporte, NA, indeterminação e capacidade global antes de propor revisão; não inferir causalidade a partir de associação e não divulgar evidência privada.
 
+- **Atualização (2027-01-01):** [CP137](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP137.md): cotejo com DF-01/CL01–03 e especificações reaproveitadas. Preservar a abstinência legítima, distinguir adequação funcional de mensurabilidade e tratar capacidade Pareto como decisão explícita de escopo; investigar proporcionalidade sem flexibilização retrospectiva. Prova sintética e eventual diagnóstico causal são propostas, não novos gates ou autorização de acesso.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -668,3 +670,4 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP133: execução formal DEV 12/12, seleção global INCONCLUSIVE; distinção entre conclusão operacional e elegibilidade metodológica, RESULT privado preservado. |
 | 2027-01-01 | LL-056 | CP135: diagnóstico dirigido concluído, distinção entre suporte, indeterminação, aplicabilidade e capacidade; sem revisão oportunista dos critérios. |
 | 2027-01-01 | LL-056 | CP136: mapeamento contextual e paramétrico dos bloqueios, leitura exclusiva de evidência preservada. |
+| 2027-01-01 | LL-056 | CP137: avaliação prospectiva documental, distinção entre adequação funcional, suporte e capacidade, sem alteração do desenho congelado. |

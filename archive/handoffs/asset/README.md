@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP136 — 2027-01-01**
+**CP137 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP136.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP137.md`
 
 Checkpoint anterior:
 
-`CP135`
+`CP136`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -312,3 +312,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP135 — 2027-01-01:** Incremento 92: diagnóstico dirigido do RESULT privado concluído em leitura exclusiva, causas imediatas classificadas, seleção global INCONCLUSIVE preservada; próxima avaliação prospectiva offline, sem retuning, lock, VAL/HOLDOUT ou OES.
 
 - **CP136 — 2027-01-01:** Incremento 93: localização complementar dos bloqueios por ativo, segmento e configuração, via RESULT privado READ ONLY; evidências detalhadas preservadas no privado, avaliação prospectiva offline pendente; gates/OES intactos.
+
+- **CP137 — 2027-01-01:** Incremento 94: avaliação metodológica prospectiva offline concluída, proposta de prova sintética/diagnóstico proporcional sem alteração de critérios ou execução, direção pendente de aprovação; gates/OES intactos.
