@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP152 — 2027-01-01**
+**CP153 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP152.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP153.md`
 
 Checkpoint anterior:
 
-`CP151`
+`CP152`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -344,3 +344,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP151 — 2027-01-01:** Incremento 108: D4-Core candidato condicional implementado e T01–T20 PASS offline, P0 original reutilizado; revisão/encerramento técnico-sintético propostos, não P5 formal, D1 adiado, gates/OES intactos.
 
 - **CP152 — 2027-01-01:** Incremento 109: encerramento técnico-sintético D4-Core aprovado; contrato candidato O1–O6/Data Sufficiency/Asset→CSE, 12 casos artificiais documentados não executados; não novo gate ou piloto, D1 adiado e gates/OES intactos.
+
+- **CP153 — 2027-01-01:** Incremento 110: unidade mínima transversal O1–O6/Data Sufficiency/Asset→CSE implementada, 12/12 PASS offline; encerramento proposto, não schema final, novo gate ou piloto. D1 adiado e gates/OES intactos.

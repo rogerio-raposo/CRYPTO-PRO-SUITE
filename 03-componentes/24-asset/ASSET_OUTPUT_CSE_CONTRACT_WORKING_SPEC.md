@@ -1,6 +1,6 @@
 # Asset PRO — Cross-cutting output, Data Sufficiency and Asset→CSE contract
 
-**Status:** WORKING / NON-NORMATIVE / CANDIDATE CONTRACT / NOT IMPLEMENTED.
+**Status:** WORKING / NON-NORMATIVE / CANDIDATE CONTRACT / IMPLEMENTED AND TESTED OFFLINE (CP153), CLOSURE PROPOSED.
 **Date:** 2027-01-01 (Recife) | Increment 109 | CP152.
 **Authority:** owner approved CP151 technical-synthetic D4 closure and preparation of this documentary package. CP143 class I (contract) and II (artificial message examples), not integrated analytical implementation.
 **Scope:** output consistency, identity and provenance, operation-specific availability/sufficiency, and downstream consumption. No calculation/selection of D1–D5, classification, transition, confidence or CSM, no CSE execution, real data, pilot or new gate.
@@ -73,7 +73,7 @@ O5 candidate representation distinguishes:
 
 Publish the same snapshot identity/hash/reference and O1–O6 fields/limitations to human/structured representations. Proposed downstream message: snapshot_id, content_digest, analysis/horizon/market/as_of, method validation scope/status, O1–O6 payload or immutable link, consumer contract candidate ID and provenance. CSE may consume technical evidence and limitations for its own strategy framework but cannot recompute D1–D5, replace absent values, change supplied lifecycle/confirmation, relabel unvalidated candidates as production, or substitute systemic/fundamental/ranking signals for intrinsic hard gates. Unavailable or stale claims must remain qualified; CSE must not interpret absence as a market event. Handling actual strategy decisions, risk metrics, sizing, allocation, financial stops, execution and portfolio construction remains downstream/human; no action emitted here. No actual CSE schema, transport or release chosen; align with future CSE work. One logical snapshot and small projection, not a second data feed or multiple authoritative documents.
 
-## 9. Artificial examples and planned contract checks (not executed)
+## 9. Original CP152 artificial examples and planned contract checks
 
 Illustrative artificial values and states, not real output or a new gate. All fixtures explicitly synthetic and cannot be issued to production. Candidate 12 cases if owner approves implementing a minimal offline serializer/consistency unit; no D1–D5 execution, no analytics or CSE engine.
 
@@ -116,3 +116,6 @@ New proposals: minimal common snapshot, explicit local availability transport ta
 - [CP04](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-01_CP04.md), [CP05](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-02_CP05.md) §§3–6,13–17, [CP143](../../04-conhecimento/44-licoes-aprendidas/ASSET_PRO_PLANO_CONTINUIDADE_SEM_HOMOLOGACAO_D1_CP143.md), [CP151](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP151.md).
 - [Data Sufficiency Gate](DATA_SUFFICIENCY_GATE.md) §§2–19; [Canonical Market Policy](CANONICAL_MARKET_POLICY.md) §§16–22; [Market Data Requirements](MARKET_DATA_REQUIREMENTS.md) §§12–15; [P0 replay](experimental/P0/P0_REPLAY_SPECIFICATION.md).
 - [Volume III](../README.md), [CSE component README](../25-cse/README.md), [Rotation backlog BL-ROT-001](../21-rotation/BACKLOG.md), [Proportionality policy](../../01-governanca/CPS_POLITICA_PROPORCIONALIDADE_E_SIMPLIFICACAO.md).
+
+## 12. Implementation record — CP153
+Owner approved isolated representation implementation and execution. [Offline review](experimental/OUTPUT/ASSET_OUTPUT_CSE_OFFLINE_REVIEW.md): 12/12 PASS on final source; P0 canonical serializer/hash unchanged. The earlier examples retain their historical proposed status; the minimal generic fixture representation is now tested, not a final domain schema or production report. Technical-synthetic closure proposed; no actual global data sufficiency assessment, CSE runtime, new gate or formal pilot. Open dependencies remain.
