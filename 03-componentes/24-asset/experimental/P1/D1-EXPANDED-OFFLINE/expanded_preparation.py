@@ -60,6 +60,9 @@ def compose(cells):
 def admit(receipt,cells,expected_sha256):
     if receipt.get('receipt_sha256')!=expected_sha256 or receipt!=compose(cells):raise ValueError('receipt scope/digest')
     if receipt['status']!='SYNTHETIC_COMPLETE':raise ValueError('unadjudicated gaps; no implicit permission')
+    return _admitted_rows(receipt,cells)
+
+def _admitted_rows(receipt,cells):
     out={}
     for (a,b),x in cells.items():
         for tf,d in x['derived'].items():

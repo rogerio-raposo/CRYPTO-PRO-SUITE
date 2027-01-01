@@ -117,3 +117,36 @@ expanded candidate month or new asset ticker in path names. This is not a
 content/history audit, and does not prove independent or unexposed history;
 unrecorded analysis and human familiarity remain unknown. No reserved
 analytic results or private data opened.
+
+## CP167 analytical executor rehearsal
+
+`expanded_executor.py` adapts the CP129 six-group orchestration and complete
+retained-detector structural grid to 48 validated synthetic cells. Preserves
+all-detectors-first ordering, scored exposure, per-island accounting, hard
+blockers and candidate caps. Retained structural profiles carry per-cell
+metrics, 12-fold references, descriptive support and in-sample recurrence
+summaries; structural edges preserve applicability and coverage. The
+in-sample summary is explicitly not CL02's validation gate.
+
+`expanded_offline_flow.py` uses pinned CP129 FixtureLedger and signature
+verification with local ephemeral Ed25519 keys, exact mock one-shot grant
+and adjudication, separate namespace, bounded private SQLite evidence package,
+independent readback and signed mock terminal. The mock owner record binds
+scope/receipt/adjudication/cap/expiry; denied before the loader on bad scope,
+signature, expiry or other grant change. No real authority or signed real
+approval. A duplicate is denied before loading. Old RESULT is not reused.
+
+The full sparse synthetic path measured all 114 detectors across six
+method/timeframe groups (48 cells). Selection remains INCONCLUSIVE, without
+candidate lock. A separate retained M2/1d structural rehearsal measured the
+18 configurations and 33 edges across 24 cells with reference/diagnostic
+evidence; this is a directed technical exercise, not a selected profile.
+Actual hosted/SQL/S3 binding, real authenticated metadata and final freeze
+remain unverified; see FORMAL_READINESS_CP167.md for explicit remaining work
+and authorization sequencing. No workflows, permissions or resources changed.
+
+CP167 final regression: 49/49 unittest cases (50.671 s); 64/64 pinned
+source checks. Five new directed cases, including the sparse full flow,
+signed adjudication negative cases and retained structural evidence.
+The test code-pin is an artificial pin; real runtime identity has not
+been measured for a hosted runner.

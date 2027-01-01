@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP166 — 2027-01-01**
+**CP167 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP166.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP167.md`
 
 Checkpoint anterior:
 
-`CP165`
+`CP166`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -372,3 +372,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP165 — 2027-01-01:** universo expandido aprovado; adaptação isolada inicial 31/31 testes sintéticos e 64/64 hashes; M3 dirigido PASS no escopo artificial; integração offline restante, sem aquisição ou execução formal.
 
 - **CP166 — 2027-01-01:** preparação e admissão sintéticas 48 células, diagnósticos QA/liquidez/dependência e R1 renderizado/parser; 44/44 regressão; falta adaptação formal offline, aquisição não autorizada.
+
+- **CP167 — 2027-01-01:** executor seis grupos/114 detectores, adjudicação e terminal simulados, 49/49 regressão; proposta de prontidão formal sem freeze, aquisição e execução bloqueadas.
