@@ -11,11 +11,13 @@ Documentação dos componentes de análise por ativo.
 
 - [D5_PRICE_DYNAMICS_WORKING_SPEC.md](D5_PRICE_DYNAMICS_WORKING_SPEC.md) — especificação candidata de primitivas de preço D5, não piloto P4.
 
+- [D2_STRUCTURAL_LOCATION_WORKING_SPEC.md](D2_STRUCTURAL_LOCATION_WORKING_SPEC.md) — especificação candidata condicional SRZ/posição/Technical Room com referências exógenas, não piloto P2.
+
 ## Área experimental
 
 - [experimental/README.md](experimental/README.md) — workspace experimental do Asset PRO.
 - [experimental/P0/README.md](experimental/P0/README.md) — P0: Data & Causal Replay Integrity.
-- [D5 — implementação e review offline](experimental/D5/D5_PRICE_DYNAMICS_OFFLINE_REVIEW.md) — candidato isolado, 20/20 casos sintéticos PASS, não piloto P4.
+- [D5 — implementação e review offline](experimental/D5/D5_PRICE_DYNAMICS_OFFLINE_REVIEW.md) — candidato isolado, 20/20 casos sintéticos PASS, etapa técnico-sintética encerrada por aprovação CP148; não P4 formal nem homologação empírica.
 - [D3 — implementação e review offline](experimental/D3/D3_TEMPORAL_PARTICIPATION_OFFLINE_REVIEW.md) — candidato isolado, casos sintéticos 20/20 PASS, etapa técnico-sintética encerrada por aprovação CP146; não P3 formal nem homologação empírica.
 
 Os artefatos em `experimental/` são **WORKING / NON-NORMATIVE** e não alteram automaticamente a metodologia do módulo.
