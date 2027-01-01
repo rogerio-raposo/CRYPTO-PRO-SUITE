@@ -13,6 +13,7 @@ Documentação dos componentes de análise por ativo.
 
 - [experimental/README.md](experimental/README.md) — workspace experimental do Asset PRO.
 - [experimental/P0/README.md](experimental/P0/README.md) — P0: Data & Causal Replay Integrity.
+- [D3 — implementação e review offline](experimental/D3/D3_TEMPORAL_PARTICIPATION_OFFLINE_REVIEW.md) — candidato isolado, casos sintéticos 20/20 PASS; não P3 formal.
 
 Os artefatos em `experimental/` são **WORKING / NON-NORMATIVE** e não alteram automaticamente a metodologia do módulo.
 

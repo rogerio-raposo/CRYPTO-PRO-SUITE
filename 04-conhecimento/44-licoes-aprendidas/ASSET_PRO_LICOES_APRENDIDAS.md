@@ -610,6 +610,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP144](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP144.md): [especificação candidata D3](../../03-componentes/24-asset/D3_TEMPORAL_PARTICIPATION_WORKING_SPEC.md), independente do detector D1, com baseline causal anterior, separação unidade/zero/ausente e 20 casos sintéticos previstos. Distinguir contrato de comportamento candidato de limiar empírico e homologação; ainda sem execução ou alteração normativa.
 
+- **Atualização (2027-01-01):** [CP145](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP145.md): [review D3 isolado](../../03-componentes/24-asset/experimental/D3/D3_TEMPORAL_PARTICIPATION_OFFLINE_REVIEW.md), 20/20 sintéticos PASS. Distinguir erro de infraestrutura/fixture (dois testes inicialmente não chegaram ao algoritmo por colisão de nome do parâmetro com campo alternativo) de falha do algoritmo; corrigir helper sem mudar expectativas e repetir os casos. Reutilizar P0 replay e preservar fronteira de homologação empírica, não criar novos ambientes ou gates.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -698,3 +700,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP143: adiamento D1 aprovado, matriz de independência modular e proposta focal D3 temporal, sem piloto formal. |
 
 | 2027-01-01 | LL-056 | CP144: especificação candidata D3 temporal, baseline robusta causal e casos sintéticos, sem implementação/executar P3. |
+
+| 2027-01-01 | LL-056 | CP145: unidade D3 temporal isolada 20/20 PASS, P0 replay reutilizado; erro de helper de teste corrigido sem alterar expectativa (nome do campo alternativo), distinguir prova técnica sintética de homologação empírica. |

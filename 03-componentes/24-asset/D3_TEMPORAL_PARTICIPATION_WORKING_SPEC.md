@@ -1,8 +1,8 @@
 # Asset PRO — D3 Temporal Participation: operational working specification
-**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / NOT IMPLEMENTED
+**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / IMPLEMENTED IN ISOLATION / SYNTHETICALLY TESTED
 **Date:** 2027-01-01 (Recife) | Increment 101 | CP144
 **Scope:** isolated D3 preparatory unit, not formal P3, not an Experiment Manifest or Design Freeze.
-Owner approved preparing this specification under CP143. Implementation, test execution and empirical profile selection are not authorized by that approval.
+Owner approved preparing this specification under CP143. Subsequent approval of CP144 authorized isolated implementation and synthetic tests only; [CP145 implementation review](experimental/D3/D3_TEMPORAL_PARTICIPATION_OFFLINE_REVIEW.md) records 20/20 PASS. Empirical profile selection and formal P3 remain unauthorized. The specification and fixture expectations below are preserved as originally proposed.
 
 ## 1. Construct, observable and boundary
 
@@ -44,7 +44,7 @@ These reason codes are candidate local availability diagnostics. Preserve upstre
 ## 5. Output (candidate contract; no final methodology or schema change)
 For a finalized admissible observation: series/dataset/timeframe identity, observation open/end and replay detection time, island/local participation segment, selected field and unit, W, prior count (before update), baseline method and exact baseline or null, current valid volume or null, ratio or null, exact relation to baseline (BELOW/EQUAL/ABOVE only if ratio available), availability reason, reset cause(s), quality flags and snapshot provenance. Relation must compare raw V and B, not rounded ratio, and is descriptive only. Invalid/nonfinite input values must not be serialized as valid decimal; retain diagnostics/provenance via flags. Baseline null if insufficient history or invalid current; baseline zero retained if full valid history and zero denominator. No global status or setup event emitted by this unit. No new operational database or API needed to test.
 
-## 6. Deterministic synthetic acceptance cases (specification only; not executed)
+## 6. Deterministic synthetic acceptance cases (original specification; executed subsequently as recorded in CP145)
 Use constructed normalized records, contiguous fixed timeframe and same identity/quality unless noted. All numbers below are fictional, W=5 unless specified; lists are **prior** history and current evaluated separately. R is shown mathematically; actual serialization per §3. A test harness must assert output, reason, state/flags and chronology, not just ratios.
 
 | Case | Prior valid volumes → current | Expected |
