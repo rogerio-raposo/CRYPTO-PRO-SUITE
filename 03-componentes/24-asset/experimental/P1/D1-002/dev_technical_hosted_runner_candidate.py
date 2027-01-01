@@ -21,7 +21,47 @@ ROOT='/repos/'+h.REPO
 OWNER_PATH='archive/handoffs/asset/authorizations/ASSET_ANALYTICAL_TECHNICAL_OWNER.json'
 SEED_PATH='archive/handoffs/asset/authorizations/ASSET_ANALYTICAL_TECHNICAL_SEED.json'
 CA_PATH='03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_CA_CERTIFI_2026_11_20.pem'
-BUNDLE_PATH='03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_BUNDLE_CP109_CANDIDATE.json'
+BUNDLE_PATH='03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_BUNDLE_CP120_CANDIDATE.json'
+
+# Static diagnostic vocabulary: no arbitrary values, exception text, SQL,
+# environment content, host, database, login, or tracebacks enter the log.
+class Diagnostic:
+    operations=frozenset(('COMMAND','ADMISSION','NEEDS','ROLE_BINDING','WRONG_SCOPE_NEGATIVE',
+                          'CAP_NEGATIVE','PRIMARY','DUPLICATE_NEGATIVE','OUTPUT'))
+    phases=frozenset(('COMMAND','ADMISSION','NEEDS','DRIVER','SQL_BINDING','SQL_SECRET_JSON',
+        'SIGNER','ANCHOR','PROTOCOL_BEFORE_SQL','PROTOCOL_AFTER_SQL','NEGATIVE_ASSERTION',
+        'SQL_HOST_BINDING','SQL_SECRET_IDENTITY','SQL_ENV_OVERRIDE','SQL_CA','SQL_FIXED_QUERY',
+        'SQL_CONNECT','SQL_TRANSACTION','SQL_IDENTITY_QUERY','SQL_SESSION_IDENTITY',
+        'SQL_TLS_EVIDENCE','SQL_EXECUTE','SQL_RESULT_SHAPE','SQL_COMMIT','SQL_READ_ROLLBACK',
+        'SQL_ROLLBACK_FAILURE','SQL_CLOSE_FAILURE','OUTPUT'))
+    states=frozenset(('P0001','23505','28P01','28000','08001','08004','08006','08003','08007',
+        '42501','42883','42804','22P02','57014','53300','57P01','57P03','53000','55P03',
+        '40001','40P01','23514','23503','22023','25006','3D000'))
+    @staticmethod
+    def safe(value,allowed):
+        return value if type(value) is str and value in allowed else 'UNKNOWN'
+    @classmethod
+    def sqlstate(cls,exc):
+        try:state=getattr(exc,'sqlstate',None)
+        except Exception:return 'OTHER'
+        return 'NONE' if state is None else state if type(state) is str and state in cls.states else 'OTHER'
+    def __init__(self,stage=None):
+        self.stage=self.safe(stage,h.JOBS)
+        self.start('COMMAND','COMMAND')
+    def start(self,operation,phase):
+        self.operation=self.safe(operation,self.operations)
+        self.mark(phase)
+        self.negative='NONE'
+        self.state='NONE'
+    def mark(self,phase):
+        self.phase=self.safe(phase,self.phases)
+    def failure(self,exc):
+        state=self.state if self.state!='NONE' else self.sqlstate(exc)
+        return ('ARTIFICIAL TECHNICAL STAGE FAILED stage='+self.safe(self.stage,h.JOBS)
+             +' operation='+self.safe(self.operation,self.operations)
+             +' phase='+self.safe(self.phase,self.phases)
+             +' sqlstate='+self.safe(state,self.states|{'NONE','OTHER'})
+             +' negative='+self.safe(self.negative,{'NONE','UNEXPECTED_REJECTION','NEGATIVE_ACCEPTED'}))
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
@@ -102,15 +142,24 @@ def _needs(env,stage):
         out[n]=json.loads(x['outputs']['payload'])
     return out
 
-def _expect_sql_denied(fn,state,message=None):
+def _expect_sql_denied(fn,state,message=None,*,diagnostic=None):
     try:fn()
     except Exception as exc:
-        require(getattr(exc,'sqlstate',None)==state and (message is None or
-            getattr(getattr(exc,'diag',None),'message_primary',None)==message),'unexpected negative SQL result')
+        matched=getattr(exc,'sqlstate',None)==state and (message is None or
+            getattr(getattr(exc,'diag',None),'message_primary',None)==message)
+        if not matched and diagnostic is not None:
+            diagnostic.state=diagnostic.sqlstate(exc)
+            diagnostic.negative='UNEXPECTED_REJECTION'
+        require(matched,'unexpected negative SQL result')
         return
+    if diagnostic is not None:
+        diagnostic.negative='NEGATIVE_ACCEPTED'
+        diagnostic.mark('NEGATIVE_ASSERTION')
     raise CandidateError('negative SQL operation unexpectedly succeeded')
 
-def execute(env,stage,*,precheck=False):
+def execute(env,stage,*,precheck=False,diagnostic=None):
+    d=diagnostic or Diagnostic(stage)
+    d.start("ADMISSION","ADMISSION")
     # Actual request construction occurs only inside the future separately
     # authorized hosted workflow. This file has no active workflow at CP107.
     read=github_request(env['GH_TOKEN'])
@@ -120,53 +169,70 @@ def execute(env,stage,*,precheck=False):
         return {'scope_sha':h.scope_digest(a['scope']),'approval_sha':a['evidence']['approval_sha']}
     bound=[]
     def provider(role):
+        d.start("ROLE_BINDING","SQL_BINDING")
         if role=='runtime_signer':
+            d.mark('SIGNER')
             from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
             raw=bytes.fromhex(env['CPS_TECH_SIGNER_HEX']);require(len(raw)==32,'signer shape')
             sk=Ed25519PrivateKey.from_private_bytes(raw)
             require(sk.public_key().public_bytes_raw().hex()==a['signer_public'],'signer identity')
             return sk.sign
         if role=='git_publisher':
+            d.mark('ANCHOR')
             return ReceiptAnchorCandidate(github_request(env['GH_TOKEN'],writer=True),a['signer_public'],technical=True)
+        d.mark("DRIVER")
         import psycopg
         require(psycopg.pq.__impl__=='binary','locked binary driver')
+        d.mark('SQL_BINDING')
         b=seed['bindings'][role];require(set(b)=={'host','login','database'},'SQL binding')
+        d.mark('SQL_SECRET_JSON')
         port=bind_tls_candidate(Binding(role,b['login'],b['database']),b['host'],
             json.loads(env['CPS_TECH_SQL_JSON']),Path(env['CPS_TECH_ASSEMBLY']).resolve()/CA_PATH,seed['ca_pin'],
-            connect=psycopg.connect,environment=env)
+            connect=psycopg.connect,environment=env,observe=d.mark)
         bound.append(port)
         if stage=='claim':
+            d.start('WRONG_SCOPE_NEGATIVE','PROTOCOL_BEFORE_SQL')
             args=_evidence_values(a['scope'],a['evidence']);bad=(args[0],'9'*64 if args[1]!='9'*64 else '8'*64,*args[2:])
-            _expect_sql_denied(lambda:port(role,CLAIM,bad),'P0001','analytical claim rejected')
+            _expect_sql_denied(lambda:port(role,CLAIM,bad),'P0001','analytical claim rejected',diagnostic=d)
         if stage=='result_write':
+            d.start('CAP_NEGATIVE','PROTOCOL_BEFORE_SQL')
             r,_,_,_=h.documents(a);args=(a['scope']['authorization_id'],h.scope_digest(a['scope']),'RESULT',
                 r['result_sha256'],None,b'{}',b'x'*(h.TECH_CAP+1),None)
-            _expect_sql_denied(lambda:port(role,PUBLISH,args),'P0001','analytical output cap exceeded')
+            _expect_sql_denied(lambda:port(role,PUBLISH,args),'P0001','analytical output cap exceeded',diagnostic=d)
+        d.start('PRIMARY','PROTOCOL_BEFORE_SQL')
         return port
-    needs=_needs(env,stage);out=h.stage_dispatch(a,stage,needs,jobs,provider)
+    d.start('NEEDS','NEEDS')
+    needs=_needs(env,stage)
+    d.start('PRIMARY','PROTOCOL_BEFORE_SQL')
+    out=h.stage_dispatch(a,stage,needs,jobs,provider)
+    if stage in ('claim','result_write','complete','answer_write'):
+        d.start('DUPLICATE_NEGATIVE','PROTOCOL_BEFORE_SQL')
     # Deliberate, bounded negative attempts only in artificial validation;
     # no retry on a failure, never a formal claim or output.
-    if stage=='claim':_expect_sql_denied(lambda:h.claim_stage(a,bound[0]),'23505')
-    if stage=='result_write':_expect_sql_denied(lambda:h.publish_result(a,needs['claim_read'],bound[0]),'23505')
-    if stage=='complete':_expect_sql_denied(lambda:h.complete_result(a,h._unpack_terminal(needs['sign']),bound[0]),'P0001','analytical completion rejected')
+    if stage=='claim':_expect_sql_denied(lambda:h.claim_stage(a,bound[0]),'23505',diagnostic=d)
+    if stage=='result_write':_expect_sql_denied(lambda:h.publish_result(a,needs['claim_read'],bound[0]),'23505',diagnostic=d)
+    if stage=='complete':_expect_sql_denied(lambda:h.complete_result(a,h._unpack_terminal(needs['sign']),bound[0]),'P0001','analytical completion rejected',diagnostic=d)
     if stage=='answer_write':_expect_sql_denied(lambda:h.submit_answers(a,h._unpack_terminal(needs['sign']),needs['terminal_read'],
-          needs['review_verify'],needs['delivery']['packet_sha256'],bound[0]),'23505')
+          needs['review_verify'],needs['delivery']['packet_sha256'],bound[0]),'23505',diagnostic=d)
     return out
 
-def main():
+def main(diagnostic=None):
+    d=diagnostic or Diagnostic(os.environ.get("GITHUB_JOB"))
     # The reviewed workflow runs a precheck step without role secret, then
     # repeats admission in the role step. No CLI dispatch inputs/override.
     require(len(sys.argv)==2 and sys.argv[1] in ('precheck','stage'),'hosted command')
     stage=os.environ['GITHUB_JOB']
-    result=execute(os.environ,stage,precheck=sys.argv[1]=='precheck')
+    result=execute(os.environ,stage,precheck=sys.argv[1]=='precheck',diagnostic=d)
     if sys.argv[1]=='stage':
+        d.start('OUTPUT','OUTPUT')
         raw=canonical(result).decode().strip()
         require(len(raw)<=32768 and '\n' not in raw,'metadata output')
         with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:f.write('payload='+raw+'\n')
     print('ARTIFICIAL TECHNICAL STAGE PASS: '+stage)
 
 if __name__=='__main__':
-    try:main()
-    except Exception:
+    d=Diagnostic(os.environ.get('GITHUB_JOB'))
+    try:main(d)
+    except Exception as exc:
         # Do not print credential-bearing provider exception/tracebacks.
-        print('ARTIFICIAL TECHNICAL STAGE FAILED',file=sys.stderr);sys.exit(1)
+        print(d.failure(exc),file=sys.stderr);sys.exit(1)

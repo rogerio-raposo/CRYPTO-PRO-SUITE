@@ -3,6 +3,11 @@ import unittest
 import tempfile
 import ssl
 import re
+import json
+import sys
+from types import SimpleNamespace
+from test_dev_formal_ports_candidate import DB,Cursor
+from dev_formal_ports_candidate import CLAIM,IDENTITY
 from unittest.mock import patch
 from pathlib import Path
 from dev_runtime_candidate import canonical,sha,CandidateError
@@ -88,6 +93,78 @@ class HostedWrapperTests(unittest.TestCase):
         runner._expect_sql_denied(fail,'23505')
         with self.assertRaises(CandidateError):runner._expect_sql_denied(fail,'P0001')
         with self.assertRaises(CandidateError):runner._expect_sql_denied(lambda:None,'23505')
+    def test_claim_diagnostics_offline(self):
+        t=fixture.HostedValidationTests();t.setUp();self.addCleanup(t.doCleanups)
+        root=Path(__file__).resolve().parents[5]
+        b={'host':'candidate.neon.tech','login':'claim_user','database':'control_db'}
+        ident=('claim_user','claim_user','control_db',True)
+        seed={'bindings':{'analytic_claim':b},'ca_pin':sha((root/runner.CA_PATH).read_bytes())}
+        secret={'host':b['host'],'user':b['login'],'database':b['database'],'password':'DO_NOT_LOG_TEST_SECRET'}
+        payload={'scope_sha':h.scope_digest(t.s),'approval_sha':t.pin}
+        env={'GH_TOKEN':'TEST','CPS_TECH_ASSEMBLY':str(root),'CPS_TECH_SQL_JSON':json.dumps(secret),
+             'CPS_TECH_NEEDS_JSON':json.dumps({'admit':{'result':'success','outputs':{'payload':json.dumps(payload)}}})}
+        jobs={'total_count':2,'jobs':[{'name':n,'id':i,'run_id':123,'run_attempt':1,'head_sha':t.s['runner_sha'],
+           'status':status,'conclusion':conclusion} for n,i,status,conclusion in
+           [('admit',1,'completed','success'),('claim',2,'in_progress',None)]]}
+        class SQLFail(Exception):
+            def __init__(self,state,message):
+                super().__init__('DO_NOT_LOG_TEST_SECRET')
+                self.sqlstate=state;self.diag=SimpleNamespace(message_primary=message)
+        class Denied(DB):
+            def __init__(self,state,message):
+                super().__init__(ident,[]);self.error=SQLFail(state,message)
+            def cursor(self):
+                db=self
+                class C(Cursor):
+                    def execute(self,q,args=None):
+                        if q==CLAIM:raise db.error
+                        super().execute(q,args)
+                return C(self)
+        def wrong():return Denied('P0001','analytical claim rejected')
+        def positive():return DB(ident,[(t.a['claim_head'],)])
+        def duplicate():return Denied('23505','duplicate')
+        def run(connections,changes=None,impl='binary',expected=None,seed_changes=None):
+            calls=[];remaining=iter(connections)
+            def connect(**kw):
+                self.assertEqual(kw['sslmode'],'verify-full')
+                self.assertEqual(kw['password'],secret['password'])
+                item=next(remaining);calls.append(item)
+                if isinstance(item,Exception):raise item
+                return item
+            d=runner.Diagnostic('claim')
+            driver=SimpleNamespace(pq=SimpleNamespace(__impl__=impl),connect=connect)
+            with patch.dict(sys.modules,{'psycopg':driver}),patch.object(runner,'github_request'),patch.object(runner,'prepare',return_value=(t.a,seed|(seed_changes or {}),jobs)):
+                if expected:
+                    with self.assertRaises(Exception) as ctx:runner.execute(env|(changes or {}),'claim',diagnostic=d)
+                    self.assertEqual(d.failure(ctx.exception),'ARTIFICIAL TECHNICAL STAGE FAILED stage=claim '+expected)
+                    self.assertNotIn('DO_NOT_LOG_TEST_SECRET',d.failure(ctx.exception))
+                else:
+                    self.assertEqual(runner.execute(env,'claim',diagnostic=d),{'claim_head':t.a['claim_head']})
+            return calls
+        def fmt(op,phase,state='NONE',negative='NONE'):
+            return f'operation={op} phase={phase} sqlstate={state} negative={negative}'
+        good=run([wrong(),positive(),duplicate()])
+        self.assertEqual([(x.commits,x.rollbacks,x.closes) for x in good],[(0,1,1),(1,0,1),(0,1,1)])
+        self.assertEqual(run([],{'CPS_TECH_SQL_JSON':'{bad'},expected=fmt('ROLE_BINDING','SQL_SECRET_JSON')),[])
+        self.assertEqual(run([],{'CPS_TECH_SQL_JSON':json.dumps(secret|{'user':'wrong'})},expected=fmt('ROLE_BINDING','SQL_SECRET_IDENTITY')),[])
+        self.assertEqual(run([],{'PGHOST':'forbidden'},expected=fmt('ROLE_BINDING','SQL_ENV_OVERRIDE')),[])
+        self.assertEqual(run([],impl='python',expected=fmt('ROLE_BINDING','DRIVER')),[])
+        self.assertEqual(run([],seed_changes={'ca_pin':'1'*64},expected=fmt('ROLE_BINDING','SQL_CA')),[])
+        run([SQLFail('28P01','bad')],expected=fmt('WRONG_SCOPE_NEGATIVE','SQL_CONNECT','28P01','UNEXPECTED_REJECTION'))
+        bad_tls=DB(ident[:-1]+(False,),[])
+        run([bad_tls],expected=fmt('WRONG_SCOPE_NEGATIVE','SQL_TLS_EVIDENCE','NONE','UNEXPECTED_REJECTION'))
+        self.assertEqual(bad_tls.calls,[(IDENTITY,None)])
+        run([Denied('42883','bad')],expected=fmt('WRONG_SCOPE_NEGATIVE','SQL_EXECUTE','42883','UNEXPECTED_REJECTION'))
+        run([Denied('P0001','wrong')],expected=fmt('WRONG_SCOPE_NEGATIVE','SQL_EXECUTE','P0001','UNEXPECTED_REJECTION'))
+        run([positive()],expected=fmt('WRONG_SCOPE_NEGATIVE','NEGATIVE_ASSERTION','NONE','NEGATIVE_ACCEPTED'))
+        run([wrong(),Denied('42501','bad')],expected=fmt('PRIMARY','SQL_EXECUTE','42501'))
+        run([wrong(),positive(),Denied('P0001','bad')],expected=fmt('DUPLICATE_NEGATIVE','SQL_EXECUTE','P0001','UNEXPECTED_REJECTION'))
+    def test_diagnostic_vocabulary_blocks_arbitrary_values(self):
+        secret='DO_NOT_LOG_TEST_SECRET'
+        d=runner.Diagnostic(secret);d.start(secret,secret)
+        class Error(Exception):sqlstate=secret
+        self.assertEqual(d.failure(Error(secret)),'ARTIFICIAL TECHNICAL STAGE FAILED stage=UNKNOWN operation=UNKNOWN phase=UNKNOWN sqlstate=OTHER negative=NONE')
+
     def test_read_token_cannot_mutate_or_redirect(self):
         class Opener:
             def open(self,*args,**kwargs):raise AssertionError('must fail before request')
