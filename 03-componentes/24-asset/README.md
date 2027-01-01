@@ -19,11 +19,13 @@ Documentação dos componentes de análise por ativo.
 
 - [SYNTHESIS_EVIDENCE_WORKING_SPEC.md](SYNTHESIS_EVIDENCE_WORKING_SPEC.md) — contrato candidato condicional de síntese D1–D5, papéis/conflitos/não compensação com inputs artificiais; não P6 formal.
 
+- [SETUP_HYPOTHESIS_LIFECYCLE_WORKING_SPEC.md](SETUP_HYPOTHESIS_LIFECYCLE_WORKING_SPEC.md) — contrato candidato condicional de identidade e lifecycle/event-log com registros artificiais; não P7 formal.
+
 ## Área experimental
 
 - [experimental/README.md](experimental/README.md) — workspace experimental do Asset PRO.
 - [experimental/P0/README.md](experimental/P0/README.md) — P0: Data & Causal Replay Integrity.
-- [Síntese — implementação e review offline](experimental/SYNTHESIS/SYNTHESIS_EVIDENCE_OFFLINE_REVIEW.md) — consistência artificial de papéis/conflitos/não compensação 16/16 PASS, encerramento técnico-sintético proposto; não P6 formal nem classificação real.
+- [Síntese — implementação e review offline](experimental/SYNTHESIS/SYNTHESIS_EVIDENCE_OFFLINE_REVIEW.md) — consistência artificial de papéis/conflitos/não compensação 16/16 PASS, etapa técnico-sintética encerrada por continuidade CP156; não P6 formal nem classificação real.
 - [Output O1–O6/CSE — implementação e review offline](experimental/OUTPUT/ASSET_OUTPUT_CSE_OFFLINE_REVIEW.md) — representação mínima artificial 12/12 PASS, etapa técnico-sintética encerrada por aprovação CP154; não schema definitivo nem CSE runtime.
 - [D4-Core — implementação e review offline](experimental/D4/D4_CORE_LIQUIDITY_OFFLINE_REVIEW.md) — candidato condicional com SLPZ artificial, 20/20 PASS, etapa técnico-sintética encerrada por aprovação CP152, não P5 formal.
 - [D2 — implementação e review offline](experimental/D2/D2_STRUCTURAL_LOCATION_OFFLINE_REVIEW.md) — candidato condicional com mapa artificial, 20/20 PASS; etapa técnico-sintética encerrada por aprovação CP150, não P2 formal nem homologação empírica.
