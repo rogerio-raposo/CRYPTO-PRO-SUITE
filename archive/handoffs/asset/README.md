@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP131 — 2027-01-01**
+**CP132 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP131.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP132.md`
 
 Checkpoint anterior:
 
-`CP130`
+`CP131`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -302,3 +302,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP130 — 2027-01-01:** Incremento 87: Execution Freeze DEV D1-002 aprovado expressamente e registro canônico pinado (64 MiB, runner CP129); autorização formal DEV/seed/ativação/despacho único pendentes; nenhuma execução ou gate alterado.
 
 - **CP131 — 2027-01-01:** Incremento 88: execução formal DEV única autorizada, owner/seed e scope administrativo reconciliados, main entry temporária 12/12 jobs desabilitados; configuração vars e despacho único pendentes, sem leitura real ou gates alterados.
+
+- **CP132 — 2027-01-01:** Incremento 89: 8/8 variáveis formais reconciliadas; despacho único run #1 53088067380 IN_PROGRESS, precheck PASS; acompanhar exclusivamente esta run e reconciliar/fechar escopo. Gates/OES intactos.
