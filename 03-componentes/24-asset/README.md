@@ -23,6 +23,8 @@ Documentação dos componentes de análise por ativo.
 
 ## Área experimental
 
+- [Setup Hypothesis/Lifecycle — implementação e review offline](experimental/SETUP/SETUP_LIFECYCLE_OFFLINE_REVIEW.md) — 16/16 PASS de consistência artificial, encerramento técnico-sintético proposto; não P7 formal nem confirmação real.
+
 - [experimental/README.md](experimental/README.md) — workspace experimental do Asset PRO.
 - [experimental/P0/README.md](experimental/P0/README.md) — P0: Data & Causal Replay Integrity.
 - [Síntese — implementação e review offline](experimental/SYNTHESIS/SYNTHESIS_EVIDENCE_OFFLINE_REVIEW.md) — consistência artificial de papéis/conflitos/não compensação 16/16 PASS, etapa técnico-sintética encerrada por continuidade CP156; não P6 formal nem classificação real.
