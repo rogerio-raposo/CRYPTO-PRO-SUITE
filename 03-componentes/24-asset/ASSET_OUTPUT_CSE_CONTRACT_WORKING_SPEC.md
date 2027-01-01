@@ -1,6 +1,6 @@
 # Asset PRO — Cross-cutting output, Data Sufficiency and Asset→CSE contract
 
-**Status:** WORKING / NON-NORMATIVE / CANDIDATE CONTRACT / IMPLEMENTED AND TESTED OFFLINE (CP153), CLOSURE PROPOSED.
+**Status:** WORKING / NON-NORMATIVE / CANDIDATE CONTRACT / IMPLEMENTED AND TESTED OFFLINE (CP153), TECHNICAL-SYNTHETIC CLOSURE APPROVED (CP154).
 **Date:** 2027-01-01 (Recife) | Increment 109 | CP152.
 **Authority:** owner approved CP151 technical-synthetic D4 closure and preparation of this documentary package. CP143 class I (contract) and II (artificial message examples), not integrated analytical implementation.
 **Scope:** output consistency, identity and provenance, operation-specific availability/sufficiency, and downstream consumption. No calculation/selection of D1–D5, classification, transition, confidence or CSM, no CSE execution, real data, pilot or new gate.
@@ -119,3 +119,6 @@ New proposals: minimal common snapshot, explicit local availability transport ta
 
 ## 12. Implementation record — CP153
 Owner approved isolated representation implementation and execution. [Offline review](experimental/OUTPUT/ASSET_OUTPUT_CSE_OFFLINE_REVIEW.md): 12/12 PASS on final source; P0 canonical serializer/hash unchanged. The earlier examples retain their historical proposed status; the minimal generic fixture representation is now tested, not a final domain schema or production report. Technical-synthetic closure proposed; no actual global data sufficiency assessment, CSE runtime, new gate or formal pilot. Open dependencies remain.
+
+## 13. Subsequent disposition — CP154
+Owner approved technical-synthetic closure CP153 (12/12 PASS) for the isolated transport representation. No code modification, new gate, final schema, operational CSE integration or empirical validation. Dependencies and limitations remain.

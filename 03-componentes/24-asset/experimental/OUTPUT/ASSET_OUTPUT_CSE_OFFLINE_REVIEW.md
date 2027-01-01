@@ -1,5 +1,5 @@
 # Asset PRO — Transversal output and CSE candidate: offline review
-**Status:** WORKING / NON-NORMATIVE / TECHNICAL-SYNTHETIC PASS / CLOSURE PROPOSED.
+**Status:** WORKING / NON-NORMATIVE / TECHNICAL-SYNTHETIC PASS / CLOSURE APPROVED (CP154).
 **Date:** 2027-01-01 (Recife) | Increment 110 | CP153.
 **Authority:** owner approved CP152 candidate and authorized isolated implementation/12 synthetic cases only.
 
@@ -38,3 +38,6 @@ Required O1/O6 metadata and envelope O2–O5; O2/O3/O4 generic claim list rather
 
 ## Proposed disposition
 Close this isolated representation stage only on owner review; all actual domain classifications, evidence truth, integration and final schema remain open. Under CP143 propose a single focused next documentary package for conditional synthesis P6 preparation (not formal P6): scenario-relative evidence roles and conflicts, non-compensation/abstention invariants and externally supplied classifications in artificial examples; no score, voting, substantive real Bias/Coherence/Confidence, implementation or empirical evaluation before approval. Reuse the output contract, no platform and no broad expansion.
+
+## Subsequent disposition — CP154
+Owner approved isolated technical-synthetic closure CP153 (12/12 PASS), not final output schema, empirical homologation or CSE runtime. Original proposed disposition retained for traceability; no retest or code change. See [CP154](../../../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP154.md).

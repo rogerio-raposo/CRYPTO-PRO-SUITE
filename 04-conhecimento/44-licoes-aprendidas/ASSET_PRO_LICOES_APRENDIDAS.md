@@ -628,6 +628,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP153](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP153.md): [review de representação isolada](../../03-componentes/24-asset/experimental/OUTPUT/ASSET_OUTPUT_CSE_OFFLINE_REVIEW.md), 12/12 PASS offline. Uma fonte lógica imutável gera projeção textual e estruturada sem recalcular ou alterar semântica. Verificar inconsistência de alegação global SUFFICIENT contra campos já fornecidos, sem criar avaliador; durante suspensão preservar último estado/evidência/história, não transformar perda de dados em invalidação ou No Setup. Projeção JSON legível e schema genérico artificial não equivalem a report final/integração CSE ou validação semântica plena. P0 canonical JSON/hash reutilizados, sem novo gate ou plataforma.
 
+- **Atualização (2027-01-01):** [CP154](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP154.md): encerramento técnico-sintético Output/CSE aprovado; [contrato candidato de síntese](../../03-componentes/24-asset/SYNTHESIS_EVIDENCE_WORKING_SPEC.md), sem execução. Papéis de evidência são relativos à hipótese, linhagem compartilhada não é voto independente, conflito crítico/epistêmico afeta dependência identificada sem invalidar automaticamente mercado. Distinguir gate negativo verificado e indeterminado, preservar conflitos e concorrentes, não compensar por soft evidence/CSM/Confidence, e não transformar todos os gates artificiais satisfeitos em Confirmed. P6 formal e classificação real pendentes; 16 casos propostos.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -734,3 +736,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP152: D4-Core encerrado tecnicamente; contrato O1–O6 e eixos independentes, representação/consumo preservando ausência e lifecycle; sem execução. |
 
 | 2027-01-01 | LL-056 | CP153: O1–O6/CSE 12/12 PASS offline, snapshot único, inconsistência, suspensão e ausência; sem avaliador, gate ou CSE runtime. |
+
+| 2027-01-01 | LL-056 | CP154: Output/CSE encerrado tecnicamente, contrato síntese condicional, papéis/conflitos e não compensação, 16 casos propostos não executados. |
