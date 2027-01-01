@@ -608,6 +608,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP143](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP143.md): adiamento aprovado, [avaliação de continuidade modular](ASSET_PRO_PLANO_CONTINUIDADE_SEM_HOMOLOGACAO_D1_CP143.md). Separar unidade independente, preparação com referência artificial e homologação integrada dependente; falha/inconclusão de um piloto não exige paralisar trabalho ortogonal, mas tampouco autoriza promover saídas dependentes. Preservar ordem formal, contratos, resultado original e stop rule; recomendar pacote único de menor retrabalho, sem novos microgates.
 
+- **Atualização (2027-01-01):** [CP144](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP144.md): [especificação candidata D3](../../03-componentes/24-asset/D3_TEMPORAL_PARTICIPATION_WORKING_SPEC.md), independente do detector D1, com baseline causal anterior, separação unidade/zero/ausente e 20 casos sintéticos previstos. Distinguir contrato de comportamento candidato de limiar empírico e homologação; ainda sem execução ou alteração normativa.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -694,3 +696,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP142: HEAD-only 64/64 PASS, disponibilidade resolvida, risco amostral permanece; alternativa A recomendada. |
 
 | 2027-01-01 | LL-056 | CP143: adiamento D1 aprovado, matriz de independência modular e proposta focal D3 temporal, sem piloto formal. |
+
+| 2027-01-01 | LL-056 | CP144: especificação candidata D3 temporal, baseline robusta causal e casos sintéticos, sem implementação/executar P3. |

@@ -7,6 +7,7 @@ Documentação dos componentes de análise por ativo.
 - [MARKET_DATA_REQUIREMENTS.md](MARKET_DATA_REQUIREMENTS.md) — requisitos de dados de mercado do Asset PRO.
 - [CANONICAL_MARKET_POLICY.md](CANONICAL_MARKET_POLICY.md) — política conceitual de mercado canônico.
 - [DATA_SUFFICIENCY_GATE.md](DATA_SUFFICIENCY_GATE.md) — estados e regras de suficiência de dados.
+- [D3_TEMPORAL_PARTICIPATION_WORKING_SPEC.md](D3_TEMPORAL_PARTICIPATION_WORKING_SPEC.md) — especificação candidata não normativa de participação temporal; preparação isolada, não piloto P3.
 
 ## Área experimental
 

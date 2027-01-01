@@ -1,0 +1,82 @@
+# Asset PRO — D3 Temporal Participation: operational working specification
+**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / NOT IMPLEMENTED
+**Date:** 2027-01-01 (Recife) | Increment 101 | CP144
+**Scope:** isolated D3 preparatory unit, not formal P3, not an Experiment Manifest or Design Freeze.
+Owner approved preparing this specification under CP143. Implementation, test execution and empirical profile selection are not authorized by that approval.
+
+## 1. Construct, observable and boundary
+
+Participation is relative traded activity compared with the historical baseline of the same market. Temporal Participation is the candle-level observable of that construct: current complete candle traded volume / a causal baseline of prior complete candle volume in the same identified series. It is neither directional pressure, proof of institutional activity, Volume Profile, Entry/Exit signal, Acceptance/Rejection/Re-Acceptance, Event Participation or Episode Participation. No score, weighting, additional indicators, D1 swing, regime, D2 reference, or D5 inference required. No market-wide claim from canonical-venue-only volume. Higher/lower than baseline describes a comparison, not a validated class or a setup signal. No scope enlargement to OI/funding/CVD, multi-venue aggregation, order book or derivatives context.
+
+## 2. Input and data contract
+
+- Reuse P0 finalized-observation replay, and the Data Feed's already documented D1-002 normalized source/resampling contract as interface reference, without changing code or accessing corpus. Derived complete buckets carry open_time_us, interval_end_us, complete, volume (base), quote_volume, analysis_island_id. Incomplete audit buckets are not analytical candles. Epoch microseconds UTC; half-open [open, end); observable only after interval_end_us <= replay_timestamp. Preserve P0 timestamp/provenance checks; candle still open may not be consumed.
+- Explicit series identity: asset/instrument, venue, market type, quote currency, timeframe, source/canonical identity and effective segment, data version, selected volume field and unit. Retain origin and quality flags, island identity, dataset/method/code/profile identifiers through replay envelope. A missing or ambiguous required identity is blocking; no silent fallback or cross-market history. A new source-regime, unit, timeframe, incompatible identity or dataset replay version starts a fresh isolated series unless a separately approved continuity contract establishes equivalence. No mixing Spot and derivatives.
+- Choose exactly one reliable volume field for a declared candidate series/profile before evaluating it: quote_volume (traded turnover in quote currency) is proposed as the first candidate where reliably available, and volume (base units) remains an admissible separate comparison profile, not a per-bar replacement. Quote turnover can vary with price even for equal base quantity; neither is count of participants or direction. Retain the actual unit and field, no close×base reconstruction, currency conversion, summing unlike instruments or substituting one when the other is missing. Tests may operate on either unit independently. Both fields preferred in upstream contract; actual quality/field selection for market data remains open. No change to Data Feed market policy.
+- Valid selected volume is finite, nonnegative exact decimal from a complete and upstream valid record; zero is allowed when valid/observable (a quality warning if flagged), not automatically missing. Missing/null, malformed, nonfinite, negative or materially invalidated data do not enter baseline. An unresolved material anomaly is unusable according to upstream status; a nonblocking flagged legitimate extreme remains included as observed, with provenance/warning; no automatic clipping or value-dependent elimination. Never repair volume. Price/identity/timestamp invalidity blocking P0 is not overridden.
+
+## 3. Baseline selection and causal rule (candidate)
+
+Prefer trailing median over trailing arithmetic mean as initial robust reference to limit influence of isolated extreme observations; mean is a simple diagnostic comparator only on exactly the same prior window, not second vote or fallback. Median can become insensitive to gradual movement, shift after majority of a window changes, or be zero in sparse markets. Mean is sensitive to magnitude/outliers; neither guarantees empirical usefulness. No seasonality correction or additional estimator proposed now; intraday/weekend patterns and structural breaks are limitations for later prospective evaluation.
+
+Let W be a declared integer >=3 (candidate engineering domain); real-market W and sensitivity grid are not selected. For synthetic verification use W=5 (odd), W=4 (even), purely illustrative and not transferred to any production horizon. Each timeframe independently uses W preceding finalized consecutive valid selected-volume candles in the same participation segment, never the current candle, partial candle, future candle or preceding gap. Full W required, no adaptive shortening, no zero-fill, no interpolation, no pooling timeframes or sparse skip. Valid zero volumes remain in history; valid but sparse market may produce zero baseline and abstention.
+
+For finalized admissible candle t:
+- B_t = median(V_(t-W), ..., V_(t-1)), after validating continuity/identity and prior W count. Median odd: middle sorted value; even: arithmetic mean of the two central values. Exact decimal input and exact decimal median; repeat values retained. Comparator A_t = arithmetic mean of same W values, diagnostic in synthetic harness only.
+- If current V_t valid, full W and B_t > 0, ratio R_t = V_t / B_t. No clipping, log, epsilon, pseudocount or automatic threshold. R=1 denotes equality with baseline; R>1 and R<1 are descriptive comparisons only, not high/normal/low validated bins. R=0 is valid only when current observed zero and positive denominator. No direction or merit inference. If B=0, do not divide even for nonzero current; report ZERO_BASELINE with null ratio and preserve baseline zero.
+- Store exact decimal volume and baseline plus ratio rounded deterministically to 12 fractional decimal places, nearest half-even, canonical non-exponent decimal string; raw numerator/denominator allow exact comparison (a tiny positive ratio may display zero but actual observed numerator and equality comparison distinguish it). Exact arithmetic or integer-scaled rational for rounding; never binary float or locale-sensitive serialization. Arithmetic mean may be represented as exact sum/W for diagnostic, same deterministic display only. Technical representation is candidate, not a significance threshold. Missing ratio = null, never substitute numeric zero.
+- Emit one finalized observation result after current candle closes, before adding valid V_t into rolling history for next candle; keep last W valid contiguous observations. Current valid zero or zero-median case still appends. Initial W observations are warm-up, cannot evaluate themselves. Prefix, when authorized in future, may seed history causally without scoring; no prefix carried across gaps. Different timeframe histories remain independent, even if candles share time boundary.
+
+## 4. Availability and state machine (local diagnostic, not additional governance gates)
+
+| Condition at finalized candle | Ratio | Reason | State transition |
+|---|---|---|---|
+| Valid, full W, median positive | computed | OK | append V_t; preserve nonblocking flags |
+| Valid, prior count < W | null | WARMUP | append V_t |
+| Valid, full W, median zero | null | ZERO_BASELINE | append V_t; retain baseline=0 |
+| Current selected volume missing/invalid/materially flagged, otherwise admissible observation | null | MISSING_VOLUME / INVALID_VOLUME / UNRELIABLE_VOLUME | clear participation history, no append |
+| Known gap, island/source/unit/identity discontinuity and current valid | null until re-warmed | WARMUP plus reset cause | clear prior history, append first valid in new segment |
+| Open/incomplete candle | no finalized result | not visible | no mutation |
+| Duplicate, non-monotonic, misaligned/invalid timestamp or invalid identity | no normal result; fail closed | input contract violation | no mutation; stop/reconcile under P0 contract |
+
+These reason codes are candidate local availability diagnostics. Preserve upstream status, not redefine Data Sufficiency Gate or global market status. Component-level usable result is distinct from D3 baseline sufficiency assessment, D1 regime, confidence and Asset Core global sufficiency. A zero valid ratio does not indicate negative participation/bearish market. Warm-up/unusable data never neutralize a market assessment. Reset on missing selected volume is local to participation; it does not change the structural price island or D1 state. If gap and invalid selected volume coexist, record both causes, no append; identity/timestamp hard failures take precedence before state mutation. A gap is explicit or detected by expected adjacent interval boundary, not inferred from volume. No incomplete bucket bridge. No mutation from future data or duplicated results. Resume only at exact next input offset with same state/profile identity; mismatch fails closed; snapshot includes W, last W valid decimal values and keyed timestamps, last finalized observation boundary, local segment/reset cause, provenance and identity. Historical emitted outputs remain immutable.
+
+## 5. Output (candidate contract; no final methodology or schema change)
+For a finalized admissible observation: series/dataset/timeframe identity, observation open/end and replay detection time, island/local participation segment, selected field and unit, W, prior count (before update), baseline method and exact baseline or null, current valid volume or null, ratio or null, exact relation to baseline (BELOW/EQUAL/ABOVE only if ratio available), availability reason, reset cause(s), quality flags and snapshot provenance. Relation must compare raw V and B, not rounded ratio, and is descriptive only. Invalid/nonfinite input values must not be serialized as valid decimal; retain diagnostics/provenance via flags. Baseline null if insufficient history or invalid current; baseline zero retained if full valid history and zero denominator. No global status or setup event emitted by this unit. No new operational database or API needed to test.
+
+## 6. Deterministic synthetic acceptance cases (specification only; not executed)
+Use constructed normalized records, contiguous fixed timeframe and same identity/quality unless noted. All numbers below are fictional, W=5 unless specified; lists are **prior** history and current evaluated separately. R is shown mathematically; actual serialization per §3. A test harness must assert output, reason, state/flags and chronology, not just ratios.
+
+| Case | Prior valid volumes → current | Expected |
+|---|---|---|
+| T01 warm-up | [100,100,100,100] → 100 | WARMUP, prior_count=4, null; next identical candle after append gives EQUAL, B=100, R=1 |
+| T02 normal | [100,100,100,100,100] → 100 | OK, B=100, R=1, EQUAL |
+| T03 elevated relative activity | same → 200 | B=100, R=2, ABOVE |
+| T04 lower relative activity | same → 50 | B=100, R=0.5, BELOW |
+| T05 valid zero | same → 0 | B=100, R=0, BELOW, append real zero, preserve any nonblocking warning |
+| T06 prior isolated outlier | [100,100,100,100,1000] → 100 | median B=100, R=1; mean A=280, comparator R=5/14 (0.357142857143); do not erase outlier |
+| T07 causal current outlier | [100,100,100,100,100] → 1000 | B=100, R=10; next current 100 B=100, R=1; current not in own baseline |
+| T08 zero baseline | [0,0,0,100,100] → 200; variant current 0 | B=0, ZERO_BASELINE, null in both; append valid current |
+| T09 even window W=4 | [10,20,30,40] → 50 | B=25, R=2, ABOVE |
+| T10 scale invariance | [10,20,30,40,50] → 60; scale all by 10 in separate fixture | B=30 and B=300 respectively, both R=2, same reason/relation; not permission to mix units |
+| T11 missing volume | five 100 → null | MISSING_VOLUME, null baseline/ratio, clear; next valid 100 WARMUP prior_count=0; another five valid prior observations for first OK |
+| T12 invalid/unreliable | five 100 → negative, nonfinite/malformed or material invalid flag | INVALID_VOLUME/UNRELIABLE_VOLUME; null, reset, no append; nonblocking flagged legitimate 200 instead gives R=2 and flag preserved |
+| T13 gap/reset | five 100, then next available current 200 after missing interval or new island | WARMUP + gap/island cause, prior_count=0, append 200, no bridging; first full post-reset window only |
+| T14 unit/source/TF boundary | five 100 base, switch to quote or venue/TF with current 200 | new isolated state, WARMUP + boundary, no reuse; missing quote with base present T11, not fallback |
+| T15 unfinished candle | full prior history, current partial 200 | no finalized output/state mutation; finalized same candle later yields R=2, B=100 |
+| T16 look-ahead/determinism | repeat T01–T07 sequence with additional extreme future candles | earlier finalized outputs identical; independent repeats / checkpoint-restart equivalent canonical outputs at identical identities |
+| T17 order/identity violation | duplicate/out-of-order/nonaligned or ambiguous identity | fail closed, no new normal result or state mutation; no silent correction |
+| T18 adaptation | initial five 100 then 300,300,300,300 | first three current ratios 3,3,3 (prior medians 100); fourth ratio 1 (prior median 300), demonstrate moving reference not independent event |
+| T19 direction independence | same valid selected volumes/identity, different admissible OHLC directions | ratios/relation unchanged (input quality/provenance preserved), no directional label |
+| T20 rounding edge | [3,3,3,3,3] → 1; separately [10000000000000 repeated 5] → 1 | R serialized 0.333333333333, then 0.000000000000; relation BELOW and numerator=1 in latter, not observed zero |
+
+All required cases must match candidate semantics before considering isolated technical adequacy. T16 uses P0 representative fresh/restart test without rerunning P0 formal gate; check state identity mismatch in restart. T17 validates existing input constraints; no competing replay implementation. No empirical efficacy, sufficiency window, threshold/calibration, seasonality behavior, market-wide validity or acceptance inference proven by these fixtures. No real candles or outputs.
+
+## 7. Open decisions and proportional next step
+
+Owner to review this candidate specification, including preference for median, quote-volume candidate and resetting local volume state on unavailable/unreliable observation. W actual analytical by TF/horizon and possible sensitivity subgrid, seasonality baseline, data field reliability, quantitative classes, integrated episode/event rules and value incremental remain open prospectively; do not select from D1 DEV/VAL/HOLDOUT or test market data in this phase. Fixed W values in synthetic tests are not production parameters. If approved, implement and run only isolated offline pure functions and synthetic differential checks under existing repository workflow, no new infrastructure or formal P3, no real-market acquisition, no alteration to D1 or Data Feed. Reuse P0 primitives and tests where valid. One concise implementation/review package, no new microgates. No automatic promotion from unit PASS to normative methodology, no new D1 round. P2/P3 formal and integrated evidence remain subject to original sequence, D1 deferred by CP143.
+
+## 8. Sources
+- [CP05](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-02_CP05.md) §§7,10,17,20; [CP143](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP143.md).
+- [Market Data Requirements](MARKET_DATA_REQUIREMENTS.md) §8; [Canonical Market Policy](CANONICAL_MARKET_POLICY.md) §20; [Data Sufficiency Gate](DATA_SUFFICIENCY_GATE.md) §§7,16–19.
+- [P0 Replay Specification](experimental/P0/P0_REPLAY_SPECIFICATION.md), [P0 Validation Controls](experimental/P0/P0_VALIDATION_CONTROLS.md), [source/resampling contract](https://github.com/rogerio-raposo/crypto-pro-datafeed/blob/81316bcbfb71a37cd0cfd59bf60df914799af7b/src/experimental/asset_p1_d1_002/source_contract.py) inspected as code/documentary contract only, no execution. Numerical references and reason names here are proposed, not approved historical thresholds. No external data, price payload, code changes or execution.
