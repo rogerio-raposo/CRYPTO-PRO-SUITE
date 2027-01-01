@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP129 — 2026-12-31**
+**CP130 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP129.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP130.md`
 
 Checkpoint anterior:
 
-`CP128`
+`CP129`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -298,3 +298,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP128 — 2026-12-31:** Incremento 85: binding formal candidato, 12 jobs inativos, canal privado Neon/renderer local, 8/8 dirigidos PASS, sizing 324 perfis e cap candidato 64 MiB. Autorização específica de runner inativo e custódia S3 RO no output-publish pendente; Freeze/DEV não autorizados; gates/OES intactos.
 
 - **CP129 — 2026-12-31:** Incremento 86: runner formal inativo publicado e pinado (124 arquivos/96 Python); S3 RO DEV único custodiado no environment existente, 30 dias, sem reset/intervenção manual; zero runs, Free SQL com margem, proposta de Freeze atualizada e aguardando aprovação própria. LL-055; gates/OES intactos.
+
+- **CP130 — 2027-01-01:** Incremento 87: Execution Freeze DEV D1-002 aprovado expressamente e registro canônico pinado (64 MiB, runner CP129); autorização formal DEV/seed/ativação/despacho único pendentes; nenhuma execução ou gate alterado.
