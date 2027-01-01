@@ -602,6 +602,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP140](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP140.md): [proposta prospectiva](ASSET_PRO_PROPOSTA_REVISAO_AVALIACAO_CP140.md), ainda não aprovada, de separar exposição contínua, oportunidade (evitar circularidade), suporte e mérito; manter requisitos vigentes como baseline, planejar amostra independente sem seleção por resultados, usar stop rule de simplificar/adiar se inviável. Não confundir elaboração documental autorizada com mudança metodológica ou nova execução.
 
+- **Atualização (2027-01-01):** [CP141](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP141.md): [ficha de viabilidade](ASSET_PRO_FICHA_VIABILIDADE_AVALIACAO_CP141.md); calendário candidato não pontuado não equivale a amostra independente elegível, e quantidade prevista exatamente no mínimo de agregação implica ausência de margem para perda de células. Antes de investir nova execução, verificar metadata de disponibilidade/exposição, distinguir HEAD de integridade e suporte, considerar stop rule de adiamento; sem mudar critérios ou abrir reserva.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -682,3 +684,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP139: diagnóstico causal DEV limitado, distinção entre oportunidade, exposição e suporte; seleção formal preservada, revisão prospectiva proposta. |
 
 | 2027-01-01 | LL-056 | CP140: proposta de revisão focal prospectiva, baseline e stop rule preservadas; pendente de decisão, sem execução. |
+
+| 2027-01-01 | LL-056 | CP141: viabilidade condicional, calendário candidato sem margem amostral, HEAD-only/adiamento a deliberar. |

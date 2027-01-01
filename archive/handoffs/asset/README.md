@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP140 — 2027-01-01**
+**CP141 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP140.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP141.md`
 
 Checkpoint anterior:
 
-`CP139`
+`CP140`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -320,3 +320,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP139 — 2027-01-01:** Incremento 96: diagnóstico causal limitado de cinco células reais DEV, 8/8 replays estruturais e 4/4 verificações M3 coincidentes, sem defeito evidenciado no escopo; resultado formal INCONCLUSIVE preservado. Proposta prospectiva de desenho de avaliação pendente de aprovação; gates/OES intactos.
 
 - **CP140 — 2027-01-01:** Incremento 97: proposta prospectiva documental de revisão focal do protocolo de avaliação, baseline preservada e stop rule de simplificar/adiar; direção pendente de aprovação, sem nova execução, gates/OES intactos.
+
+- **CP141 — 2027-01-01:** Incremento 98: B aprovada com stop rule A; ficha de viabilidade identifica janela candidata não homologada e mínimo amostral sem folga. NO-GO analítico, qualificação HEAD-only ou adiamento a deliberar; gates/OES intactos.
