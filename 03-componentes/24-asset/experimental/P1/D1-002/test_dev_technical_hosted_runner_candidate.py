@@ -97,7 +97,7 @@ class HostedWrapperTests(unittest.TestCase):
         t=fixture.HostedValidationTests();t.setUp();self.addCleanup(t.doCleanups)
         root=Path(__file__).resolve().parents[5]
         b={'host':'candidate.neon.tech','login':'claim_user','database':'control_db'}
-        ident=('claim_user','claim_user','control_db',True)
+        ident=('claim_user','claim_user','control_db')
         seed={'bindings':{'analytic_claim':b},'ca_pin':sha((root/runner.CA_PATH).read_bytes())}
         secret={'host':b['host'],'user':b['login'],'database':b['database'],'password':'DO_NOT_LOG_TEST_SECRET'}
         payload={'scope_sha':h.scope_digest(t.s),'approval_sha':t.pin}
@@ -151,9 +151,25 @@ class HostedWrapperTests(unittest.TestCase):
         self.assertEqual(run([],impl='python',expected=fmt('ROLE_BINDING','DRIVER')),[])
         self.assertEqual(run([],seed_changes={'ca_pin':'1'*64},expected=fmt('ROLE_BINDING','SQL_CA')),[])
         run([SQLFail('28P01','bad')],expected=fmt('WRONG_SCOPE_NEGATIVE','SQL_CONNECT','28P01','UNEXPECTED_REJECTION'))
-        bad_tls=DB(ident[:-1]+(False,),[])
+        bad_tls=DB(ident,[],tls=False)
         run([bad_tls],expected=fmt('WRONG_SCOPE_NEGATIVE','SQL_TLS_EVIDENCE','NONE','UNEXPECTED_REJECTION'))
-        self.assertEqual(bad_tls.calls,[(IDENTITY,None)])
+        self.assertEqual(bad_tls.calls,[])
+        self.assertEqual((bad_tls.commits,bad_tls.rollbacks,bad_tls.closes),(0,1,1))
+        absent=DB(ident,[]);del absent.pgconn
+        run([absent],expected=fmt('WRONG_SCOPE_NEGATIVE','SQL_TLS_EVIDENCE','NONE','UNEXPECTED_REJECTION'))
+        self.assertEqual(absent.calls,[])
+        self.assertEqual((absent.commits,absent.rollbacks,absent.closes),(0,1,1))
+        class InvalidEvidence:
+            @property
+            def ssl_in_use(self):raise SQLFail('P0001','analytical claim rejected')
+        broken=DB(ident,[]);broken.pgconn=InvalidEvidence()
+        run([broken],expected=fmt('WRONG_SCOPE_NEGATIVE','SQL_TLS_EVIDENCE','NONE','UNEXPECTED_REJECTION'))
+        self.assertEqual(broken.calls,[])
+        self.assertEqual((broken.commits,broken.rollbacks,broken.closes),(0,1,1))
+        bad_identity=DB(('other',ident[1],ident[2]),[])
+        run([bad_identity],expected=fmt('WRONG_SCOPE_NEGATIVE','SQL_SESSION_IDENTITY','NONE','UNEXPECTED_REJECTION'))
+        self.assertEqual(bad_identity.calls,[(IDENTITY,None)])
+        self.assertEqual((bad_identity.commits,bad_identity.rollbacks,bad_identity.closes),(0,1,1))
         run([Denied('42883','bad')],expected=fmt('WRONG_SCOPE_NEGATIVE','SQL_EXECUTE','42883','UNEXPECTED_REJECTION'))
         run([Denied('P0001','wrong')],expected=fmt('WRONG_SCOPE_NEGATIVE','SQL_EXECUTE','P0001','UNEXPECTED_REJECTION'))
         run([positive()],expected=fmt('WRONG_SCOPE_NEGATIVE','NEGATIVE_ASSERTION','NONE','NEGATIVE_ACCEPTED'))

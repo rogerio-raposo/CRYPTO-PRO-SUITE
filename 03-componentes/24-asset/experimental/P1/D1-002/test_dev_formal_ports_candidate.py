@@ -1,5 +1,6 @@
 """Formal-shaped protocol negatives, all injected test data; no database/network."""
 import unittest
+from types import SimpleNamespace
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from dev_formal_ports_candidate import (
     Binding,FixedRoleSql,IDENTITY,CLAIM,COMPLETE,VERIFY,PUBLISH,activation_candidate,
@@ -20,7 +21,8 @@ class Cursor:
     def fetchone(self):return self.rows.pop(0) if self.rows else None
 
 class DB:
-    def __init__(self,identity,rows,autocommit=False):
+    def __init__(self,identity,rows,autocommit=False,*,tls=True):
+        self.pgconn=SimpleNamespace(ssl_in_use=tls)
         self.identity=[identity];self.rows=rows;self.autocommit=autocommit
         self.calls=[];self.commits=self.rollbacks=self.closes=0
     def cursor(self):return Cursor(self)
@@ -99,7 +101,7 @@ class FormalPortsTests(unittest.TestCase):
 
     def test_exact_role_and_session(self):
         b=Binding('analytic_claim','claim_user','control_db')
-        db=DB(('claim_user','claim_user','control_db',True),[('a'*64,)])
+        db=DB(('claim_user','claim_user','control_db'),[('a'*64,)])
         calls=[]
         port=FixedRoleSql(b,lambda:(calls.append(1),db)[1])
         with self.assertRaises(CandidateError):port('analytic_finalize',COMPLETE,(1,)*7)
@@ -107,21 +109,52 @@ class FormalPortsTests(unittest.TestCase):
         self.assertEqual(calls,[])
         self.assertEqual(port('analytic_claim',CLAIM,(1,)*5),'a'*64)
         self.assertEqual((db.commits,db.rollbacks,db.closes),(1,0,1))
-        for identity in (('other','other','control_db',True),('claim_user','other','control_db',True),
-                         ('claim_user','claim_user','wrong',True),('claim_user','claim_user','control_db',False)):
+        for identity in (('other','other','control_db'),('claim_user','other','control_db'),
+                         ('claim_user','claim_user','wrong'),('claim_user','claim_user','control_db','extra')):
             db=DB(identity,[('a'*64,)])
             with self.assertRaises(CandidateError):port('analytic_claim',CLAIM,(1,)*5)
             self.assertEqual(db.calls,[(IDENTITY,None)])
             self.assertEqual((db.commits,db.rollbacks,db.closes),(0,1,1))
 
+    def test_client_tls_fail_closed_before_any_cursor_sql(self):
+        b=Binding('analytic_claim','claim_user','control_db')
+        identity=(b.login,b.login,b.database)
+        class ErrorPgconn:
+            @property
+            def ssl_in_use(self):raise RuntimeError('ARTIFICIAL secret-bearing driver error')
+        for label,value in [('false',False),('none',None),('int',1),('str','True'),
+                            ('missing_attribute',SimpleNamespace()),('getter_error',ErrorPgconn())]:
+            with self.subTest(label=label):
+                db=DB(identity,[('a'*64,)],tls=value)
+                if label in ('missing_attribute','getter_error'):db.pgconn=value
+                mark=[]
+                with self.assertRaises(CandidateError) as ctx:FixedRoleSql(b,lambda:db,observe=mark.append)(b.role,CLAIM,(1,)*5)
+                self.assertNotIn('ARTIFICIAL',str(ctx.exception))
+                self.assertEqual(mark[-1],'SQL_TLS_EVIDENCE')
+                self.assertEqual(db.calls,[])
+                self.assertEqual((db.commits,db.rollbacks,db.closes),(0,1,1))
+        db=DB(identity,[]);del db.pgconn
+        with self.assertRaises(CandidateError):FixedRoleSql(b,lambda:db)(b.role,CLAIM,(1,)*5)
+        self.assertEqual(db.calls,[])
+        self.assertEqual((db.commits,db.rollbacks,db.closes),(0,1,1))
+        # Each connection is checked independently: one success never admits
+        # a subsequent connection without evidence.
+        ok=DB(identity,[('a'*64,)]);bad=DB(identity,[('a'*64,)],tls=False)
+        seq=iter((ok,bad));port=FixedRoleSql(b,lambda:next(seq))
+        self.assertEqual(port(b.role,CLAIM,(1,)*5),'a'*64)
+        with self.assertRaises(CandidateError):port(b.role,CLAIM,(1,)*5)
+        self.assertEqual(bad.calls,[])
+        self.assertEqual((bad.commits,bad.rollbacks,bad.closes),(0,1,1))
+        self.assertNotIn('pg_stat_ssl',IDENTITY)
+
     def test_read_only_and_multiple_rows(self):
         b=Binding('output_verify','verify_user','dev_db')
-        db=DB(('verify_user','verify_user','dev_db',True),[('a',b'b',b'c',None)])
+        db=DB(('verify_user','verify_user','dev_db'),[('a',b'b',b'c',None)])
         p=FixedRoleSql(b,lambda:db)
         self.assertEqual(p('output_verify',VERIFY,(1,2,3)),('a',b'b',b'c',None))
         self.assertEqual(db.calls[0],('SET TRANSACTION READ ONLY',None))
         self.assertEqual((db.commits,db.rollbacks,db.closes),(0,1,1))
-        db=DB(('verify_user','verify_user','dev_db',True),[('a',b'b',b'c',None)]*2)
+        db=DB(('verify_user','verify_user','dev_db'),[('a',b'b',b'c',None)]*2)
         with self.assertRaises(CandidateError):p('output_verify',VERIFY,(1,2,3))
         self.assertEqual((db.commits,db.rollbacks,db.closes),(0,1,1))
 
