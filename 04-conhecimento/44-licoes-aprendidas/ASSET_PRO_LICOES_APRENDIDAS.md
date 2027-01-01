@@ -598,6 +598,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP138](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP138.md): [ensaios sintéticos reproduzíveis](ASSET_PRO_DIAGNOSTICO_SINTETICO_CP138.md), 19/19 casos e 28/28 regressões PASS; distinguir abstinência funcional, mensurabilidade e suporte; composição global diferencia grupo inconclusivo de ausência conclusiva de candidato. Não converter observação artificial em causalidade real ou lock.
 
+- **Atualização (2027-01-01):** [CP139](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP139.md): diagnóstico causal limitado de cinco células DEV reais, com 8/8 replays estruturais coincidentes, verificações M3 e de suporte PS. Investigar separadamente exposição em ilhas, oportunidade, seletividade, aplicabilidade e suporte; correspondência observada perfeita pode ser inconclusiva quando o suporte é insuficiente, e suporte válido não equivale a qualidade. Não extrapolar amostra dirigida, preencher gaps, alterar limiares retrospectivamente ou confundir diagnóstico com nova seleção. Evidência granular privada preservada; eventual revisão prospectiva proporcional requer decisão própria.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -674,3 +676,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP136: mapeamento contextual e paramétrico dos bloqueios, leitura exclusiva de evidência preservada. |
 | 2027-01-01 | LL-056 | CP137: avaliação prospectiva documental, distinção entre adequação funcional, suporte e capacidade, sem alteração do desenho congelado. |
 | 2027-01-01 | LL-056 | CP138: prova sintética dirigida PASS, fronteiras e composição global confirmadas; diagnóstico real separado proposto. |
+
+| 2027-01-01 | LL-056 | CP139: diagnóstico causal DEV limitado, distinção entre oportunidade, exposição e suporte; seleção formal preservada, revisão prospectiva proposta. |
