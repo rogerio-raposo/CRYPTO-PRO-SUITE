@@ -16,8 +16,7 @@ PUBLISH='SELECT cps_asset_output.publish_result_review(%s,%s,%s,%s,%s,%s,%s,%s)'
 ANSWER='SELECT cps_asset_output.publish_answers(%s,%s,%s,%s,%s,%s)'
 VERIFY='SELECT * FROM cps_asset_output.read_package(%s,%s,%s)'
 DELIVER='SELECT * FROM cps_asset_output.read_packet(%s,%s,%s)'
-IDENTITY=("SELECT session_user::text,current_user::text,current_database(),"
-          "coalesce((SELECT ssl FROM pg_catalog.pg_stat_ssl WHERE pid=pg_backend_pid()),false)")
+IDENTITY="SELECT session_user::text,current_user::text,current_database()"
 ROLE_SQL={
     'analytic_claim':(CLAIM,5,True,1),
     'analytic_finalize':(COMPLETE,7,True,1),
@@ -36,7 +35,8 @@ class Binding:
 
 class FixedRoleSql:
     """One role/connection, exactly one statement per call; no dynamic SQL.
-    Always require direct session identity and TLS, and close the connection.
+    Always require client-side TLS on the same connection and exact SQL
+    session identity, and close the connection.
     TLS hostname/certificate verification belongs to the future driver factory.
     """
     def __init__(self,binding,factory,*,observe=None):
@@ -55,16 +55,22 @@ class FixedRoleSql:
         try:
             self.mark('SQL_TRANSACTION')
             require(db.autocommit is False,'explicit transaction required')
+            # Neon terminates TLS at its proxy, so pg_stat_ssl on compute
+            # cannot attest the client hop. The locked psycopg PGconn exposes
+            # libpq PQsslInUse on this very connection; no fallback.
+            self.mark('SQL_TLS_EVIDENCE')
+            try:tls=db.pgconn.ssl_in_use
+            except Exception:
+                require(False,'client TLS evidence unavailable')
+            require(tls is True,'client TLS evidence required')
             with db.cursor() as c:
                 if not write:c.execute('SET TRANSACTION READ ONLY')
                 self.mark('SQL_IDENTITY_QUERY')
                 c.execute(IDENTITY)
                 self.mark('SQL_SESSION_IDENTITY')
                 identity=c.fetchone()
-                if identity==(self.binding.login,self.binding.login,self.binding.database,False):
-                    self.mark('SQL_TLS_EVIDENCE')
-                require(identity==(self.binding.login,self.binding.login,self.binding.database,True)
-                        and c.fetchone() is None,'session role/database/TLS')
+                require(type(identity) is tuple and identity==(self.binding.login,self.binding.login,self.binding.database)
+                        and c.fetchone() is None,'session role/database')
                 self.mark('SQL_EXECUTE')
                 c.execute(sql,args)
                 self.mark('SQL_RESULT_SHAPE')

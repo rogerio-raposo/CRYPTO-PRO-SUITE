@@ -119,7 +119,7 @@ class DriverTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ca=Path(tmp)/'ca';ca.write_bytes(b'ARTIFICIAL CA');pin=sha(ca.read_bytes())
             env={};calls=[]
-            db=ports.DB((b.login,b.login,b.database,True),[('a'*64,)])
+            db=ports.DB((b.login,b.login,b.database),[('a'*64,)])
             def connect(**kw):calls.append(kw);return db
             port=bind_tls_candidate(b,host,secret,ca,pin,connect=connect,environment=env)
             self.assertEqual(calls,[])
@@ -128,6 +128,8 @@ class DriverTests(unittest.TestCase):
             self.assertEqual(calls[0]['host'],host)
             self.assertEqual(calls[0]['sslrootcert'],str(ca))
             self.assertFalse(calls[0]['autocommit'])
+            self.assertEqual(calls[0]['gssencmode'],'disable')
+            self.assertEqual(db.calls[0],(IDENTITY,None))
             env['PGHOSTADDR']='127.0.0.1'
             with self.assertRaises(CandidateError):port('analytic_claim',CLAIM,(1,)*5)
             self.assertEqual(len(calls),1)

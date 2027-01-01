@@ -21,7 +21,7 @@ ROOT='/repos/'+h.REPO
 OWNER_PATH='archive/handoffs/asset/authorizations/ASSET_ANALYTICAL_TECHNICAL_OWNER.json'
 SEED_PATH='archive/handoffs/asset/authorizations/ASSET_ANALYTICAL_TECHNICAL_SEED.json'
 CA_PATH='03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_CA_CERTIFI_2026_11_20.pem'
-BUNDLE_PATH='03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_BUNDLE_CP120_CANDIDATE.json'
+BUNDLE_PATH='03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_BUNDLE_CP123_CANDIDATE.json'
 
 # Static diagnostic vocabulary: no arbitrary values, exception text, SQL,
 # environment content, host, database, login, or tracebacks enter the log.
