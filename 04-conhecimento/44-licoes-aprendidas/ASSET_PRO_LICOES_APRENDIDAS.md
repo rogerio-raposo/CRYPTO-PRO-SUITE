@@ -567,11 +567,13 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização CP122 (2026-12-31):** run #2 53060908626 diagnosticou WRONG_SCOPE_NEGATIVE / SQL_TLS_EVIDENCE / NONE / UNEXPECTED_REJECTION. Conexão verify-full completou, sessão login/login/database correta, mas evidência SQL coalescida false bloqueou antes do CLAIM. [Neon documenta a terminação TLS no proxy](https://neon.com/docs/connect/connect-securely#check-that-a-connection-is-encrypted); pg_stat_ssl mede o hop do compute, não o cliente. Verificar TLS no próprio cliente libpq por PGconn.ssl_in_use, disponível no tag psycopg 3.3.11, mantendo CA/hostname verify-full e identidade SQL. Não enfraquecer o controle nem resetar senha por hipótese. Novo escopo fechado, zero state/package/recibo, sem retry; causa #1 ainda indeterminada. Correção offline pendente. [CP122](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP122.md), [run #2](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/actions/runs/53060908626).
 
+- **Atualização CP123 (2026-12-31):** correção implementada: verificar PGconn.ssl_in_use is True antes de qualquer SQL, negar false/ausente/tipo incompatível/exceção sem fallback, rollback/close; identidade SQL independente, verify-full/CA/hostname preservados. 17/17 dirigidos, 142/142 Asset, 15/15 Data Feed, bundle 111/111; driver ausente localmente, contraprovas via mocks. Candidato offline PASS, ensaio conectado ainda HOLD, não reabrir escopos ou resetar segredos. [CP123](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP123.md), [incremento 80](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/blob/772531c3721fac082384fbcc7f55910205e4bb6e/03-componentes/24-asset/experimental/P1/D1-002/TECHNICAL_INCREMENT_80.md).
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
 |---|---|
-| D1-002 — validação técnica artificial conectada | CP119: run único artificial terminal HOLD; admission PASS, claim role stage FAIL genérico, 12 skipped. Zero claim/package/recibo; scope encerrado e autorização expirada. CP122: run #2 HOLD, evidência TLS SQL incompatível com proxy Neon; correção client-side offline pendente. Zero state/package/receipt; escopo fechado. Não repetir DDL/resets; novo despacho exige autorização. |
+| D1-002 — validação técnica artificial conectada | CP119: run único artificial terminal HOLD; admission PASS, claim role stage FAIL genérico, 12 skipped. Zero claim/package/recibo; scope encerrado e autorização expirada. CP122: run #2 HOLD, evidência TLS SQL incompatível com proxy Neon; correção client-side CP123 offline PASS, prova conectada pendente. Zero state/package/receipt; escopos fechados. Não repetir DDL/resets; novo despacho exige autorização. |
 | D1-002 — Execution Freeze, execução formal DEV, VAL, HOLDOUT | Não autorizados por este documento; etapas próprias, preservadas. |
 | DF-QA-001 | Aberto/adiado no [Data Feed](https://github.com/rogerio-raposo/crypto-pro-datafeed/pull/2); qualidade histórica transversal deve ser revisitada no roadmap. |
 | Autoridade de governança independente | Adiada CP76, recursos preservados; reavaliar se houver necessidade material ou risco pré-comercial. |
@@ -631,3 +633,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2026-12-31 | LL-054 | CP120: diagnóstico offline, códigos sanitizados e regressões; causa original indeterminada, novo ensaio sujeito a autorização. |
 
 | 2026-12-31 | LL-054 | CP122: diagnóstico seguro localizou evidência TLS server-side incompatível com proxy Neon; escopo fechado, correção offline pendente. |
+
+| 2026-12-31 | LL-054 | CP123: evidência TLS cliente corrigida, testes offline PASS; prova conectada pendente, novo ensaio sujeito a autorização. |
