@@ -1,0 +1,647 @@
+{
+  "all_eligible": true,
+  "assets": [
+    "BNBUSDT",
+    "ADAUSDT",
+    "DOTUSDT",
+    "UNIUSDT",
+    "THETAUSDT",
+    "LTCUSDT",
+    "LINKUSDT",
+    "BCHUSDT"
+  ],
+  "head_attempts": 176,
+  "method": "HTTP_HEAD_ONLY",
+  "months": [
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12",
+    "2022-01",
+    "2022-02"
+  ],
+  "rows": [
+    {
+      "asset": "BNBUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "zip_status": 200
+    },
+    {
+      "asset": "BNBUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "zip_status": 200
+    },
+    {
+      "asset": "BNBUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "zip_status": 200
+    },
+    {
+      "asset": "BNBUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "BNBUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "BNBUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "BNBUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "BNBUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "BNBUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "BNBUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "BNBUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    },
+    {
+      "asset": "ADAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "zip_status": 200
+    },
+    {
+      "asset": "ADAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "zip_status": 200
+    },
+    {
+      "asset": "ADAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "zip_status": 200
+    },
+    {
+      "asset": "ADAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "ADAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "ADAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "ADAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "ADAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "ADAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "ADAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "ADAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    },
+    {
+      "asset": "DOTUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "zip_status": 200
+    },
+    {
+      "asset": "DOTUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "zip_status": 200
+    },
+    {
+      "asset": "DOTUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "zip_status": 200
+    },
+    {
+      "asset": "DOTUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "DOTUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "DOTUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "DOTUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "DOTUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "DOTUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "DOTUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "DOTUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    },
+    {
+      "asset": "UNIUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "zip_status": 200
+    },
+    {
+      "asset": "UNIUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "zip_status": 200
+    },
+    {
+      "asset": "UNIUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "zip_status": 200
+    },
+    {
+      "asset": "UNIUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "UNIUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "UNIUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "UNIUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "UNIUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "UNIUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "UNIUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "UNIUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    },
+    {
+      "asset": "THETAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "zip_status": 200
+    },
+    {
+      "asset": "THETAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "zip_status": 200
+    },
+    {
+      "asset": "THETAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "zip_status": 200
+    },
+    {
+      "asset": "THETAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "THETAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "THETAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "THETAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "THETAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "THETAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "THETAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "THETAUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    },
+    {
+      "asset": "LTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "zip_status": 200
+    },
+    {
+      "asset": "LTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "zip_status": 200
+    },
+    {
+      "asset": "LTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "zip_status": 200
+    },
+    {
+      "asset": "LTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "LTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "LTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "LTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "LTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "LTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "LTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "LTCUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    },
+    {
+      "asset": "LINKUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "zip_status": 200
+    },
+    {
+      "asset": "LINKUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "zip_status": 200
+    },
+    {
+      "asset": "LINKUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "zip_status": 200
+    },
+    {
+      "asset": "LINKUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "LINKUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "LINKUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "LINKUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "LINKUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "LINKUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "LINKUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "LINKUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    },
+    {
+      "asset": "BCHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-04",
+      "zip_status": 200
+    },
+    {
+      "asset": "BCHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-05",
+      "zip_status": 200
+    },
+    {
+      "asset": "BCHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-06",
+      "zip_status": 200
+    },
+    {
+      "asset": "BCHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-07",
+      "zip_status": 200
+    },
+    {
+      "asset": "BCHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-08",
+      "zip_status": 200
+    },
+    {
+      "asset": "BCHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-09",
+      "zip_status": 200
+    },
+    {
+      "asset": "BCHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-10",
+      "zip_status": 200
+    },
+    {
+      "asset": "BCHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-11",
+      "zip_status": 200
+    },
+    {
+      "asset": "BCHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2021-12",
+      "zip_status": 200
+    },
+    {
+      "asset": "BCHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-01",
+      "zip_status": 200
+    },
+    {
+      "asset": "BCHUSDT",
+      "checksum_status": 200,
+      "eligible": true,
+      "month": "2022-02",
+      "zip_status": 200
+    }
+  ],
+  "scope": "CP163_EXPANDED"
+}
