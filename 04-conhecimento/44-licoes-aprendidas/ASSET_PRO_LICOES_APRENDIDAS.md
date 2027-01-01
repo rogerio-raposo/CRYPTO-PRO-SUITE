@@ -596,6 +596,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP137](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP137.md): cotejo com DF-01/CL01–03 e especificações reaproveitadas. Preservar a abstinência legítima, distinguir adequação funcional de mensurabilidade e tratar capacidade Pareto como decisão explícita de escopo; investigar proporcionalidade sem flexibilização retrospectiva. Prova sintética e eventual diagnóstico causal são propostas, não novos gates ou autorização de acesso.
 
+- **Atualização (2027-01-01):** [CP138](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP138.md): [ensaios sintéticos reproduzíveis](ASSET_PRO_DIAGNOSTICO_SINTETICO_CP138.md), 19/19 casos e 28/28 regressões PASS; distinguir abstinência funcional, mensurabilidade e suporte; composição global diferencia grupo inconclusivo de ausência conclusiva de candidato. Não converter observação artificial em causalidade real ou lock.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -671,3 +673,4 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP135: diagnóstico dirigido concluído, distinção entre suporte, indeterminação, aplicabilidade e capacidade; sem revisão oportunista dos critérios. |
 | 2027-01-01 | LL-056 | CP136: mapeamento contextual e paramétrico dos bloqueios, leitura exclusiva de evidência preservada. |
 | 2027-01-01 | LL-056 | CP137: avaliação prospectiva documental, distinção entre adequação funcional, suporte e capacidade, sem alteração do desenho congelado. |
+| 2027-01-01 | LL-056 | CP138: prova sintética dirigida PASS, fronteiras e composição global confirmadas; diagnóstico real separado proposto. |
