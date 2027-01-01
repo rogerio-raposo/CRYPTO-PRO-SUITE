@@ -21,9 +21,11 @@ Documentação dos componentes de análise por ativo.
 
 - [SETUP_HYPOTHESIS_LIFECYCLE_WORKING_SPEC.md](SETUP_HYPOTHESIS_LIFECYCLE_WORKING_SPEC.md) — contrato candidato condicional de identidade e lifecycle/event-log com registros artificiais; não P7 formal.
 
+- [CONFIDENCE_WORKING_SPEC.md](CONFIDENCE_WORKING_SPEC.md) — contrato candidato por afirmação, componentes e escala conceituais, evidência e limitações artificiais; não P8 formal.
+
 ## Área experimental
 
-- [Setup Hypothesis/Lifecycle — implementação e review offline](experimental/SETUP/SETUP_LIFECYCLE_OFFLINE_REVIEW.md) — 16/16 PASS de consistência artificial, encerramento técnico-sintético proposto; não P7 formal nem confirmação real.
+- [Setup Hypothesis/Lifecycle — implementação e review offline](experimental/SETUP/SETUP_LIFECYCLE_OFFLINE_REVIEW.md) — 16/16 PASS de consistência artificial, etapa técnico-sintética encerrada por aprovação CP158; não P7 formal nem confirmação real.
 
 - [experimental/README.md](experimental/README.md) — workspace experimental do Asset PRO.
 - [experimental/P0/README.md](experimental/P0/README.md) — P0: Data & Causal Replay Integrity.

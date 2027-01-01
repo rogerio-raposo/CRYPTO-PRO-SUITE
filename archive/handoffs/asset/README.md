@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP157 — 2027-01-01**
+**CP158 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP157.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP158.md`
 
 Checkpoint anterior:
 
-`CP156`
+`CP157`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -354,3 +354,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP156 — 2027-01-01:** Incremento 113: síntese encerrada no escopo técnico-sintético; especificação candidata classe II Setup Hypothesis/F1–F4/lifecycle e 16 casos artificiais propostos sem implantação/execução; aprovação de implementação offline pendente; D1 adiado, gates/OES intactos.
 
 - **CP157 — 2027-01-01:** Incremento 114: unidade artificial Setup Hypothesis/lifecycle 16/16 PASS offline, total preparatório 124/124; encerramento técnico-sintético proposto; não P7 formal, D1 adiado e gates/OES intactos.
+
+- **CP158 — 2027-01-01:** Incremento 115: Setup encerrado técnico-sinteticamente (124/124 acumulados); especificação candidata Confidence claim-specific, escala conceitual e metadados, 12 casos propostos sem execução; não P8 formal, D1 adiado e gates/OES intactos.
