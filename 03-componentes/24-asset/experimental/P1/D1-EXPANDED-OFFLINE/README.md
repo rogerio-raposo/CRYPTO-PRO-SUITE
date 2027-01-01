@@ -58,3 +58,62 @@ Confirm exposure limitations and viability, and obtain specific approval of
 any formal execution design. No acquisition or formal execution authorized.
 Do not reuse old RESULT namespace, access VAL/HOLDOUT or infer validation from
 synthetic fixtures. No new workflows or remote storage provisioned.
+
+## CP166 integration increment
+
+New `expanded_preparation.py`: exact 132-archive fixture matrix, all 24 native
+asset/block cells, reconciliation of shared prefix rows and archive provenance,
+recomputed derived audit and analytical digests, coverage diagnostics bound to
+an in-memory rehearsal receipt. An externally supplied expected digest is
+required; gaps block admission, never implicitly adjudicated. No signed real
+authority or connected persistence. The full positive fixture generated
+95,904 distinct native hours; 48 analytical cells; 2,916 scored 1d and 17,496
+scored 4h bars. A single pinned M2 detector per TF was actually replayed
+from the admitted fixture to reconcile measured scored exposure.
+
+New `expanded_diagnostics.py`: separate temporal coverage, absent hours, zero
+base/quote volume and trades, Type-7 quartiles for hourly and complete daily
+volume/trades, longest missing/zero runs, actual prefix/scored bars per island.
+Pearson and tied-rank Spearman are descriptive pairwise daily log-return
+correlations, one matrix per block, aligned consecutive complete closes, no
+prefix returns or bridging, explicit missing/zero-variance statuses. Support
+summaries by block, stratum, heuristic economic grouping and leave-one-out
+are descriptive only, not candidate filters, weights or new minimums. Liquidity
+and dependence statistics computed with artificial data have no market meaning.
+
+New `expanded_review_bundle.py`: real frozen diagnostic/replay code on synthetic
+fixtures, R1 sample and alias-only panel renderer, PDF bytes, semicolon answers
+with strict case completeness and bundle binding. No actual human answers or
+formal review. The old renderer is reused; alias-only panel display, source
+and all run hashes bound in outer private rehearsal manifest; no profile fills
+when no case qualifies. Test fixture selected at most one original asset per TF.
+
+Full regression: 44/44 cases passed (27.431 s), 64/64 pinned sources. The
+three diagnostic tests were also rerun after adding descriptive asset/block
+withdrawal summaries and passed. The 13 new cases cover positive admission,
+gap and missing archive rejection, content/provenance/receipt tamper,
+correlation NA, no-bridge, liquidity, support, reviewed PDF and strict CSV.
+
+### Next: minimal formal adaptation, not a new architecture
+
+Reuse the CP129 preparation/receipt, runtime identity, Control/Output ports,
+terminal signing and review contracts; do not copy their old scope constants
+or reuse D1-002 RESULT/authorization. Bind new experiment, exact scope plan,
+code and manifest pin to a separate authorization, receipt, run identity and
+storage namespace; preserve default-denial and no access to VAL/HOLDOUT.
+The CP166 receipt is explicitly *not* a signature or an operational grant;
+it has no live storage connector. Before real execution, adapt native
+adjudication, all-six-group formal selection and metric/recurrence diagnostics
+to the admitted real scope, wire the existing governance adapters and run
+offline end-to-end negative/positive checks. Confirm private namespace and
+capacity with an appropriately scoped approval; do not create services or
+new authority without need. A material exposure finding requires explicit
+viability reconsideration, not selective substitution. Stop if disproportionate.
+
+Pre-acquisition exposure audit limited to metadata: previous CP142/164
+calendar and commit-message checks reused. Recursive tree path inventory at
+CP165 CPS main (516 entries) and pinned Data Feed main (59) found no explicit
+expanded candidate month or new asset ticker in path names. This is not a
+content/history audit, and does not prove independent or unexposed history;
+unrecorded analysis and human familiarity remain unknown. No reserved
+analytic results or private data opened.

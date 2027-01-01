@@ -12,7 +12,7 @@ from scored_metrics import TF_US
 def _candidates(asset,tf,windows,aliases):
     n=CONTEXT[tf]
     expected=tuple(sorted(aliases.values()))
-    if not expected or len(set(expected))!=len(expected):raise ValueError("invalid alias map")
+    if (not expected and windows) or len(set(expected))!=len(expected):raise ValueError("invalid alias map")
     seen=set()
     for w in windows:
         bound=scope("DEV").get((asset,tf,w.segment))
