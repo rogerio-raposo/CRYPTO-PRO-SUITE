@@ -592,6 +592,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Recorrência/atualização (2027-01-01):** [CP135](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP135.md): diagnóstico dirigido READ ONLY do RESULT identificou mecanismos distintos de inconclusão: suporte amostral de métrica, indeterminação estrutural, aplicabilidade de comparações e limite de capacidade Pareto. Distinguir causa imediata do bloqueio de causa subjacente; não transformar observações DEV em ajustes retrospectivos ou promover proposta parcial como lock global. Preservar evidência original e deliberar prospectivamente; sem novo gate ou execução.
 
+- **Atualização (2027-01-01):** [CP136](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP136.md): localização complementar por ativo, janela e configuração em RESULT privado, sem reexecutar. Mapear concentração e distinguir falta de suporte, NA, indeterminação e capacidade global antes de propor revisão; não inferir causalidade a partir de associação e não divulgar evidência privada.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -665,3 +667,4 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 | 2027-01-01 | LL-056 | CP133: execução formal DEV 12/12, seleção global INCONCLUSIVE; distinção entre conclusão operacional e elegibilidade metodológica, RESULT privado preservado. |
 | 2027-01-01 | LL-056 | CP135: diagnóstico dirigido concluído, distinção entre suporte, indeterminação, aplicabilidade e capacidade; sem revisão oportunista dos critérios. |
+| 2027-01-01 | LL-056 | CP136: mapeamento contextual e paramétrico dos bloqueios, leitura exclusiva de evidência preservada. |

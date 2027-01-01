@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP135 — 2027-01-01**
+**CP136 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP135.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP136.md`
 
 Checkpoint anterior:
 
-`CP134`
+`CP135`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -310,3 +310,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP134 — 2027-01-01:** Incremento 91: fechamento operacional definitivo, CPS_FORMAL_ACTIVATION removida e 7 pins/5 variáveis técnicas preservados, Freshness Gate 28/28. Formal DEV SUCCESS técnico, seleção INCONCLUSIVE, próxima atividade diagnóstico metodológico dirigido; gates/OES intactos.
 
 - **CP135 — 2027-01-01:** Incremento 92: diagnóstico dirigido do RESULT privado concluído em leitura exclusiva, causas imediatas classificadas, seleção global INCONCLUSIVE preservada; próxima avaliação prospectiva offline, sem retuning, lock, VAL/HOLDOUT ou OES.
+
+- **CP136 — 2027-01-01:** Incremento 93: localização complementar dos bloqueios por ativo, segmento e configuração, via RESULT privado READ ONLY; evidências detalhadas preservadas no privado, avaliação prospectiva offline pendente; gates/OES intactos.
