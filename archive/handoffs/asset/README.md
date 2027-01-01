@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP142 — 2027-01-01**
+**CP143 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP142.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP143.md`
 
 Checkpoint anterior:
 
-`CP141`
+`CP142`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -324,3 +324,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP141 — 2027-01-01:** Incremento 98: B aprovada com stop rule A; ficha de viabilidade identifica janela candidata não homologada e mínimo amostral sem folga. NO-GO analítico, qualificação HEAD-only ou adiamento a deliberar; gates/OES intactos.
 
 - **CP142 — 2027-01-01:** Incremento 99: HEAD-only 64/64 PASS, 32/32 pares confirmados; auditoria de exposição limitada sem evidência material no escopo, zero margem amostral permanece. Recomendada alternativa A/adiamento, decisão pendente; gates/OES intactos.
+
+- **CP143 — 2027-01-01:** Incremento 100: nova rodada D1 adiada por decisão do proprietário; matriz de continuidade independente/condicional/bloqueada; recomendada preparação focal da participação temporal D3, sem P3 formal. Gates/OES intactos.

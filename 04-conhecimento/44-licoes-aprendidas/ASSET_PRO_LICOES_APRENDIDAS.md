@@ -606,6 +606,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP142](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP142.md): qualificação HEAD-only 64/64 HTTP 200, 32/32 pares, [manifesto de metadados](ASSET_PRO_CP141_ELIGIBILITY_METADATA.json) conciliado por SHA-256. Disponibilidade não comprova integridade, inexistência de exposição, oportunidade ou suporte. A matriz candidata tem exatamente o mínimo de células válidas obrigatório, risco material que permanece mesmo com disponibilidade integral; preferir adiamento/simplificação explícita a consumir rodada sem justificativa suficiente. Reusar workflow e prova existente, sem novos ambientes, sem aquisição ou execução analítica.
 
+- **Atualização (2027-01-01):** [CP143](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP143.md): adiamento aprovado, [avaliação de continuidade modular](ASSET_PRO_PLANO_CONTINUIDADE_SEM_HOMOLOGACAO_D1_CP143.md). Separar unidade independente, preparação com referência artificial e homologação integrada dependente; falha/inconclusão de um piloto não exige paralisar trabalho ortogonal, mas tampouco autoriza promover saídas dependentes. Preservar ordem formal, contratos, resultado original e stop rule; recomendar pacote único de menor retrabalho, sem novos microgates.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -690,3 +692,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP141: viabilidade condicional, calendário candidato sem margem amostral, HEAD-only/adiamento a deliberar. |
 
 | 2027-01-01 | LL-056 | CP142: HEAD-only 64/64 PASS, disponibilidade resolvida, risco amostral permanece; alternativa A recomendada. |
+
+| 2027-01-01 | LL-056 | CP143: adiamento D1 aprovado, matriz de independência modular e proposta focal D3 temporal, sem piloto formal. |
