@@ -1,0 +1,879 @@
+# DRAFT outside .github/workflows; no job enabled.
+name: Asset analytical artificial technical validation (candidate)
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: asset-analytical-technical-one-shot
+  cancel-in-progress: false
+env:
+  CPS_TECH_OWNER_COMMIT: ${{ vars.CPS_TECH_OWNER_COMMIT }}
+  CPS_TECH_OWNER_PIN: ${{ vars.CPS_TECH_OWNER_PIN }}
+  CPS_TECH_SEED_COMMIT: ${{ vars.CPS_TECH_SEED_COMMIT }}
+  CPS_TECH_SEED_PIN: ${{ vars.CPS_TECH_SEED_PIN }}
+  CPS_TECH_BUNDLE_PIN: ${{ vars.CPS_TECH_BUNDLE_PIN }}
+  CPS_TECH_ASSEMBLY: ${{ github.workspace }}/suite
+jobs:
+  admit:
+    name: admit
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  claim:
+    name: claim
+    if: ${{ false }}
+    needs: [admit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-analytic-claim
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SQL_JSON: ${{ secrets.ANALYTICAL_SQL_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  claim_read:
+    name: claim_read
+    if: ${{ false }}
+    needs: [admit, claim]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-analytic-verify
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SQL_JSON: ${{ secrets.ANALYTICAL_SQL_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  result_write:
+    name: result_write
+    if: ${{ false }}
+    needs: [admit, claim_read]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-output-publish
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SQL_JSON: ${{ secrets.ANALYTICAL_SQL_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  result_verify:
+    name: result_verify
+    if: ${{ false }}
+    needs: [admit, claim_read, result_write]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-output-verify
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SQL_JSON: ${{ secrets.ANALYTICAL_SQL_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  sign:
+    name: sign
+    if: ${{ false }}
+    needs: [admit, result_write, result_verify]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-runtime-signer
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SIGNER_HEX: ${{ secrets.ANALYTICAL_SIGNER_HEX }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  complete:
+    name: complete
+    if: ${{ false }}
+    needs: [admit, sign]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-analytic-finalize
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SQL_JSON: ${{ secrets.ANALYTICAL_SQL_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  terminal_read:
+    name: terminal_read
+    if: ${{ false }}
+    needs: [admit, sign, complete]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-analytic-verify
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SQL_JSON: ${{ secrets.ANALYTICAL_SQL_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  receipt_publish:
+    name: receipt_publish
+    if: ${{ false }}
+    needs: [admit, sign, terminal_read]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  review_write:
+    name: review_write
+    if: ${{ false }}
+    needs: [admit, sign, terminal_read, receipt_publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-output-publish
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SQL_JSON: ${{ secrets.ANALYTICAL_SQL_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  review_verify:
+    name: review_verify
+    if: ${{ false }}
+    needs: [admit, sign, terminal_read, review_write]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-output-verify
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SQL_JSON: ${{ secrets.ANALYTICAL_SQL_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  delivery:
+    name: delivery
+    if: ${{ false }}
+    needs: [admit, review_verify]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-output-delivery
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SQL_JSON: ${{ secrets.ANALYTICAL_SQL_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  answer_write:
+    name: answer_write
+    if: ${{ false }}
+    needs: [admit, sign, terminal_read, review_verify, delivery]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-output-answer
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SQL_JSON: ${{ secrets.ANALYTICAL_SQL_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
+  answer_verify:
+    name: answer_verify
+    if: ${{ false }}
+    needs: [admit, sign, terminal_read, review_verify, answer_write]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    environment: cps-asset-technical-output-verify
+    outputs:
+      payload: ${{ steps.role.outputs.payload }}
+    steps:
+      - name: Checkout runner and implementation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: suite
+          persist-credentials: false
+      - name: Checkout legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 920db7af28d2ec1d1d5791829a7980079525a221
+          path: legacy_checkout
+          persist-credentials: false
+      - name: Checkout Data Feed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rogerio-raposo/crypto-pro-datafeed
+          ref: 10ee2f2e20b01c374968af61f237800ed1c128ae
+          path: feed_checkout
+          persist-credentials: false
+      - name: Assemble and install hash-locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e suite/legacy && test ! -e suite/feed
+          mkdir suite/legacy suite/feed
+          cp legacy_checkout/03-componentes/24-asset/experimental/P1/code/causal_validation.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_matching.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_metrics.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_runner.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_structure.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/d1_swings.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/human_review.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/implementation_regression.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/p1_profiles.py legacy_checkout/03-componentes/24-asset/experimental/P1/code/phase_gate.py suite/legacy/
+          cp feed_checkout/src/experimental/asset_p1_d1_002/dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_dev_preparation.py feed_checkout/src/experimental/asset_p1_d1_002/test_source_contract.py feed_checkout/src/experimental/asset_p1_d1_002/test_transport_contract.py feed_checkout/src/experimental/asset_p1_d1_002/transport_contract.py suite/feed/
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/cps-tech-venv"
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps --no-cache-dir -r suite/03-componentes/24-asset/experimental/P1/D1-002/ANALYTICAL_FORMAL_REQUIREMENTS_CANDIDATE.lock
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -m pip check
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002/engine:$GITHUB_WORKSPACE/suite/legacy:$GITHUB_WORKSPACE/suite/03-componentes/24-asset/experimental/P1/D1-002:$GITHUB_WORKSPACE/suite/feed" >> "$GITHUB_ENV"
+      - name: Precheck canonical approval, bundle and run before role secret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate precheck
+      - name: Execute single role stage
+        id: role
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPS_TECH_NEEDS_JSON: ${{ toJSON(needs) }}
+          CPS_TECH_SQL_JSON: ${{ secrets.ANALYTICAL_SQL_JSON }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cps-tech-venv/bin/python" -P -m dev_technical_hosted_runner_candidate stage
