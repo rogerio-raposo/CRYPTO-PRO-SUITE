@@ -1,6 +1,6 @@
 # Asset PRO — D4-Core: conditional Structural Liquidity Proxy and price excursion contract
 
-**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / NOT IMPLEMENTED.
+**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / IMPLEMENTED AND TESTED OFFLINE (CP151), CLOSURE PROPOSED.
 **Date:** 2027-01-01 (Recife) | Increment 107 | CP150.
 **Scope:** conditional SLPZ, objective sweep geometry and price displacement. CP143 class II. Owner approved the CP149 technical-synthetic D2 closure and this documentary package; no implementation, synthetic execution, experiment, formal P5, empirical homologation, or data acquisition is authorized by that approval.
 
@@ -42,7 +42,7 @@ Separate Derived geometry from SLPZ Proxy. Report finalized candle signed body d
 
 Raw prices/widths/distances exact decimal/rational, display canonical exact decimal string. Ratios retain exact numerator/denominator or reconstructible inputs plus 12 fractional places half-even; never infer breach strength or sign from rounded display. State one lane, last eligible completed observation, immutable prior map identity, blocked prior map after reset; no production store. Output carries canonical identity/profile/time interval/replay and evidence/quality, map coverage/provenance and frozen revision/digest or null reason, each admitted leaf ID/revision/side/origin/bounds/anchor, p/x/q and raw OHLC, breach geometry/close relation, sweep candidate status (true/false/unavailable with reasons), dual-side flag, derived displacement fields with availability reasons. No globally certified data sufficiency, confidence or outcome. Empty/partial/no map, inactive reference, prior unavailable and malformed inputs are distinct; empty complete map means no supplied reference, not zero liquidity. Incompatible/malformed admitted object fails closed before state mutation; explicit incomplete candle no normal output or mutation; future ids absent from earlier output/hash. Use P0 original CausalReplay and canonical JSON/SHA-256, verify restore dataset/profile/lane/map and offset/clock/hash using trusted expected identity; no retroactive rewriting. Test deterministic ordering, causal prefix and restart. No D1/D2/D3/D5 runtime or code changes.
 
-## 7. Planned synthetic cases (not executed)
+## 7. Original CP150 planned synthetic cases
 
 Default zone upper [100,102], A=101, prior close 101, fixture before open, current valid O=101,H=103,L_c=100,C=101; lower mirror uses lower [98,100], A=99; prior close 99. All data expressly artificial. Use variants within each case, check reason/immutability/epistemic labels as well as values. No market sample.
 
@@ -77,3 +77,6 @@ Candidate decisions introduced by this package (not prior approved operational t
 
 - [CP04](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-01_CP04.md) D4; [CP05](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-02_CP05.md) §12 and formal pilot sequence; [CP143 conditional independence plan](../../04-conhecimento/44-licoes-aprendidas/ASSET_PRO_PLANO_CONTINUIDADE_SEM_HOMOLOGACAO_D1_CP143.md); [CP149](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP149.md).
 - [Market Data Requirements](MARKET_DATA_REQUIREMENTS.md) §§9,13; [Canonical Market Policy](CANONICAL_MARKET_POLICY.md) §§18,20; [Data Sufficiency Gate](DATA_SUFFICIENCY_GATE.md) §§8,12,17; [P0 Replay](experimental/P0/P0_REPLAY_SPECIFICATION.md); [D2 candidate](D2_STRUCTURAL_LOCATION_WORKING_SPEC.md) and [D5 candidate](D5_PRICE_DYNAMICS_WORKING_SPEC.md) for boundaries only, no new runtime dependencies.
+
+## 10. Implementation record — CP151
+Owner subsequently authorized isolated implementation and execution. [Offline review](experimental/D4/D4_CORE_LIQUIDITY_OFFLINE_REVIEW.md): 20/20 PASS on final source, original P0 unchanged, no formal P5 or empirical validation. Sections 7–8 retain original proposed expectations; technical-synthetic closure now proposed. All methodological dependencies and restrictions remain.

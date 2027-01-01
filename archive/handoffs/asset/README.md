@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP150 — 2027-01-01**
+**CP151 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP150.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP151.md`
 
 Checkpoint anterior:
 
-`CP149`
+`CP150`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -340,3 +340,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP149 — 2027-01-01:** Incremento 106: D2 candidato condicional implementado, 20/20 PASS offline com referência artificial e P0 original; revisão/encerramento técnico-sintético propostos, não P2 formal, D1 adiado e gates/OES intactos.
 
 - **CP150 — 2027-01-01:** Incremento 107: encerramento técnico-sintético D2 aprovado; especificação candidata condicional D4-Core (SLPZ, sweep e displacement), 20 casos artificiais propostos sem implementação/execução, não P5 formal. D1 adiado, gates/OES intactos.
+
+- **CP151 — 2027-01-01:** Incremento 108: D4-Core candidato condicional implementado e T01–T20 PASS offline, P0 original reutilizado; revisão/encerramento técnico-sintético propostos, não P5 formal, D1 adiado, gates/OES intactos.

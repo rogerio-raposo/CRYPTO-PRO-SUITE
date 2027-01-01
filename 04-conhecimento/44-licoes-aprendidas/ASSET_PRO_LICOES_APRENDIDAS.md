@@ -622,6 +622,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP150](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP150.md): encerramento técnico-sintético D2 aprovado; [D4-Core contrato condicional](../../03-componentes/24-asset/D4_CORE_LIQUIDITY_WORKING_SPEC.md) proposto, sem execução. OHLC observado não é observed liquidity; distinguir SLPZ proxy e geometria derivada, toque e ultrapassagem estrita, retorno à borda e reclaim integral, abertura/prior close além da referência e sweep candidato. Fixar referência antecedente no open, não atribuir ordem intrabar, manipulação, direção, fluxos ou stops a geometria. Displacement de corpo e de closes não equivale a order imbalance. Preservar Advanced opcional e suficiência por classe; nova implementação requer aprovação.
 
+- **Atualização (2027-01-01):** [CP151](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP151.md): [review D4-Core isolado](../../03-componentes/24-asset/experimental/D4/D4_CORE_LIQUIDITY_OFFLINE_REVIEW.md), 20/20 PASS offline. Referência congelada no open; revisão/retirada posterior visível não reclassifica retroativamente a excursão; metadado tardio separado e future IDs ausentes. Distinguir candle que começa além da zona, salto contíguo, gap real e sweep candidato; bilateral preserva ordem intrabar desconhecida. Não confundir preço observado com liquidez observada ou geometria com intenção, e não promover prova artificial a P5. P0 original reaproveitado, sem novos ambientes ou gates.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -722,3 +724,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP149: D2 condicional 20/20 PASS offline, causalidade/restart P0, sem promover cobertura de fixture ou geometria a validade estrutural. |
 
 | 2027-01-01 | LL-056 | CP150: encerramento sintético D2 aprovado; D4-Core especificação condicional, distinção de proxy e evidência observada e causalidade intrabar; 20 casos propostos, sem execução. |
+
+| 2027-01-01 | LL-056 | CP151: D4-Core condicional 20/20 PASS offline, proxy/derived, referência antecedente, abstinência e restart P0; não P5 formal. |

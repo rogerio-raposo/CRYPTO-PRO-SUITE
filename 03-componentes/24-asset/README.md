@@ -19,6 +19,7 @@ Documentação dos componentes de análise por ativo.
 
 - [experimental/README.md](experimental/README.md) — workspace experimental do Asset PRO.
 - [experimental/P0/README.md](experimental/P0/README.md) — P0: Data & Causal Replay Integrity.
+- [D4-Core — implementação e review offline](experimental/D4/D4_CORE_LIQUIDITY_OFFLINE_REVIEW.md) — candidato condicional com SLPZ artificial, 20/20 PASS, encerramento técnico-sintético proposto, não P5 formal.
 - [D2 — implementação e review offline](experimental/D2/D2_STRUCTURAL_LOCATION_OFFLINE_REVIEW.md) — candidato condicional com mapa artificial, 20/20 PASS; etapa técnico-sintética encerrada por aprovação CP150, não P2 formal nem homologação empírica.
 - [D5 — implementação e review offline](experimental/D5/D5_PRICE_DYNAMICS_OFFLINE_REVIEW.md) — candidato isolado, 20/20 casos sintéticos PASS, etapa técnico-sintética encerrada por aprovação CP148; não P4 formal nem homologação empírica.
 - [D3 — implementação e review offline](experimental/D3/D3_TEMPORAL_PARTICIPATION_OFFLINE_REVIEW.md) — candidato isolado, casos sintéticos 20/20 PASS, etapa técnico-sintética encerrada por aprovação CP146; não P3 formal nem homologação empírica.
