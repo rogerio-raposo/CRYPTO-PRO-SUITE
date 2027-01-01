@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP146 — 2027-01-01**
+**CP147 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP146.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP147.md`
 
 Checkpoint anterior:
 
-`CP145`
+`CP146`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -332,3 +332,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP145 — 2027-01-01:** Incremento 102: implementação candidata D3 temporal em unidade isolada, T01–T20 20/20 PASS offline, P0 replay reutilizado; sem promoção formal, D1 adiado e gates/OES intactos; revisão e proposta D5 independente em seguida.
 
 - **CP146 — 2027-01-01:** Incremento 103: proprietário encerrou etapa sintética D3, especificação candidata D5 primitivas de movimento/volatilidade/eficiência e 20 casos propostos, sem código/execução; próxima aprovação de implementação offline; D1 adiado e gates/OES intactos.
+
+- **CP147 — 2027-01-01:** Incremento 104: D5 primitivas independentes implementadas e 20/20 PASS offline, P0 replay reutilizado e D3 preservado; não P4 formal. Próxima revisão/encerramento técnico e proposta D2 contrato condicional; D1 adiado e gates/OES intactos.

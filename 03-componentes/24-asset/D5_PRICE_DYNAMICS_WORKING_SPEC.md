@@ -1,8 +1,8 @@
 # Asset PRO — D5: independent price-dynamics primitives
-**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / NOT IMPLEMENTED
+**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / IMPLEMENTED IN ISOLATION / SYNTHETICALLY TESTED
 **Date:** 2027-01-01 (Recife) | Increment 103 | CP146.
 **Scope:** isolated preparatory primitives only; not formal P4, Experiment Manifest, Design Freeze, parameter selection or integrated D5 classification.
-Owner approved closure of the D3 Temporal Participation isolated technical-synthetic increment CP145 and preparation of this documentary package. Implementation, test execution, empirical profiling and acquisition require subsequent scope approval.
+Owner approved closure of the D3 Temporal Participation isolated technical-synthetic increment CP145 and preparation of this documentary package. Subsequent owner instruction to proceed authorized isolated implementation and synthetic test execution; [CP147 offline review](experimental/D5/D5_PRICE_DYNAMICS_OFFLINE_REVIEW.md) records 20/20 PASS. Empirical profiling, acquisition and formal P4 remain outside authorization. Original candidate specification and fixture expectations preserved below.
 
 ## 1. Construct and unchanged boundaries
 
@@ -52,7 +52,7 @@ One finalized observation per usable complete candle, preserving profile, identi
 
 Finite decimal input and exact rational arithmetic for addition/subtraction, absolute value, even/odd median, path and ratios. Decimal canonical plain string (no exponent, no binary float, no NaN/Infinity) for exact terminating prices/ranges/path/magnitudes; rational ratios render 12 fractional decimal places nearest half-even with raw numerator/denominator retained or reconstructible from exact fields (R=D/C_a; Rate=D/(C_a*N); B_a/C_a; I=M/B_a; E=M/P). Compare exact numerator/sign, never rounded display zero; valid tiny nonzero difference not flat. Negative zero canonicalized to zero, no forced rounding of raw amounts. Null means unavailable with reason, zero means observed result. Snapshot persists W+N+1 bounded keyed prior candles or equivalent exact TR/close history, lane/profile and P0 envelope position/hash/digest, last finalized observation and detection boundary, quality/reset/provenance. Reproducible immutable emitted outputs and resume at verified next input; identity/profile/dataset mismatch fail closed. Use P0 canonical serializer; no new database or runtime.
 
-## 5. Deterministic synthetic acceptance cases (proposed, not executed)
+## 5. Deterministic synthetic acceptance cases (original specification; subsequently executed per CP147)
 
 Notation: N=W=3 unless stated. Default predecessor C0=100, anchor C3=100; C1=C2=100, OHLC prior ranges H=101,L=99,O=C=100 through C3: TR1..3=2,2,2 (first C0 has no TR). Current movement closes after anchor C4,C5,C6; for these valid OHLC may be open=prior close, H=max(O,C)+1, L=min(O,C)-1 unless a test explicitly sets another valid range. Expected numbers mathematical; display rules §4. Data fictional; no thresholds.
 
@@ -89,4 +89,4 @@ Owner review of candidate choices: close-to-close anchors and normalized displac
 - [CP04](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-01_CP04.md), [CP05](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-02_CP05.md) §§7,11,17,20–21; [CP143 independence plan](../../04-conhecimento/44-licoes-aprendidas/ASSET_PRO_PLANO_CONTINUIDADE_SEM_HOMOLOGACAO_D1_CP143.md); [CP145](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP145.md).
 - [Market Data Requirements](MARKET_DATA_REQUIREMENTS.md) §§5,10,13; [Canonical Market Policy](CANONICAL_MARKET_POLICY.md) §20; [Data Sufficiency Gate](DATA_SUFFICIENCY_GATE.md) §§9,12,14,17.
 - [P1 Method Specifications](experimental/P1/P1_METHOD_SPECIFICATIONS.md) §4 E1/E2, §5 and §12 island rules: conceptual TR/median reuse, not P1 parameter or generator promotion. [P0 Replay Specification](experimental/P0/P0_REPLAY_SPECIFICATION.md), [P0 Validation Controls](experimental/P0/P0_VALIDATION_CONTROLS.md); [D3 offline review](experimental/D3/D3_TEMPORAL_PARTICIPATION_OFFLINE_REVIEW.md).
-- No new historical reconstruction entry, market corpus or empirical evidence consulted. All numerical fixtures are candidate synthetic specifications only, not run.
+- No new historical reconstruction entry, market corpus or empirical evidence consulted. All numerical fixtures were candidate synthetic specifications at CP146; their subsequent offline execution is recorded in CP147.

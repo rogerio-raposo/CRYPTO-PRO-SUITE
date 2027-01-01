@@ -614,6 +614,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP146](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP146.md): encerramento técnico-sintético D3 aprovado sem homologação empírica. [Especificação candidata D5](../../03-componentes/24-asset/D5_PRICE_DYNAMICS_WORKING_SPEC.md) diferencia magnitude, velocidade média e eficiência, congela referência de volatilidade candidata antes dos movimentos avaliados para evitar auto-normalização, não usa janelas artificiais como pernas estruturais nem converte ausência de denominador em neutralidade. Reuso conceitual TR e controles P0 sem importar parâmetros D1. Nenhuma execução ou calibração; seguir unidade isolada apenas após aprovação.
 
+- **Atualização (2027-01-01):** [CP147](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP147.md): [review D5 isolado](../../03-componentes/24-asset/experimental/D5/D5_PRICE_DYNAMICS_OFFLINE_REVIEW.md), 20/20 PASS. Preservar a distinção entre referência de volatilidade pré-movimento e TR contemporâneo, sinal exato e display arredondado, zero baseline/path e ausência de histórico. A validação de restart combina hash/posição confiáveis com P0 original e estado de lane; não confundir equivalência sintética com integração empírica. Não reexecutar D3 nem D1 sem necessidade material, não criar ambientes/gates.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -706,3 +708,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP145: unidade D3 temporal isolada 20/20 PASS, P0 replay reutilizado; erro de helper de teste corrigido sem alterar expectativa (nome do campo alternativo), distinguir prova técnica sintética de homologação empírica. |
 
 | 2027-01-01 | LL-056 | CP146: fechamento técnico-sintético D3 aprovado; D5 especificação independente e referência causal anterior ao movimento, sem execução ou homologação; não transferir parâmetros entre dimensões. |
+
+| 2027-01-01 | LL-056 | CP147: D5 implementação isolada 20/20 PASS; referência causal, aritmética assinada, restart P0, ausência por medida; não homologar empiricamente. |
