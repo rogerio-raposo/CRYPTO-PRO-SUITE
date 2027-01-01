@@ -1,5 +1,5 @@
 # Asset PRO — D4-Core conditional structural proxy: offline review
-**Status:** WORKING / NON-NORMATIVE / TECHNICAL-SYNTHETIC PASS / CLOSURE PROPOSED.
+**Status:** WORKING / NON-NORMATIVE / TECHNICAL-SYNTHETIC PASS / CLOSURE APPROVED (CP152).
 **Date:** 2027-01-01 (Recife) | Increment 108 | CP151.
 **Authority:** owner authorized continuation following CP150: isolated implementation and 20 artificial cases only.
 
@@ -46,3 +46,6 @@ Fixture adapter assumes a single explicitly scoped lane and authoritative suppli
 
 ## Proposed disposition
 Close this isolated technical-synthetic stage only after owner review; no formal P5, no data acquisition/thresholds or Advanced. Under CP143 recommend next focused documentary package: cross-cutting output O1–O6 / Data Sufficiency / Asset→CSE interface, limited to existing contracts, provenance/availability and respective validation and market-state statuses with artificial examples, no recalculation, new gate, CSE runtime, normative changes or global sufficiency conclusion. Preserve the sequence of formal pilots and D1 deferred.
+
+## Subsequent disposition — CP152
+Owner approved the isolated technical-synthetic closure of CP151 (20/20 PASS), not formal P5 or empirical homologation. Original proposed disposition retained for traceability. No retest, runtime or rule modification. See [CP152](../../../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP152.md).

@@ -624,6 +624,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP151](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP151.md): [review D4-Core isolado](../../03-componentes/24-asset/experimental/D4/D4_CORE_LIQUIDITY_OFFLINE_REVIEW.md), 20/20 PASS offline. Referência congelada no open; revisão/retirada posterior visível não reclassifica retroativamente a excursão; metadado tardio separado e future IDs ausentes. Distinguir candle que começa além da zona, salto contíguo, gap real e sweep candidato; bilateral preserva ordem intrabar desconhecida. Não confundir preço observado com liquidez observada ou geometria com intenção, e não promover prova artificial a P5. P0 original reaproveitado, sem novos ambientes ou gates.
 
+- **Atualização (2027-01-01):** [CP152](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP152.md): encerramento técnico-sintético D4-Core aprovado; [contrato transversal O1–O6](../../03-componentes/24-asset/ASSET_OUTPUT_CSE_CONTRACT_WORKING_SPEC.md) proposto. Status de validação, suficiência, disponibilidade local e estado de mercado são eixos distintos. Null não é zero, ausência não é No Setup/Neutral, suspensão preserva último lifecycle sem novo evento, CSE não recalcula D1–D5. Mesma fonte lógica para relatório e saída estruturada, evidências/limitações mantidas; não acrescentar gate nem promover fixture. Nomenclatura CSE preservada conforme README canônico (Crypto Strategy Engine); contrato Asset-side não aprovação downstream. 12 casos artificiais propostos não executados.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -726,3 +728,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP150: encerramento sintético D2 aprovado; D4-Core especificação condicional, distinção de proxy e evidência observada e causalidade intrabar; 20 casos propostos, sem execução. |
 
 | 2027-01-01 | LL-056 | CP151: D4-Core condicional 20/20 PASS offline, proxy/derived, referência antecedente, abstinência e restart P0; não P5 formal. |
+
+| 2027-01-01 | LL-056 | CP152: D4-Core encerrado tecnicamente; contrato O1–O6 e eixos independentes, representação/consumo preservando ausência e lifecycle; sem execução. |

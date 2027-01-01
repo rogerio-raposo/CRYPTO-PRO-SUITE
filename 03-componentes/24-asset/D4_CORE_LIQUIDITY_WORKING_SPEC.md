@@ -1,6 +1,6 @@
 # Asset PRO — D4-Core: conditional Structural Liquidity Proxy and price excursion contract
 
-**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / IMPLEMENTED AND TESTED OFFLINE (CP151), CLOSURE PROPOSED.
+**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / IMPLEMENTED AND TESTED OFFLINE (CP151), TECHNICAL-SYNTHETIC CLOSURE APPROVED (CP152).
 **Date:** 2027-01-01 (Recife) | Increment 107 | CP150.
 **Scope:** conditional SLPZ, objective sweep geometry and price displacement. CP143 class II. Owner approved the CP149 technical-synthetic D2 closure and this documentary package; no implementation, synthetic execution, experiment, formal P5, empirical homologation, or data acquisition is authorized by that approval.
 
@@ -80,3 +80,6 @@ Candidate decisions introduced by this package (not prior approved operational t
 
 ## 10. Implementation record — CP151
 Owner subsequently authorized isolated implementation and execution. [Offline review](experimental/D4/D4_CORE_LIQUIDITY_OFFLINE_REVIEW.md): 20/20 PASS on final source, original P0 unchanged, no formal P5 or empirical validation. Sections 7–8 retain original proposed expectations; technical-synthetic closure now proposed. All methodological dependencies and restrictions remain.
+
+## 11. Subsequent disposition — CP152
+Owner approved isolated technical-synthetic closure of CP151. 20/20 offline cases preserved; no real reference derivation, empirical validation, P5 formal, implementation change or retest. Dependencies remain open.
