@@ -612,6 +612,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP145](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP145.md): [review D3 isolado](../../03-componentes/24-asset/experimental/D3/D3_TEMPORAL_PARTICIPATION_OFFLINE_REVIEW.md), 20/20 sintéticos PASS. Distinguir erro de infraestrutura/fixture (dois testes inicialmente não chegaram ao algoritmo por colisão de nome do parâmetro com campo alternativo) de falha do algoritmo; corrigir helper sem mudar expectativas e repetir os casos. Reutilizar P0 replay e preservar fronteira de homologação empírica, não criar novos ambientes ou gates.
 
+- **Atualização (2027-01-01):** [CP146](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP146.md): encerramento técnico-sintético D3 aprovado sem homologação empírica. [Especificação candidata D5](../../03-componentes/24-asset/D5_PRICE_DYNAMICS_WORKING_SPEC.md) diferencia magnitude, velocidade média e eficiência, congela referência de volatilidade candidata antes dos movimentos avaliados para evitar auto-normalização, não usa janelas artificiais como pernas estruturais nem converte ausência de denominador em neutralidade. Reuso conceitual TR e controles P0 sem importar parâmetros D1. Nenhuma execução ou calibração; seguir unidade isolada apenas após aprovação.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -702,3 +704,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP144: especificação candidata D3 temporal, baseline robusta causal e casos sintéticos, sem implementação/executar P3. |
 
 | 2027-01-01 | LL-056 | CP145: unidade D3 temporal isolada 20/20 PASS, P0 replay reutilizado; erro de helper de teste corrigido sem alterar expectativa (nome do campo alternativo), distinguir prova técnica sintética de homologação empírica. |
+
+| 2027-01-01 | LL-056 | CP146: fechamento técnico-sintético D3 aprovado; D5 especificação independente e referência causal anterior ao movimento, sem execução ou homologação; não transferir parâmetros entre dimensões. |

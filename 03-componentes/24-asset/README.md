@@ -9,11 +9,13 @@ Documentação dos componentes de análise por ativo.
 - [DATA_SUFFICIENCY_GATE.md](DATA_SUFFICIENCY_GATE.md) — estados e regras de suficiência de dados.
 - [D3_TEMPORAL_PARTICIPATION_WORKING_SPEC.md](D3_TEMPORAL_PARTICIPATION_WORKING_SPEC.md) — especificação candidata não normativa de participação temporal; preparação isolada, não piloto P3.
 
+- [D5_PRICE_DYNAMICS_WORKING_SPEC.md](D5_PRICE_DYNAMICS_WORKING_SPEC.md) — especificação candidata de primitivas de preço D5, não piloto P4.
+
 ## Área experimental
 
 - [experimental/README.md](experimental/README.md) — workspace experimental do Asset PRO.
 - [experimental/P0/README.md](experimental/P0/README.md) — P0: Data & Causal Replay Integrity.
-- [D3 — implementação e review offline](experimental/D3/D3_TEMPORAL_PARTICIPATION_OFFLINE_REVIEW.md) — candidato isolado, casos sintéticos 20/20 PASS; não P3 formal.
+- [D3 — implementação e review offline](experimental/D3/D3_TEMPORAL_PARTICIPATION_OFFLINE_REVIEW.md) — candidato isolado, casos sintéticos 20/20 PASS, etapa técnico-sintética encerrada por aprovação CP146; não P3 formal nem homologação empírica.
 
 Os artefatos em `experimental/` são **WORKING / NON-NORMATIVE** e não alteram automaticamente a metodologia do módulo.
 
