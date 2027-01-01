@@ -620,6 +620,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP149](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP149.md): [review D2 isolado](../../03-componentes/24-asset/experimental/D2/D2_STRUCTURAL_LOCATION_OFFLINE_REVIEW.md), 20/20 PASS. Distinguir geometria, papel/materialidade e cobertura declarada; zero ao tocar leaf não equivale a ausência de referência. Preservar o snapshot inicial mesmo se o cenário faltar temporariamente; não preencher retroativamente, exigir revisão nova quando o mapa muda e invalidar comparação após gap ou alteração de conjunto ativo. Prova artificial não resolve seleção D1, cobertura real ou P2 formal. Sem novos ambientes/gates.
 
+- **Atualização (2027-01-01):** [CP150](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP150.md): encerramento técnico-sintético D2 aprovado; [D4-Core contrato condicional](../../03-componentes/24-asset/D4_CORE_LIQUIDITY_WORKING_SPEC.md) proposto, sem execução. OHLC observado não é observed liquidity; distinguir SLPZ proxy e geometria derivada, toque e ultrapassagem estrita, retorno à borda e reclaim integral, abertura/prior close além da referência e sweep candidato. Fixar referência antecedente no open, não atribuir ordem intrabar, manipulação, direção, fluxos ou stops a geometria. Displacement de corpo e de closes não equivale a order imbalance. Preservar Advanced opcional e suficiência por classe; nova implementação requer aprovação.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -718,3 +720,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP148: fechamento técnico-sintético D5 aprovado, contrato condicional D2 e casos artificiais; ausência de referência não é espaço livre; não confundir geometria com validade estrutural. |
 
 | 2027-01-01 | LL-056 | CP149: D2 condicional 20/20 PASS offline, causalidade/restart P0, sem promover cobertura de fixture ou geometria a validade estrutural. |
+
+| 2027-01-01 | LL-056 | CP150: encerramento sintético D2 aprovado; D4-Core especificação condicional, distinção de proxy e evidência observada e causalidade intrabar; 20 casos propostos, sem execução. |

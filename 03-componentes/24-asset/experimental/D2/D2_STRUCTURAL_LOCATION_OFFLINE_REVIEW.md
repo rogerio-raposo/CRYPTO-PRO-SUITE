@@ -1,5 +1,5 @@
 # Asset PRO — D2 conditional Structural Location: offline review
-**Status:** WORKING / NON-NORMATIVE / TECHNICAL-SYNTHETIC PASS / CLOSURE PROPOSED.
+**Status:** WORKING / NON-NORMATIVE / TECHNICAL-SYNTHETIC PASS / CLOSURE APPROVED (CP150).
 **Date:** 2027-01-01 (Recife) | Increment 106 | CP149.
 **Authority:** owner approval following CP148 authorizing the isolated implementation and execution of the 20 planned artificial cases only.
 
@@ -46,3 +46,6 @@ Map coverage, roles, materiality, validity, source bindings, P0 admission and co
 
 ## Proposed disposition
 Technical-synthetic contract PASS (20/20); close this isolated preparatory increment only upon owner review. Preserve D3/D5 approved isolated closures, D1 formal DEV INCONCLUSIVE and deferred, and original formal pilot sequence. Proposed next package: D4-Core conditional documentary specification, limited to supplied artificial antecedent SLPZ references and geometric sweep/displacement, proxy vs observed; exclude Advanced, Derivatives, Flow, real data, thresholds/calibration and P5 formal. No automatic implementation or execution approval.
+
+## Subsequent disposition — CP150
+Owner approved the technical-synthetic closure of CP149 by authorizing continuation. This closes only the isolated preparatory scope with the recorded 20/20 PASS, not formal P2, integration or empirical homologation. No retest or runtime modification; all restrictions and dependencies remain. The previous proposed disposition is retained for traceability. See [CP150](../../../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP150.md).

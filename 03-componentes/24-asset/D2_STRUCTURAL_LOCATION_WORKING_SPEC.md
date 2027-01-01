@@ -1,5 +1,5 @@
 # Asset PRO — D2: conditional Structural Reference Zone and Technical Room contract
-**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / IMPLEMENTED AND TESTED OFFLINE (CP149), CLOSURE PROPOSED.
+**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / IMPLEMENTED AND TESTED OFFLINE (CP149), TECHNICAL-SYNTHETIC CLOSURE APPROVED (CP150).
 **Date:** 2027-01-01 (Recife) | Increment 105 | CP148.
 **Scope:** exogenous synthetic reference-map geometry, structural position and scenario-relative room only. Not formal P2, Experiment Manifest, Design Freeze, D1 swing/zone generator, or real structural assessment.
 Owner approved D5 isolated technical-synthetic closure CP147 (20/20 PASS) and preparation of this documentary package. Implementation/execution and empirical validation/acquisition are not authorized by that approval.
@@ -94,3 +94,6 @@ Proposed conditional choices: closed interval geometry with anchor/bounds distin
 
 ## 10. Implementation record — CP149
 Owner subsequently authorized the isolated implementation and execution. [Offline review](experimental/D2/D2_STRUCTURAL_LOCATION_OFFLINE_REVIEW.md): 20/20 synthetic functional cases PASS on final source, original P0 reused unchanged. Section 7–8 record the originally proposed contract, not current operational authorization. Technical-synthetic closure proposed, no empirical homologation or formal P2. All methodological dependencies and limits above remain open.
+
+## 11. Subsequent disposition — CP150
+Owner approved the technical-synthetic closure of CP149. The original 20/20 offline PASS is retained; no execution, change of rules or promotion to P2. Actual D1/D2 reference origin, selection, materiality, coverage, calibration and empirical P2 remain pending.
