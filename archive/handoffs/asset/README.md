@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP132 — 2027-01-01**
+**CP133 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP132.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP133.md`
 
 Checkpoint anterior:
 
-`CP131`
+`CP132`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -304,3 +304,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP131 — 2027-01-01:** Incremento 88: execução formal DEV única autorizada, owner/seed e scope administrativo reconciliados, main entry temporária 12/12 jobs desabilitados; configuração vars e despacho único pendentes, sem leitura real ou gates alterados.
 
 - **CP132 — 2027-01-01:** Incremento 89: 8/8 variáveis formais reconciliadas; despacho único run #1 53088067380 IN_PROGRESS, precheck PASS; acompanhar exclusivamente esta run e reconciliar/fechar escopo. Gates/OES intactos.
+
+- **CP133 — 2027-01-01:** Incremento 90: formal DEV #1 SUCCESS 12/12, RESULT privado reconciliado, seleção INCONCLUSIVE e sem revisão elegível; Control/DEV encerrados, registro temporário main retirado, remoção da variável de ativação pendente confirmação GitHub. LL-056; gates/OES intactos.
