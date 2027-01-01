@@ -556,7 +556,7 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 ### LL-054
 
-**Precheck hospedado PASS, primeira role stage FAIL com diagnóstico genérico** — *Aberto; ensaio encerrado em HOLD*
+**Precheck hospedado PASS, primeira role stage FAIL com diagnóstico genérico** — *Resolvido no escopo técnico; causa original #1 indeterminada*
 
 - **Situação:** CP118/119, run único 53053216643. Admission e precheck de claim passaram, Execute single role stage falhou com exit 1 e mensagem genérica ARTIFICIAL TECHNICAL STAGE FAILED; 12 jobs skipped. Não houve claim persistida, package ou recibo.
 - **Tratamento / resultado:** Conciliação administrativa dos dois projetos e âncora; autorização expirada e scope desativado sem excluir registros; temporária main retirada. Preservados segredos CP40. Causa indeterminada porque wrapper suprime exceção; não repetir despacho nem resetar credenciais por hipótese.
@@ -569,16 +569,18 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização CP123 (2026-12-31):** correção implementada: verificar PGconn.ssl_in_use is True antes de qualquer SQL, negar false/ausente/tipo incompatível/exceção sem fallback, rollback/close; identidade SQL independente, verify-full/CA/hostname preservados. 17/17 dirigidos, 142/142 Asset, 15/15 Data Feed, bundle 111/111; driver ausente localmente, contraprovas via mocks. Candidato offline PASS, ensaio conectado ainda HOLD, não reabrir escopos ou resetar segredos. [CP123](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP123.md), [incremento 80](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/blob/772531c3721fac082384fbcc7f55910205e4bb6e/03-componentes/24-asset/experimental/P1/D1-002/TECHNICAL_INCREMENT_80.md).
 
+- **Atualização CP125 (2026-12-31):** run #3 53067240205 PASS 14/14, 28/28 marcadores, TLS cliente verify-full e negativos SQL obrigatórios passaram no driver real 3.3.11. Control COMPLETE, RESULT/REVIEW/ANSWERS 4493 bytes, cadeia de hashes e recibo Ed25519 reconciliados; scope expirado/inativo, temporária retirada, segredos CP40 preservados. Correção CP123 confirmada; não resetar credenciais nem repetir o ensaio sem evidência material. Causa original #1 continua indeterminada; não atribuir retrospectivamente o erro ao TLS. [CP125](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP125.md), [run #3](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/actions/runs/53067240205).
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
 |---|---|
-| D1-002 — validação técnica artificial conectada | CP119: run único artificial terminal HOLD; admission PASS, claim role stage FAIL genérico, 12 skipped. Zero claim/package/recibo; scope encerrado e autorização expirada. CP122: run #2 HOLD, evidência TLS SQL incompatível com proxy Neon; correção client-side CP123 offline PASS, prova conectada pendente. Zero state/package/receipt; escopos fechados. Não repetir DDL/resets; novo despacho exige autorização. |
+| D1-002 — validação técnica artificial conectada | CP125 PASS 14/14 no terceiro run, reconciliação e fechamento completos. Causas #1 indeterminada, #2 evidência server-side corrigida CP123 e comprovada CP125. Não repetir sem evidência material; preparar Execution Freeze para aprovação própria. |
 | D1-002 — Execution Freeze, execução formal DEV, VAL, HOLDOUT | Não autorizados por este documento; etapas próprias, preservadas. |
 | DF-QA-001 | Aberto/adiado no [Data Feed](https://github.com/rogerio-raposo/crypto-pro-datafeed/pull/2); qualidade histórica transversal deve ser revisitada no roadmap. |
 | Autoridade de governança independente | Adiada CP76, recursos preservados; reavaliar se houver necessidade material ou risco pré-comercial. |
 | Risco admin/maintainer, publisher repo-wide, desastre de conta | Aceitação limitada ao desenvolvimento CP52/76; não proteção WORM nem independência criptográfica humana. |
-| Driver/CA/lock hospedado para novo backend analítico | Candidato offline, DDL/ACL real aprovados; autenticação e validação real de driver pendentes. |
+| Driver/CA/lock hospedado para novo backend analítico | CP125 PASS no escopo artificial, DDL/ACL real aprovados; identidade formal/Execution Freeze pendentes. |
 | Causas não demonstradas | Primeiro 403 S3 CP39, primeira negativa cross-S3 CP62, CP78 erro original e fila CP97/98; não transformá-las em causas comprovadas, ainda que tratamentos tenham funcionado. |
 | Revisão humana e blinding | Single reviewer e inferibilidade em certos casos documentadas; melhoria de cegamento JSON CP103 não garante anonimato inferencial. |
 | Recuperação completa | CP101 comprova recuperação lógica isolada do corpus atual; não comprova desastre de toda organização/conta ou restauração Neon de produção. |
@@ -635,3 +637,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2026-12-31 | LL-054 | CP122: diagnóstico seguro localizou evidência TLS server-side incompatível com proxy Neon; escopo fechado, correção offline pendente. |
 
 | 2026-12-31 | LL-054 | CP123: evidência TLS cliente corrigida, testes offline PASS; prova conectada pendente, novo ensaio sujeito a autorização. |
+
+| 2026-12-31 | LL-054 | CP125: terceiro ensaio conectado PASS, correção TLS comprovada, reconciliação e fechamento; causa #1 indeterminada. |
