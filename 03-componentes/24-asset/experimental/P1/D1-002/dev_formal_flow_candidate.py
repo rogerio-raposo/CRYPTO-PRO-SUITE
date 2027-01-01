@@ -75,6 +75,11 @@ def _real_cells_from_supplied_bytes(s, decision, manifest, receipt, provenance, 
     exactly the bounded CP99 input bytes in an approved runner. No S3/client here.
     """
     require(LIVE_ENABLED,'formal input disabled')
+    return _admitted_cells_recipe(s,decision,manifest,receipt,provenance,blobs)
+
+
+def _admitted_cells_recipe(s,decision,manifest,receipt,provenance,blobs):
+    """Pure recipe: caller must authenticate durable claim before supplying bytes."""
     check_scope(s)
     require(s['mode']=='REAL_DEV_ANALYTICAL_CANDIDATE' and s['purpose']=='FORMAL_DEV_ANALYSIS',
             'formal input scope')
@@ -106,6 +111,10 @@ def _verify_admitted_real_cells(s,cells,decision):
 
 def _real_selection_candidate(s, cells, claim_evidence,claim_head,decision):
     require(LIVE_ENABLED,'formal selection disabled')
+    return _selection_recipe(s,cells,claim_evidence,claim_head,decision)
+
+
+def _selection_recipe(s,cells,claim_evidence,claim_head,decision):
     check_scope(s);require(s['purpose']=='FORMAL_DEV_ANALYSIS' and s['mode']=='REAL_DEV_ANALYTICAL_CANDIDATE',
                           'formal scope')
     _claim_binding(s,claim_evidence,claim_head)
@@ -126,6 +135,10 @@ def _real_selection_candidate(s, cells, claim_evidence,claim_head,decision):
 
 def _real_review_candidate(s,cells,result,receipt,control_state,decision):
     require(LIVE_ENABLED,'formal review disabled')
+    return _review_recipe(s,cells,result,receipt,control_state,decision)
+
+
+def _review_recipe(s,cells,result,receipt,control_state,decision):
     check_scope(s);require(s['purpose']=='FORMAL_DEV_ANALYSIS' and s['mode']=='REAL_DEV_ANALYTICAL_CANDIDATE',
                           'formal review scope')
     _verify_admitted_real_cells(s,cells,decision)

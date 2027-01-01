@@ -82,7 +82,9 @@ def _prepare_admitted_panels(manifest,ordinal,rows,w,profile_runs,alias_map,*,in
     return {"case":f'{manifest["asset"]}-{manifest["timeframe"]}-C{ordinal:02d}',
             "candles":anchor,"panels":panels,"focal_us":a["focal_us"],"truncated":c["truncated_context"]}
 
-def render_page(pdf,case):
+def render_page(pdf,case,*,mode="SYNTHETIC_ONLY"):
+    if mode not in ("SYNTHETIC_ONLY","REAL_DEV_ANALYTICAL_CANDIDATE"):raise ValueError("review render mode")
+    label="SINTÉTICO" if mode=="SYNTHETIC_ONLY" else "DEV — REVISÃO CEGA"
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -126,7 +128,7 @@ def render_page(pdf,case):
     fig.legend(handles=[Line2D([0],[0],marker=m,label=l,color=c,linestyle="None") for m,l,c in legend],
                loc="lower center",ncol=5,fontsize=8,bbox_to_anchor=(.5,.035),frameon=False)
     focal=datetime.fromtimestamp(case["focal_us"]/1e6,timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    fig.suptitle(f'{case["case"]} — SINTÉTICO | focal {focal}'+(" | contexto truncado" if case["truncated"] else ""),fontsize=13)
+    fig.suptitle(f'{case["case"]} — {label} | focal {focal}'+(" | contexto truncado" if case["truncated"] else ""),fontsize=13)
     fig.text(.5,.015,"Faixa de regime: verde tendência alta · vermelho tendência baixa · cinza escuro range · dourado transição · cinza claro indeterminado",ha="center",fontsize=8)
     fig.subplots_adjust(top=.91,bottom=.16,hspace=.26,left=.07,right=.98)
     pdf.savefig(fig);plt.close(fig)
