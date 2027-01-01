@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP139 — 2027-01-01**
+**CP140 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP139.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP140.md`
 
 Checkpoint anterior:
 
-`CP138`
+`CP139`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -318,3 +318,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP138 — 2027-01-01:** Incremento 95: 19/19 ensaios sintéticos dirigidos e 28/28 regressões PASS, bundle 124/124 intacto; diagnóstico causal limitado de casos reais DEV proposto, autorização própria pendente, gates/OES intactos.
 
 - **CP139 — 2027-01-01:** Incremento 96: diagnóstico causal limitado de cinco células reais DEV, 8/8 replays estruturais e 4/4 verificações M3 coincidentes, sem defeito evidenciado no escopo; resultado formal INCONCLUSIVE preservado. Proposta prospectiva de desenho de avaliação pendente de aprovação; gates/OES intactos.
+
+- **CP140 — 2027-01-01:** Incremento 97: proposta prospectiva documental de revisão focal do protocolo de avaliação, baseline preservada e stop rule de simplificar/adiar; direção pendente de aprovação, sem nova execução, gates/OES intactos.

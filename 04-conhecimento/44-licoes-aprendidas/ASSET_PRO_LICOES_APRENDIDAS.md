@@ -600,6 +600,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP139](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP139.md): diagnóstico causal limitado de cinco células DEV reais, com 8/8 replays estruturais coincidentes, verificações M3 e de suporte PS. Investigar separadamente exposição em ilhas, oportunidade, seletividade, aplicabilidade e suporte; correspondência observada perfeita pode ser inconclusiva quando o suporte é insuficiente, e suporte válido não equivale a qualidade. Não extrapolar amostra dirigida, preencher gaps, alterar limiares retrospectivamente ou confundir diagnóstico com nova seleção. Evidência granular privada preservada; eventual revisão prospectiva proporcional requer decisão própria.
 
+- **Atualização (2027-01-01):** [CP140](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP140.md): [proposta prospectiva](ASSET_PRO_PROPOSTA_REVISAO_AVALIACAO_CP140.md), ainda não aprovada, de separar exposição contínua, oportunidade (evitar circularidade), suporte e mérito; manter requisitos vigentes como baseline, planejar amostra independente sem seleção por resultados, usar stop rule de simplificar/adiar se inviável. Não confundir elaboração documental autorizada com mudança metodológica ou nova execução.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -678,3 +680,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP138: prova sintética dirigida PASS, fronteiras e composição global confirmadas; diagnóstico real separado proposto. |
 
 | 2027-01-01 | LL-056 | CP139: diagnóstico causal DEV limitado, distinção entre oportunidade, exposição e suporte; seleção formal preservada, revisão prospectiva proposta. |
+
+| 2027-01-01 | LL-056 | CP140: proposta de revisão focal prospectiva, baseline e stop rule preservadas; pendente de decisão, sem execução. |
