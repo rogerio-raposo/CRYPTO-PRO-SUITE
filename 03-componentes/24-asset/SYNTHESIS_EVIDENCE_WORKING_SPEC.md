@@ -1,6 +1,6 @@
 # Asset PRO — Conditional D1–D5 synthesis: semantic evidence and non-compensation contract
 
-**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / NOT IMPLEMENTED.
+**Status:** WORKING / NON-NORMATIVE / CANDIDATE SPECIFICATION / IMPLEMENTED AND TESTED OFFLINE (CP155), CLOSURE PROPOSED.
 **Date:** 2027-01-01 (Recife) | Increment 111 | CP154.
 **Authority:** owner approved CP153 technical-synthetic output closure and preparation of this documentary package. CP143 class II, preparation for P6, neither P6 formal nor substantive synthesis.
 **Scope:** scenario-relative evidence roles, declared conflicts, non-compensation and local abstention with explicitly artificial classifications and premises. No detector, actual Bias/Coherence/Confidence calculation, setup eligibility/confirmation, state machine, CSM calculation, outcomes, implementation, execution, new gate or real data.
@@ -74,7 +74,7 @@ No hard condition repaired by soft evidence, CSM, Confidence, D1 primacy, D5 str
 
 Preserve snapshot scope/profile/fixture marker, evidence registry/roles/lineage, conflict records/targets, scenarios/competitor refs, declared premise/gate states versus local verified availability, gate-set diagnostic, supplied/admitted claim value and reasons, limitations/confidence references. Keep intrinsic vs context separate. Claim-specific supplied C0 cannot support substantive admitted claim per CP05/CP152 (no calculated scale or threshold). Confidence otherwise not a gate modifier. No vote/score/probability, no new intrinsic Bias/Coherence/CSM alignment/Relative Strength or setup/lifecycle calculation; absent optional data not negative. No actual global SUFFICIENT or CSE runtime. O2/O4/O6 future synthetic representation aligned CP152; do not change existing output unit. Canonical unordered sorting, no future IDs/hashes, immutable previous snapshots, fail closed malformed inputs, no silent correction; no production storage or new platform.
 
-## 7. Planned synthetic cases (not implemented or executed)
+## 7. Original CP154 planned synthetic cases
 
 Sixteen focused artificial checks, variants under same IDs, no actual price dataset. Test conditional consistency only, not classification efficacy.
 
@@ -105,3 +105,6 @@ New engineering proposals: explicit scenario/claim/gate dependencies and supplie
 
 - [CP04](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-01_CP04.md) §7, [CP05](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-02_CP05.md) §§3–6,13–17, [CP143](../../04-conhecimento/44-licoes-aprendidas/ASSET_PRO_PLANO_CONTINUIDADE_SEM_HOMOLOGACAO_D1_CP143.md), [CP153](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP153.md).
 - [Data Sufficiency Gate](DATA_SUFFICIENCY_GATE.md) §§4,15–18, [Output candidate](ASSET_OUTPUT_CSE_CONTRACT_WORKING_SPEC.md), [P0 replay](experimental/P0/P0_REPLAY_SPECIFICATION.md).
+
+## 10. Implementation record — CP155
+Owner approved isolated implementation and execution. [Offline review](experimental/SYNTHESIS/SYNTHESIS_EVIDENCE_OFFLINE_REVIEW.md): 16/16 PASS final source, P0 canonical JSON/hash unchanged. Earlier proposed cases retained; only synthetic semantic consistency, not actual synthesis, P6 formal, gate evaluation or empirical validation. Technical-synthetic closure proposed and dependencies remain.

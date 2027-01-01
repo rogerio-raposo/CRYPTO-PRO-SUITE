@@ -630,6 +630,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP154](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP154.md): encerramento técnico-sintético Output/CSE aprovado; [contrato candidato de síntese](../../03-componentes/24-asset/SYNTHESIS_EVIDENCE_WORKING_SPEC.md), sem execução. Papéis de evidência são relativos à hipótese, linhagem compartilhada não é voto independente, conflito crítico/epistêmico afeta dependência identificada sem invalidar automaticamente mercado. Distinguir gate negativo verificado e indeterminado, preservar conflitos e concorrentes, não compensar por soft evidence/CSM/Confidence, e não transformar todos os gates artificiais satisfeitos em Confirmed. P6 formal e classificação real pendentes; 16 casos propostos.
 
+- **Atualização (2027-01-01):** [CP155](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP155.md): [review síntese condicional](../../03-componentes/24-asset/experimental/SYNTHESIS/SYNTHESIS_EVIDENCE_OFFLINE_REVIEW.md), 16/16 PASS offline. Evidência derivada não torna fonte indisponível verificável; lineage compartilhado preservado sem voto. Conflito crítico/epistêmico local, negativo independente verificado distinto de indeterminado, D3 obrigatório F2/F4 não substituído, all-supplied gates não Confirmed. Resolução explícita sustentada em nova fixture, não inferida pelo preço; classificação fornecida vs admitida. Sem P6 formal, motor analítico, CSE runtime, novo gate ou homologação.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -738,3 +740,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP153: O1–O6/CSE 12/12 PASS offline, snapshot único, inconsistência, suspensão e ausência; sem avaliador, gate ou CSE runtime. |
 
 | 2027-01-01 | LL-056 | CP154: Output/CSE encerrado tecnicamente, contrato síntese condicional, papéis/conflitos e não compensação, 16 casos propostos não executados. |
+
+| 2027-01-01 | LL-056 | CP155: síntese semântica condicional 16/16 PASS, lineage/gates/conflitos e abstinência, não P6 formal nem classificação real. |
