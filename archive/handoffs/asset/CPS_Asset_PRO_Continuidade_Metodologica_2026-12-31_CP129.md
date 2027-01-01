@@ -1,0 +1,46 @@
+# Asset PRO — Continuidade Metodológica — CP129
+Data: 2026-12-31 (Recife). Artefato operacional não normativo e imutável.
+Ponteiro operacional de continuidade: archive/handoffs/asset/README.md
+Checkpoint anterior: CP128 — archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP128.md
+
+## Diagnóstico de continuidade
+Freshness Gate 28/28 coincidentes na retomada; main CP128 10607791398f5aabe05eed31cc07a34b7dd82b03. Etapa 55 ASSET-P1-D1-002. P0 PASS; D1-001 CLOSED/P1-REVISE; DF-01/CL01/CL02/CL03 intactos; RH-0001–0166/SRC-0001–0020, RPD-0008/0009 preservados, Microcaps excluídas. CP89 DEV-only COMPLETE (124 pares, 329 objetos, 81 artefatos, 90.556 linhas válidas, 68 gaps); CP90 32 células adjudicadas, buckets completos/reset por ilha, sem bridging/imputação, NA/INCONCLUSIVE/HOLD; CP99 64 objetos/3.082.322 bytes/96 ilhas PASS; CP101 recuperação integral PASS; CP103 saída PostgreSQL privada; CP108/110 DDL/ACL PASS; CP116 176/176 equivalências e sete autenticações SQL conector; CP123 15/15 Data Feed, CP125 infraestrutura artificial conectada 14/14 PASS, scope fechado, 8 environments/segredos preservados; CP127 composição lógica, 146/146 Asset e 3 dirigidos finais PASS. LL-054 resolvida escopo técnico, CP40/41/49/52/76/77 preservados, autoridade independente adiada, DF-QA-001 aberto/adiado, OES/gates intactos. Não repetir controles válidos.
+
+## Incremento 86 — runner formal inativo e custódia autorizada, preparação concluída
+Autorização específica do proprietário recebida. Branch técnica protegida reutilizada, novo commit 48f0da14fd9f84856b07ab60f94bd3800158c407, primeiro pai runner CP125 1c38592e64e0fda4990373a022153df49a20069c, segundo pai implementação CP128 45eb602ef1b446288dc8d50059bfc3c527d550ab; avanço não forçado e readback da referência confirmado. Árvore idêntica à implementação exceto três adições (workflow formal real, config CP129 e bundle CP129, 3/3 bytes readback). Workflow técnico anterior ausente no novo runner (histórico retido); workflow formal ausente na main; somente workflow_dispatch, 12/12 jobs com guard default deny: variável AUTHORIZED_ONCE e todos 7 pins/refs não vazios, branch e actor/triggering_actor exatos, attempt 1. Estrutura YAML idêntica ao CP128 exceto guard; variáveis formais ausentes no GitHub (somente cinco técnicas anteriores); nenhuma variável/registro/seed ativada, 0 push/0 dispatch runs neste SHA. Entrada main futura depende do fluxo de autorização próprio, não nesta ação.
+Bundle 124 arquivos / 96 Python, 122/122 hashes CP128 preservados e 2 novos (workflow instalado e config); medida offline com versões de dependências injetadas, não instalação nova, hash-lock CP125 reutilizado. Identidade candidata: bundle a91c086a035b638abb74016e82637b92df0e025cfcec6688f43897a5f0d8dad8; code de8e7a9ab2a08c3372646bfc28556b93a9366dbcffedf0ea200777ae6b462d65; config 2208972a49beb7a1487e72221e000e0979cb3d9d604c8ef50a0c0cbf8f29f7d3; workflow c6a721522da9b34074558f5918d96abe68e848c3a14969885509dc6f9898ffb5; lock 02ef2e89809b3ae1d6a8a69a0afb3a19938de62bd18ad047f5045c43776c5e94. Reconciliação CP127 146/146 + 3 dirigidos, CP128 8/8, Data Feed 15/15, Python sem alteração neste incremento; não repetir bateria. Renderizador privado local pin db576159aeea46f6f8da6596387dde86bb7b5cba6392563f43337848a483c7a1; revalidar identidade instalada antes de uso; não wheel/system lock.
+Custódia: GitHub output-publish ID 32810530968 observado 1 branch exata/0 tags e ANALYTICAL_SQL_JSON intacto, sem variáveis; agora 2 segredos, acrescentado exclusivamente ANALYTICAL_PREPARED_S3_RO_JSON. Neon lista anterior sem possibilidade de recuperar segredo existente (menu somente Revoke; GitHub write-only), único bucket privado dev-real em branch br-sweet-star-bmy4pcjp. Criada uma credencial cps-asset-formal-prepared-ro-cp129, ID abreviado c53540879a79, somente storage:read, validade 30 dias, expira 2027-01-31T02:59:18Z (30/01 Recife). Valor transferido diretamente UI Neon→GitHub em memória, quatro campos conferidos e destino verificado, sem print em chat/repo, descartado estado temporário; readback nominal e escopo por conector confirmados; sem prova de autenticação da nova chave (fica para execução autorizada). Nenhuma chave anterior revogada/resetada, nenhum RW, DDL/ACL ou regra alterada, nenhum recurso pago ou leitura de objeto/SQL. Escopo tecnicamente branch-wide e descendentes, não prefixo; branch DEV única e um bucket privado, receita impõe chaves pinadas. LL-055.
+Free: conector confirma org free, DEV logical 32.096.256/1.073.741.824 bytes, Control main 32.235.520/1.073.741.824, nenhum novo recurso. Cap candidato 67.108.864 bytes (64 MiB), sizing CP128 estimado 39.499.601 bytes + REVIEW/ANSWERS sintéticos 206.340; não prova volume real integrado, margem payload 27.402.923 bytes, sem truncar/fallback. Mesmo somando o cap integral à medida DEV, 99.205.120 bytes de payload+logical baseline, não previsão de storage físico/overhead. Verificação proporcional da margem SQL favorável, sem garantia de quota futura; confirmar mudança material/Free antes de ativar. Toolchain candidato CP99/125 Python 3.12.3, AWS 2.42.5, binary d739984f5944913ce045c48bbac35906fadca03d36a6ab32784b3f891a99df7f, image 20261129.29.1; comparar efetivo pré-credencial, HOLD drift. Runtime signer public CP125 854ec76b9d5f9d9a31d3ddbd1203b4e89a6ef6b115b288f14cb77f24f0a19429, reaproveitar sem reset. Proposta atualizada não normativa, Freeze ainda não aprovado. Sem seed, credenciais adicionais, despacho, corpus, VAL/HOLDOUT/OES ou gates alterados.
+
+## Ponto exato de retomada
+Freshness Gate 28 refs:
+- CRYPTO-PRO-SUITE / main: CP129 (dossiê, LL-055, snapshot e ponteiro; base CP128 10607791398f5aabe05eed31cc07a34b7dd82b03).
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-implementation: 45eb602ef1b446288dc8d50059bfc3c527d550ab.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-real-dev-runner: 978e429d0a35df7bf0eac883a2033e77c0753599.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor: bd33025b4fe291b03bd9ea39cedc41e4a0774d98.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-connected-int54-runner: 1445f477b56309bbe7c1269e6eebdbd487de3657.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-int54-anchor: 49f4feddbb47561096fc87d183f8330033372c5f.
+- crypto-pro-datafeed / experiment/asset-p1-d1-002-preparation: 10ee2f2e20b01c374968af61f237800ed1c128ae.
+- crypto-pro-datafeed / experiment/asset-p1-d1-002-real-dev-preparation: 81316bcbfb71a37cd0cfd59bf610df914799af7b.
+- cps-asset-recovery / main: 7247f1e79f5b0d767f03be8d777c3f7911e8bf1e.
+- cps-asset-governance / main: f54df4042aeab87e900164ad3c2534f06cda2c90.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor-02: d12ce4df3db4ae451720863ab65556505da969e9.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp81-timestamp-diagnostic: 6a1664117f7273f8a25e590f5513e60290b37f5e.
+- crypto-pro-datafeed / main: f3e05d4640b4d97969aafffbf9ce06b2a2e16f97.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor-03: bd5fd41201c6ab235a717a5124a5c3623943a5ad.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp84-timestamp-diagnostic: 6954d7e8fbc04c26cfbaf080f4d2851f8c267a45.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp85-dev-inventory: d8c0323e0d60443a20544d25c0aa4d0d88c18776.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp86-quarantine-candidate: 8e6079db22b7cc2d20f770e9c6b04c40e485d83d.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor-04: 730eec8c925d1ae70e9de9de38a44bfcb9cdc54c.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp87-owner-record: da6e56939d228662538cc6f4c25d48cd14e7ee00.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-realdev-anchor-05: ed194aea0ded51f483b994c284b9367969b87b8d.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp88-owner-record: d6589a7bcf5b1fd67fb0631044283549e09001f2.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-analytical-preflight-runner: 7f1c37d4a6cb62ed4f7c60e65e0d9e7bafe7864c.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-analytical-technical-runner: 48f0da14fd9f84856b07ab60f94bd3800158c407.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-analytical-receipts: ad2517836a9e1c964323e652f361b8df3ecfbf46.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp118-technical-runner-archive: 7d30b9b423ecc4ea5b82afe344f102f7a7d710e4.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp120-technical-owner-seed: 13b8c1719b01a95387a0ca77573ae433d026d292.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp121-technical-runner-archive: 22f3a62730173c5f173f2495bec5ca36ae64b73a.
+- CRYPTO-PRO-SUITE / experiment/asset-p1-d1-002-cp123-technical-owner-seed: 9f50ed7e35d039c9db5c7ad0ca0a406503a8315d.
+
+Próximo: submeter proposta de Execution Freeze CP129 à decisão expressa própria com identidade/cap acima, assumindo limites de sizing sintético/toolchain mutável/renderizador local e riscos residuais CP52/76. Se aprovada, publicar somente o registro Freeze pinado; autorização formal DEV e seed/escopo/variáveis/entrada temporária main/despacho único são etapa distinta, sem execução automática. Preparar registros com as identidades reais apenas após autorização correspondente; confirmar margem Free se mudança material, sem repetir CP125, CP99, recuperação ou ACL. Revisão humana real e resposta CSV separadas, sem VAL/HOLDOUT/lock/OES; DF-QA-001 aberto/adiado. Não reabrir decisões consolidadas.

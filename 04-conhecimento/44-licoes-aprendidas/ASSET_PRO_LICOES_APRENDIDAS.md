@@ -571,6 +571,15 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização CP125 (2026-12-31):** run #3 53067240205 PASS 14/14, 28/28 marcadores, TLS cliente verify-full e negativos SQL obrigatórios passaram no driver real 3.3.11. Control COMPLETE, RESULT/REVIEW/ANSWERS 4493 bytes, cadeia de hashes e recibo Ed25519 reconciliados; scope expirado/inativo, temporária retirada, segredos CP40 preservados. Correção CP123 confirmada; não resetar credenciais nem repetir o ensaio sem evidência material. Causa original #1 continua indeterminada; não atribuir retrospectivamente o erro ao TLS. [CP125](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP125.md), [run #3](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/actions/runs/53067240205).
 
+### LL-055
+
+**GitHub environment único por job: custódia S3 RO sem ampliar escopo** — *Resolvido na preparação; autenticação formal pendente*
+
+- **Situação:** o runner formal precisa de leitura do corpus já preparado e gravação de saída PostgreSQL no mesmo job, mas a credencial S3 RO anterior estava em environment protegido por outra branch (CP128). Segredo GitHub é write-only, Neon exibe valor só na emissão; não resetar credenciais anteriores ou ampliar regras para contornar isso.
+- **Tratamento / resultado:** CP129 reutilizou os oito environments e a branch já autorizada, instalou workflow novo inativo; emitiu exclusivamente nova credencial storage:read com validade limitada de 30 dias, única branch/bucket privado DEV, custódia direta UI Neon→campo de segredo do ambiente output-publish (quatro campos, readback apenas nominal, escopo verificado pelo conector), sem exposição no repositório/chat, sem reset/RW/novo PAT ou intervenção humana. A autenticação da nova chave não foi testada; aguardar execução autorizada. A credencial Neon é branch-wide/descendentes, não prefixo; o código deve limitar os GETs à lista de hashes/chaves admitida.
+- **Lição reutilizável:** distinguir restrição de custódia de necessidade de novo ambiente: verificar capacidade efetiva do conector e recuperar apenas valor seguramente disponível; se irrecuperável, emitir credencial de privilégio mínimo e expiração, apenas com autorização. Não usar workflow para revelar segredo ou duplicá-lo indiscriminadamente. Guard default deny e ausência de registro/ativação preservam separação preparação/execução; confirmar destino e escopo, não exigir ensaio conectado redundante só para readback nominal.
+- **Evidência:** [CP129](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP129.md), [runner inativo](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/commit/48f0da14fd9f84856b07ab60f94bd3800158c407); LL-026/030/047 correlatas.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -639,3 +648,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2026-12-31 | LL-054 | CP123: evidência TLS cliente corrigida, testes offline PASS; prova conectada pendente, novo ensaio sujeito a autorização. |
 
 | 2026-12-31 | LL-054 | CP125: terceiro ensaio conectado PASS, correção TLS comprovada, reconciliação e fechamento; causa #1 indeterminada. |
+
+| 2026-12-31 | LL-055 | CP129: custódia RO dedicada e runner inativo na branch existente, sem reset/novo ambiente ou intervenção manual; autenticação formal pendente. |
