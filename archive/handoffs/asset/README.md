@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP164 — 2027-01-01**
+**CP165 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP164.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP165.md`
 
 Checkpoint anterior:
 
-`CP163`
+`CP164`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -368,3 +368,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP163 — 2027-01-01:** Incremento 120. Estudo documental de elegibilidade D1 e históricos curtos. Sem amostra nova de 16 ou 24 células por timeframe. Dois segmentos DEV candidatos a diagnóstico pareado, sem autorização de replay. Adiamento e critérios preservados.
 
 - **CP164 — 2027-01-01:** Incremento 121. Diagnóstico pareado de profundidade concluído no DEV autorizado, evidência privada preservada. Universo candidato de 12 ativos qualificado por HEAD (176/176 novas consultas, 132/132 pares reconciliados). Proposta de desenho 24 células/TF em revisão; sem dados novos, Design Freeze, seleção ou nova execução formal. D1 adiado, gates preservados.
+
+- **CP165 — 2027-01-01:** universo expandido aprovado; adaptação isolada inicial 31/31 testes sintéticos e 64/64 hashes; M3 dirigido PASS no escopo artificial; integração offline restante, sem aquisição ou execução formal.
