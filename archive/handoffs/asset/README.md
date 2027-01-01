@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP121 — 2026-12-31**
+**CP122 — 2026-12-31**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP121.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP122.md`
 
 Checkpoint anterior:
 
-`CP120`
+`CP121`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -282,3 +282,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP120 — 2026-12-31:** Incremento 77: diagnóstico offline, causa original indeterminada, instrumentação sanitizada candidata, 141/141 regressões Asset e 15/15 Data Feed PASS; novo ensaio artificial único aguarda autorização específica. Runner CP118 e gates/OES preservados; LL-054 atualizada.
 
 - **CP121 — 2026-12-31:** Incremento 78: segundo ensaio artificial único autorizado, novo runner/pins/seed, 8/8 proteções e 5/5 vars confirmadas; run #2 53060908626 IN_PROGRESS, acompanhar exclusivamente este run e fechar escopo. Gates/OES intactos.
+
+- **CP122 — 2026-12-31:** Incremento 79: run #2 terminal HOLD, diagnóstico SQL_TLS_EVIDENCE localizou incompatibilidade pg_stat_ssl com proxy Neon; conexão/identidade claim observadas, zero state/package/recibo, novo scope fechado e temporária retirada. Próximo: corrigir evidência TLS client-side offline, sem retry; LL-054 atualizada. Gates/OES intactos.
