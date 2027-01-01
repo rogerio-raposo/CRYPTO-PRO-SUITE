@@ -23,11 +23,11 @@ Documentação dos componentes de análise por ativo.
 
 - [CONFIDENCE_WORKING_SPEC.md](CONFIDENCE_WORKING_SPEC.md) — contrato candidato por afirmação, componentes e escala conceituais, evidência e limitações artificiais; não P8 formal.
 
-- [CSM_INTERFACE_WORKING_SPEC.md](CSM_INTERFACE_WORKING_SPEC.md) — contrato contextual candidato Capital Rotation PRO, sem cálculo real, implementação ou P9 formal.
+- [CSM_INTERFACE_WORKING_SPEC.md](CSM_INTERFACE_WORKING_SPEC.md) — contrato contextual candidato Capital Rotation PRO, com verificação sintética isolada. Cálculo real e P9 formal pendentes.
 
 ## Área experimental
 
-- [CSM — implementação e review offline](experimental/CSM/CSM_OFFLINE_REVIEW.md) — 10/10 PASS de consistência artificial contextual, encerramento técnico-sintético proposto; não CSM real nem P9 formal.
+- [CSM — implementação e review offline](experimental/CSM/CSM_OFFLINE_REVIEW.md) — 10/10 PASS de consistência artificial contextual, etapa técnico-sintética encerrada no CP162. CSM real e P9 formal pendentes.
 
 - [Confidence — implementação e review offline](experimental/CONFIDENCE/CONFIDENCE_OFFLINE_REVIEW.md) — 12/12 PASS de consistência artificial claim-specific, etapa técnico-sintética encerrada por aprovação CP160; não cálculo real nem P8 formal.
 

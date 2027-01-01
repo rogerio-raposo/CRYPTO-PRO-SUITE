@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP161 — 2027-01-01**
+**CP162 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP161.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP162.md`
 
 Checkpoint anterior:
 
-`CP160`
+`CP161`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -362,3 +362,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP160 — 2027-01-01:** Incremento 117: Confidence encerrada no escopo técnico-sintético (136/136 preparatórios acumulados); interface CSM especificada documentalmente, dez grupos de testes candidatos não executados. D1 adiado e gates preservados.
 
 - **CP161 — 2027-01-01:** Incremento 118: interface CSM isolada 10/10 PASS, 146/146 preparatórios acumulados; encerramento técnico-sintético proposto, reavaliação progresso e viabilidade D1 a seguir. Gates preservados.
+
+- **CP162 — 2027-01-01:** Incremento 119. Encerramento técnico-sintético CSM e da preparação CP143 aprovado. Nove frentes, 146/146 grupos isolados. Viabilidade D1 reavaliada, mantido o adiamento por falta de margem amostral. P0 PASS, P1 inconclusivo, P2–P11 formais pendentes.
