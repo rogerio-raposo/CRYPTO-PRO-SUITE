@@ -590,12 +590,14 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 - **Lição reutilizável:** estabelecer significado dos estados técnicos e metodológicos antes de promover candidatos; não repetir ensaio técnico, relaxar critérios, retunar ou acessar VAL/HOLDOUT para contornar inconclusão. Usar evidências preservadas para investigação dirigida, sem abrir novo gate ou forçar revisão humana inelegível; confirmar o fechamento operacional e autorização de qualquer novo acesso.
 - **Evidência:** [CP133](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP133.md), [run #1](https://github.com/rogerio-raposo/CRYPTO-PRO-SUITE/actions/runs/53088067380).
 
+- **Recorrência/atualização (2027-01-01):** [CP135](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP135.md): diagnóstico dirigido READ ONLY do RESULT identificou mecanismos distintos de inconclusão: suporte amostral de métrica, indeterminação estrutural, aplicabilidade de comparações e limite de capacidade Pareto. Distinguir causa imediata do bloqueio de causa subjacente; não transformar observações DEV em ajustes retrospectivos ou promover proposta parcial como lock global. Preservar evidência original e deliberar prospectivamente; sem novo gate ou execução.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
 |---|---|
 | D1-002 — validação técnica artificial conectada | CP125 PASS 14/14 no terceiro run, reconciliação e fechamento completos. Causas #1 indeterminada, #2 evidência server-side corrigida CP123 e comprovada CP125. Não repetir sem evidência material; preparar Execution Freeze para aprovação própria. |
-| D1-002 — Execution Freeze, execução formal DEV, VAL, HOLDOUT | Freeze CP130, formal DEV CP133 concluído tecnicamente, seleção INCONCLUSIVE; diagnóstico dirigido pendente, VAL/HOLDOUT e lock não autorizados. |
+| D1-002 — Execution Freeze, execução formal DEV, VAL, HOLDOUT | Freeze CP130, formal DEV CP133 concluído tecnicamente, seleção INCONCLUSIVE; diagnóstico dirigido concluído CP135; avaliação prospectiva pendente, VAL/HOLDOUT e lock não autorizados. |
 | DF-QA-001 | Aberto/adiado no [Data Feed](https://github.com/rogerio-raposo/crypto-pro-datafeed/pull/2); qualidade histórica transversal deve ser revisitada no roadmap. |
 | Autoridade de governança independente | Adiada CP76, recursos preservados; reavaliar se houver necessidade material ou risco pré-comercial. |
 | Risco admin/maintainer, publisher repo-wide, desastre de conta | Aceitação limitada ao desenvolvimento CP52/76; não proteção WORM nem independência criptográfica humana. |
@@ -662,3 +664,4 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2026-12-31 | LL-055 | CP129: custódia RO dedicada e runner inativo na branch existente, sem reset/novo ambiente ou intervenção manual; autenticação formal pendente. |
 
 | 2027-01-01 | LL-056 | CP133: execução formal DEV 12/12, seleção global INCONCLUSIVE; distinção entre conclusão operacional e elegibilidade metodológica, RESULT privado preservado. |
+| 2027-01-01 | LL-056 | CP135: diagnóstico dirigido concluído, distinção entre suporte, indeterminação, aplicabilidade e capacidade; sem revisão oportunista dos critérios. |
