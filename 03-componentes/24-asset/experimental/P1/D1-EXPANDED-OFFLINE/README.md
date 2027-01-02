@@ -150,3 +150,15 @@ source checks. Five new directed cases, including the sparse full flow,
 signed adjudication negative cases and retained structural evidence.
 The test code-pin is an artificial pin; real runtime identity has not
 been measured for a hosted runner.
+
+## CP168 connected readiness and acquisition recipe
+
+See CONNECTED_READINESS_CP168.md. Read-only provider and SQL catalog
+verification confirmed Free, private bucket, empty candidate prefix and
+material old schema scope restrictions (124/81 and D1-002 identity).
+New supplied-byte preparation recipe and fixed-origin transport candidate,
+CP60-derived separate SQL drafts, exact 132 pair plan and 122 prepared
+object roster. Seven directed tests PASS. No real acquisition, actual
+transport, migration, credentials, workflow, or connected output. Capacity
+appears sufficient but actual expanded authority/namespace binding is not
+established. Existing D1-002 state preserved.

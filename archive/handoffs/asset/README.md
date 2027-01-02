@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP167 — 2027-01-01**
+**CP168 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP167.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP168.md`
 
 Checkpoint anterior:
 
-`CP166`
+`CP167`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -374,3 +374,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP166 — 2027-01-01:** preparação e admissão sintéticas 48 células, diagnósticos QA/liquidez/dependência e R1 renderizado/parser; 44/44 regressão; falta adaptação formal offline, aquisição não autorizada.
 
 - **CP167 — 2027-01-01:** executor seis grupos/114 detectores, adjudicação e terminal simulados, 49/49 regressão; proposta de prontidão formal sem freeze, aquisição e execução bloqueadas.
+
+- **CP168 — 2027-01-01:** autorização condicional aquisição registrada, verificação Neon read-only revela constraints D1-002; adaptação preparação/DDL candidatos 7/7; decidir rota isolada, nenhuma aquisição.
