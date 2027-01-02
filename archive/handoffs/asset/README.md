@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP175 — 2027-01-02**
+**CP176 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP175.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP176.md`
 
 Checkpoint anterior:
 
-`CP174`
+`CP175`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -392,3 +392,6 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 
 
 - **CP175 — 2027-01-02:** admissão read-only 48/48, 8/8 testes, capacidade sintética amostral; proposta rota local isolada DEV única, sem execução real/freeze/lock, decisão do proprietário pendente.
+
+
+- **CP176 — 2027-01-02:** rota local aprovada, freeze proposto pinado, 11/11 testes dirigidos e preflight PASS; autorização específica de execução experimental única pendente, nenhuma execução real/lock.
