@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP177 — 2027-01-02**
+**CP178 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP177.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP178.md`
 
 Checkpoint anterior:
 
-`CP176`
+`CP177`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -398,3 +398,6 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 
 
 - **CP177 — 2027-01-02:** owner autorizou, freeze/preflight PASS, run experimental local única CLAIMED e em execução na captura; tentativa consumida, recibo privado, aguardar/reconciliar somente esta execução; sem retry ou resultado terminal presumido.
+
+
+- **CP178 — 2027-01-02:** execução local DEV expandido única COMPLETE, readback reconciliado e RESULT privado preservado; seleção global INCONCLUSIVE, sem lock, stop rule A/revisão prospectiva recomendadas, decisão do proprietário pendente.

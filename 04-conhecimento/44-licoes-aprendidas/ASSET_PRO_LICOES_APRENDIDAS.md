@@ -636,6 +636,8 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 
 - **Atualização (2027-01-01):** [CP155](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP155.md): [review síntese condicional](../../03-componentes/24-asset/experimental/SYNTHESIS/SYNTHESIS_EVIDENCE_OFFLINE_REVIEW.md), 16/16 PASS offline. Evidência derivada não torna fonte indisponível verificável; lineage compartilhado preservado sem voto. Conflito crítico/epistêmico local, negativo independente verificado distinto de indeterminado, D3 obrigatório F2/F4 não substituído, all-supplied gates não Confirmed. Resolução explícita sustentada em nova fixture, não inferida pelo preço; classificação fornecida vs admitida. Sem P6 formal, motor analítico, CSE runtime, novo gate ou homologação.
 
+- **Recorrência/atualização (2027-01-02):** [CP178](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP178.md): execução expandida experimental local única COMPLETE, readback e evidência privada reconciliados, seleção global INCONCLUSIVE. Aumento de 16 para 24 células/TF com mesmos dias-ativo esperados, calendário e composição distintos, não resolveu o resultado global. Suporte, indeterminação, aplicabilidade e capacidade Pareto continuam mecanismos distintos; não inferir causa da contagem de células nem promover proposta regional. Recomendado stop rule A para expansão adicional e revisão prospectiva com evidência existente, sem retuning ou gates novos.
+
 ## Pontos ainda abertos, adiados ou de alcance limitado na base CP111
 
 | Assunto | Disposição / referência |
@@ -754,3 +756,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-02 | LL-044 | CP172: inventário raw-first completo privado, 132/132 integridade, uma rejeição nova isolada; decisão de quarentena sem reacquisition. |
 
 | 2027-01-02 | LL-045 | CP173: corpus expandido preparado e recomputado; lacunas sincronizadas, densidade ≠ suporte/independência, adjudicação pendente. |
+
+| 2027-01-02 | LL-056 | CP178: execução expandida única COMPLETE e INCONCLUSIVE global, resultado e diagnóstico privados; stop rule A/revisão prospectiva recomendados, sem nova execução ou promoção. |
