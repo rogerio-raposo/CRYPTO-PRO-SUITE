@@ -477,6 +477,7 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 - **Situação:** 68 incidências ativo-hora sem candle utilizável (52 ausências +16 quarentenas), 17 horários comuns aos quatro ativos; lacuna invalida warmup e ligação estrutural.
 - **Tratamento / resultado:** CP89 preparação independente 124 pares, 329 objetos, 81 artefatos, 90.556 válidas; CP90 aprovou 32 células com buckets completos apenas (2.896/2.916 1d;17.472/17.496 4h), reinicializar contexto/estado por ilha, denominador real e NA/INCONCLUSIVE/HOLD. CP99 confirmou 96 ilhas.
 - **Lição reutilizável:** Manter raw/audit e quarentena; não bridge/interpole ou trocar fonte, nem inferir suficiência de métrica por cobertura geral. Política específica ao experimento; generalização depende de decisão.
+- **Atualização CP173 (2027-01-02):** 122/122 artefatos recomputados, 48 células verificadas, 96.027/96.192 slots únicos, 24/24 densidade agregada por TF mas só 3/24 maior ilha scored >= mínimo agregado (descritivo, não novo gate). 93 incidências scored em 8 horários distintos comuns entre ativos, dependência positiva substancial. Nominalizar mais células não prova independência nem suporte; reaplicar CP90 prospectivamente mediante adjudicação. [CP173](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP173.md).
 - **Evidência:** [CP11](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-10-03_CP11.md), [CP86](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP86.md), [CP89](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP89.md), [CP90](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP90.md), [CP91](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP91.md), [CP99](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP99.md).
 
 ### LL-046
@@ -751,3 +752,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-02 | LL-044 | CP171: falha no par 97 após 96 verificações; proposta raw-first para evitar perda de evidência e inventário iterativo. |
 
 | 2027-01-02 | LL-044 | CP172: inventário raw-first completo privado, 132/132 integridade, uma rejeição nova isolada; decisão de quarentena sem reacquisition. |
+
+| 2027-01-02 | LL-045 | CP173: corpus expandido preparado e recomputado; lacunas sincronizadas, densidade ≠ suporte/independência, adjudicação pendente. |

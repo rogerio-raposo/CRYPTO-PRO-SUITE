@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP172 — 2027-01-02**
+**CP173 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP172.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP173.md`
 
 Checkpoint anterior:
 
-`CP171`
+`CP172`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -384,3 +384,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP171 — 2027-01-02:** tentativa corrigida 96/132 pares verificados, par 97 SOLUSDT 2021-12 rejeitado, nenhum artefato; proposta raw-first e 4/4 testes offline, nova captura exige autorização própria, gates preservados.
 
 - **CP172 — 2027-01-02:** captura raw-first 132/132, 264 objetos privados e cópia durável, 132/132 checksum+ZIP, 131/132 parser, uma linha close tardio +476 ms; proposta quarentena pinada, preparação local pendente; gates preservados.
+
+- **CP173 — 2027-01-02:** quarentena linha pinada aprovada, 122/122 objetos e 48 células verificados localmente, QA/liquidez/dependência concluídos; lacunas concentradas, adjudicação pendente, D1 formal/gates preservados.
