@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP181 — 2027-01-02**
+**CP182 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP181.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP182.md`
 
 Checkpoint anterior:
 
-`CP180`
+`CP181`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -410,3 +410,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 
 
 - **CP181 — 2027-01-02:** especificação prospectiva sintética comparativa CP180 entregue, controle congelado reutilizado, contrastes dirigidos, oráculos e decisões artificiais definidos; nenhuma implementação/execução; decisão para execução offline pendente; gates preservados.
+
+- **CP182 — 2027-01-02:** execução dirigida exclusivamente sintética CP181; resultados e lacunas registrados, sem seleção/lock/alteração de critérios. Evidência em ZIP privado; A/B ainda não conclusivo.
