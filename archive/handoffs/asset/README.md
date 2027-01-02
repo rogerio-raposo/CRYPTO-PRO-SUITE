@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP176 — 2027-01-02**
+**CP177 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP176.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP177.md`
 
 Checkpoint anterior:
 
-`CP175`
+`CP176`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -395,3 +395,6 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 
 
 - **CP176 — 2027-01-02:** rota local aprovada, freeze proposto pinado, 11/11 testes dirigidos e preflight PASS; autorização específica de execução experimental única pendente, nenhuma execução real/lock.
+
+
+- **CP177 — 2027-01-02:** owner autorizou, freeze/preflight PASS, run experimental local única CLAIMED e em execução na captura; tentativa consumida, recibo privado, aguardar/reconciliar somente esta execução; sem retry ou resultado terminal presumido.
