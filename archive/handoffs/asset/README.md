@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP185 — 2027-01-02**
+**CP186 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP185.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP186.md`
 
 Checkpoint anterior:
 
-`CP184`
+`CP185`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -418,3 +418,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP184 — 2027-01-02:** plano documental de qualificação independente; exposição CP178 invalida janela candidata antiga; nenhuma amostra independente certificada; NO-GO execução, direção prospectiva/adiamento para deliberação.
 
 - **CP185 — 2027-01-02:** reorientação autorizada; CP184 amostragem independente preservada e suspensa no caminho crítico; matriz funcional de seis questões do CP179, reutilização CP182/183, entrega comparativa e deliberação antes de novo desenho. Sem dados, execução, alteração de critérios ou gates.
+
+- **CP186 — 2027-01-02:** exame funcional CP185 passos 1–2 concluído, utilidade/contraprovas/cobertura e lacunas M01–M06; leitura limitada RESULT CP178 a autorizar, sem teste novo ou alteração metodológica; CP184 suspenso.
