@@ -447,6 +447,7 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 - **Situação:** CP78 executor DENIED após claim; log genérico. CP79 reproduziu OSError errno 9: HTTPResponse fecha socket após leitura exata, loop tenta settimeout novamente.
 - **Tratamento / resultado:** Parar após tamanho declarado recebido ou socket fechado, verificar tamanho real, caps, framing e deadline; negativos chunked/truncado/redirect/TLS; diagnóstico enumera par/etapa sem URL, erro bruto, corpo ou segredo. CP80 chegou ao parser, não prova causa exata CP78.
 - **Lição reutilizável:** Reproduzir localmente antes de retry. Logs seguros devem discriminar falhas sem vazar dados. Novo epoch/run/prefix/anchor quando claim consumida, decisão de nova tentativa.
+- **Recorrência CP170 (2027-01-01):** CP168 reutilizou transporte anterior à correção CP79, CP169 falhou fechada por ContractError genérico. Em loopback TLS, reproduzido exatamente OSError errno 9 após Content-Length; causalidade histórica CP169 não provada. Reutilizado arquivo v2 idêntico do CP79 e runner bem-sucedido CP89, projetado para escopo 132 pares; 18/18 testes de transporte e 4/4 de telemetria segura PASS. Para adaptações futuras, cotejar versão corrigida proveniente da última execução bem-sucedida e incorporar regressão mínima da lição antes de habilitar novo runner, não partir de versão inicial. Não repetir homologação válida. Sem nova aquisição. [CP170](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP170.md).
 - **Evidência:** [CP78](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP78.md), [CP79](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP79.md), [CP80](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP80.md).
 
 ### LL-043
@@ -742,3 +743,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP154: Output/CSE encerrado tecnicamente, contrato síntese condicional, papéis/conflitos e não compensação, 16 casos propostos não executados. |
 
 | 2027-01-01 | LL-056 | CP155: síntese semântica condicional 16/16 PASS, lineage/gates/conflitos e abstinência, não P6 formal nem classificação real. |
+
+| 2027-01-01 | LL-042 | CP170: recorrência do socket pós-Content-Length, versão corrigida CP79/CP89 reutilizada, 22/22 testes dirigidos, nova tentativa exige autorização própria. |

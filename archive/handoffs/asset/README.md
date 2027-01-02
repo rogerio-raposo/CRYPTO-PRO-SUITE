@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP169 — 2027-01-01**
+**CP170 — 2027-01-01**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP169.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP170.md`
 
 Checkpoint anterior:
 
-`CP168`
+`CP169`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -378,3 +378,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP168 — 2027-01-01:** autorização condicional aquisição registrada, verificação Neon read-only revela constraints D1-002; adaptação preparação/DDL candidatos 7/7; decidir rota isolada, nenhuma aquisição.
 
 - **CP169 — 2027-01-01:** Rota 2 aprovada; prova de artefato privado sintético PASS, tentativa real única falhou fechada (ContractError, zero artefatos); diagnóstico dirigido e eventual nova autorização necessários; gates preservados.
+
+- **CP170 — 2027-01-01:** recorrência LL-042 reproduzida offline; transporte corrigido CP79/89 reaproveitado, 22/22 testes dirigidos PASS; nova tentativa real exige autorização própria, gates preservados.
