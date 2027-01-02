@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP179 — 2027-01-02**
+**CP180 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP179.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP180.md`
 
 Checkpoint anterior:
 
-`CP178`
+`CP179`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -404,3 +404,6 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 
 
 - **CP179 — 2027-01-02:** revisão prospectiva focalizada após stop rule A; proposta primário por timeframe/core estrutural comum + challengers em revisão (M3 referência conceitual CP05, não seleção), critérios, evidências e gates preservados; decisão do proprietário pendente.
+
+
+- **CP180 — 2027-01-02:** proprietário autorizou ficha comparativa após relatório de qualidade/funcionalidade; controle A preservado, B hipótese a verificar, nenhum método/grade escolhido, comparação sintética e evidência independente planejadas documentalmente; decisão sobre desenho seguinte pendente. Sem alteração de critérios ou execução.
