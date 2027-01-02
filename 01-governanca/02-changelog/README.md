@@ -23,3 +23,9 @@ Registro formal de mudanças do CRYPTO PRO SUITE.
 
 - Aprovada a [Política de Proporcionalidade e Simplificação do Desenvolvimento](../CPS_POLITICA_PROPORCIONALIDADE_E_SIMPLIFICACAO.md) e a [decisão operacional D1-002](../../03-componentes/24-asset/experimental/P1/D1-002/OPERATIONAL_SIMPLIFICATION_DECISION.md).
 - Adiada a autoridade criptográfica independente, preservados seus recursos e evidências; contrato de aprovação canônica no desenvolvimento, sem alteração de metodologia, gates ou autorização de dados reais.
+
+## 2027-01-02 — Aderência ao objetivo (sem alteração de versão formal)
+
+- Aprovado o [Protocolo de Controle de Aderência ao Objetivo](../CPS_PROTOCOLO_CONTROLE_ADERENCIA_AO_OBJETIVO.md) por decisão expressa do proprietário; aplicação transversal e proporcional integrada ao template canônico, diagnósticos, handoffs e registro de lições aprendidas existentes.
+- A conclusão de entrega intermediária não encerra o objetivo superior; desvios materiais de escopo, critério, sequência ou objetivo exigem deliberação, preservada autonomia dentro das autorizações existentes.
+- Origem: correção CP189/CP179 no Asset PRO. Formalização documental CP190, sem retomada do D1, mudança de gates, metodologia, versão formal, credenciais, acesso a dados ou operação em repositórios externos.

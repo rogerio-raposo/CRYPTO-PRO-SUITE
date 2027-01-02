@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP189 — 2027-01-02**
+**CP190 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP189.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP190.md`
 
 Checkpoint anterior:
 
-`CP188`
+`CP189`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico. **PAUSADO — aguardar instruções do proprietário.**
@@ -42,7 +42,7 @@ em **Modo Continuidade**.
 
 ## Referência permanente de acompanhamento — D1 / CP179
 
-Por decisão do proprietário CP189, o relatório de avaliação CP179 (pp.14–17) é a referência permanente para acompanhar o D1. Consultar o [registro vivo de acompanhamento CP179](../../../04-conhecimento/44-licoes-aprendidas/ASSET_PRO_ACOMPANHAMENTO_PERMANENTE_CP179.md) em toda retomada e entrega material relacionada à avaliação: identificar a lacuna que a atividade resolve, preservar evidência válida e atualizar o estado com justificação. Não antecipar proposta de mudança de desenho nem abrir frente paralela enquanto não concluída a avaliação funcional; qualquer mudança de trajetória ou encerramento depende de deliberação explícita. CP188 preservado, seu encaminhamento supersedido pelo CP189. Esta regra integra o procedimento existente e não cria microgate.
+Por decisão do proprietário CP189, o relatório de avaliação CP179 (pp.14–17) é a referência permanente para acompanhar o D1. Consultar o [registro vivo de acompanhamento CP179](../../../04-conhecimento/44-licoes-aprendidas/ASSET_PRO_ACOMPANHAMENTO_PERMANENTE_CP179.md) em toda retomada e entrega material relacionada à avaliação: identificar a lacuna que a atividade resolve, preservar evidência válida e atualizar o estado com justificação. Não antecipar proposta de mudança de desenho nem abrir frente paralela enquanto não concluída a avaliação funcional; qualquer mudança de trajetória ou encerramento depende de deliberação explícita. CP188 preservado, seu encaminhamento supersedido pelo CP189. Esta regra integra o procedimento existente e não cria microgate. Aplicar conjuntamente o [Protocolo transversal de Controle de Aderência ao Objetivo](../../../01-governanca/CPS_PROTOCOLO_CONTROLE_ADERENCIA_AO_OBJETIVO.md), vigente desde CP190.
 
 ## Registro vivo de lições aprendidas
 
@@ -430,3 +430,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP188 — 2027-01-02:** investigação funcional CP179 dirigida concluída; replay diagnóstico autorizado 8 células/24 aplicações únicas, reconciliação PASS; relatório e evidências privados; desenho não alterado, B pendente, próximo especificação funcional direcionada após revisão.
 
 - **CP189 — 2027-01-02:** CP179 instituído como referência permanente e registro vivo de lacunas; correção do ponto de retomada CP188 sem sobrescrever snapshot/evidências; avaliação ainda não concluída, estado PAUSADO por determinação do proprietário. Nenhuma execução ou alteração metodológica.
+
+- **CP190 — 2027-01-02:** formalizado protocolo transversal de aderência ao objetivo, integrado ao template, índice de governança, changelog e LL-057; CP179 e pausa CP189 integralmente preservados. Sem retomada de desenvolvimento ou alteração metodológica.

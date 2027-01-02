@@ -39,13 +39,14 @@ Este documento recupera problemas, dilemas, impasses, falhas, decisões de desen
 | Cegamento de revisão / identidade em JSON | [LL-013](#ll-013) |
 | Procedimento já homologado / retrabalho | [LL-001](#ll-001) |
 | Controles complexos / aprovações repetidas | [LL-008](#ll-008) |
+| Desvio de trajetória / confusão entre etapa intermediária e objetivo | [LL-057](#ll-057) |
 | Proteção do corpus de entrada / S3 write | [LL-031](#ll-031) |
 | RecursionError / matching cronológico | [LL-020](#ll-020) |
 | Gaps, ilhas, suportes insuficientes | [LL-045](#ll-045) |
 
 ## Índice por tema
 
-- [Continuidade, governança e arquitetura funcional](#governanca) — LL-001 a LL-009
+- [Continuidade, governança e arquitetura funcional](#governanca) — LL-001 a LL-009, LL-057
 - [Metodologia experimental, qualidade científica e revisão humana](#metodologia) — LL-010 a LL-022
 - [Ferramentas, ambiente, infraestrutura e credenciais](#infraestrutura) — LL-023 a LL-039
 - [Aquisição, Data Feed e integridade dos dados](#dados) — LL-040 a LL-046
@@ -139,6 +140,15 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 - **Tratamento / resultado:** CP49 aprovou Neon Free durante desenvolvimento e backup complementar; CP89 registrou ausência de meio de pagamento informada pelo proprietário e redução de verificações financeiras redundantes, preservando contratos executáveis e checks de capacidade.
 - **Lição reutilizável:** Reusar evidências válidas; reavaliar cotas após mudança material, alerta/erro, carga maior ou renovação relevante. Não contratar/upgrade automaticamente. Cotas podem suspender operações mesmo sem cobrança.
 - **Evidência:** [CP33](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-25_CP33.md), [CP49](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP49.md), [CP50](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP50.md), [CP54](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-28_CP54.md), [CP58](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP58.md), [CP70](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP70.md), [CP73](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-29_CP73.md), [CP89](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP89.md), [CP108](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP108.md), [CP110](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-31_CP110.md).
+
+### LL-057
+
+**Aderência ao objetivo aprovado, além da continuidade operacional** — *diretriz aprovada; aplicação continuada necessária*
+
+- **Situação:** A avaliação D1 CP179 foi desviada por antecipação de planejamento de amostragem (CP184, corrigido CP185) e, posteriormente, por antecipação de proposta sucessora após diagnóstico dirigido (CP188). A evidência intermediária permanecia válida, mas a etapa concluída foi confundida com a condição de concluir a avaliação superior. O proprietário precisou corrigir o encaminhamento.
+- **Tratamento / resultado:** CP189 preserva CP188 e torna CP179 referência permanente, com lacunas explícitas e pausa. A decisão transversal de 2027-01-02 institui o [Protocolo de Controle de Aderência ao Objetivo](../../01-governanca/CPS_PROTOCOLO_CONTROLE_ADERENCIA_AO_OBJETIVO.md), integrado ao template canônico.
+- **Lição reutilizável:** identificar finalidade, escopo aprovado, condições de conclusão, pendências, evidência e contribuição da próxima entrega. Conclusão técnica ou diagnóstica não equivale a objetivo superior concluído. Prosseguir autonomamente dentro da autorização; corrigir desvio, guardar oportunidade futura em backlog e obter deliberação antes de mudança material. Não criar microgates ou novo sistema de governança, não invalidar evidência válida nem reabrir testes por mera mudança documental. A diretriz reduz risco de recorrência, não prova que todo desvio futuro será impedido.
+- **Evidência:** [CP185](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP185.md), [CP188](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP188.md), [CP189](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP189.md), [registro permanente CP179](ASSET_PRO_ACOMPANHAMENTO_PERMANENTE_CP179.md).
 
 <a id="metodologia"></a>
 
@@ -758,3 +768,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-02 | LL-045 | CP173: corpus expandido preparado e recomputado; lacunas sincronizadas, densidade ≠ suporte/independência, adjudicação pendente. |
 
 | 2027-01-02 | LL-056 | CP178: execução expandida única COMPLETE e INCONCLUSIVE global, resultado e diagnóstico privados; stop rule A/revisão prospectiva recomendados, sem nova execução ou promoção. |
+
+| 2027-01-02 | LL-057 | CP185/188/189: recorrência de desvio de trajetória registrada; CP190 formalização transversal e integração ao template canônico, sem retomada do trabalho técnico. |

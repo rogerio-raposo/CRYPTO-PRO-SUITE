@@ -92,6 +92,14 @@ Antes de concluir a recuperação do contexto específico e iniciar o diagnósti
 
 ---
 
+## 2B. Aderência ao objetivo aprovado
+
+Aplicar o [Protocolo de Controle de Aderência ao Objetivo](../../01-governanca/CPS_PROTOCOLO_CONTROLE_ADERENCIA_AO_OBJETIVO.md) como parte da recuperação e do diagnóstico já existentes, tanto em Modo Partida quanto em Modo Continuidade. Recuperar do documento/decisão vigente o objetivo superior, finalidade, escopo autorizado (incluindo exclusões), critérios verificáveis de conclusão, entregas cumpridas, pendências/impedimentos e próxima ação que contribui diretamente para o objetivo. Para um objetivo complexo, referenciar o registro vivo existente quando houver; não criar matriz ou gate por padrão.
+
+Durante o trabalho, confrontar cada entrega material com a lacuna que ela resolve, sem confundir conclusão intermediária com conclusão do objetivo. Prosseguir autonomamente dentro do escopo e das autorizações aplicáveis; registrar oportunidades paralelas sem deslocar a prioridade. Se houver divergência material do objetivo, escopo, sequência, critério de conclusão ou decisão metodológica, explicar o impacto e submeter a mudança à deliberação antes de executá-la. O handoff não autoriza contornar a decisão originária. Pausa ou instrução de aguardar permanece vinculante. Verificar atendimento dos critérios na conclusão; se incompletos, manter pendência/impedimento, não declarar objetivo concluído.
+
+---
+
 ## 3. Diagnóstico
 
 ### 3.1 Modo Partida — Diagnóstico de Partida do Domínio
@@ -110,7 +118,8 @@ Quando não houver handoff válido, antes de produzir ou modificar documentaçã
 - lacunas documentais conhecidas;
 - fontes ainda necessárias, se houver;
 - estado atual de maturidade do domínio;
-- ponto seguro de retomada.
+- ponto seguro de retomada;
+- objetivo aprovado, referência decisória, escopo, critérios de conclusão e lacuna que a próxima etapa atende (ou definição necessária).
 
 Para cada conclusão material, indique sua base documental.
 
@@ -128,7 +137,7 @@ Novos RH/SRC/RPD, arquivos alterados, decisões posteriores ou mudanças de auto
 Conflitos entre o handoff e a documentação atual, itens que exigem reabertura e questões ainda indeterminadas.
 
 **D. Ponto exato de retomada**  
-Etapa a partir da qual o trabalho pode continuar sem repetir desnecessariamente etapas já validadas.
+Etapa a partir da qual o trabalho pode continuar sem repetir desnecessariamente etapas já validadas, vinculada ao objetivo vigente, aos critérios de conclusão e à lacuna concreta que resolve. Distinguir explicitamente o objetivo superior da etapa intermediária e preservar pausa/limites de autorização.
 
 Se não houver alteração material, registre explicitamente que o handoff permanece válido.
 
@@ -172,6 +181,7 @@ Após sua revisão:
 Quando uma conversa precisar ser encerrada antes da conclusão do domínio, gere ou atualize um handoff contendo, no mínimo:
 
 - escopo da conversa;
+- objetivo aprovado e sua referência, critérios de conclusão e estado das entregas/lacunas (ou ponteiro para o acompanhamento existente); verificar aderência do ponto exato de retomada;
 - fontes consideradas e fontes explicitamente excluídas;
 - decisões tomadas;
 - hipóteses de trabalho ainda não normativas;
@@ -182,7 +192,7 @@ Quando uma conversa precisar ser encerrada antes da conclusão do domínio, gere
 - questões abertas;
 - ponto exato de retomada;
 - data/checkpoint;
-- prompt mínimo de abertura para o próximo chat.
+- referência ao prompt mínimo de abertura para o próximo chat, conforme arquitetura de continuidade do domínio (quando há ponteiro único com prompt, não duplicá-lo no snapshot).
 
 O handoff:
 
