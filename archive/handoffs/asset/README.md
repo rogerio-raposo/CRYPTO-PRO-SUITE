@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP174 — 2027-01-02**
+**CP175 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP174.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP175.md`
 
 Checkpoint anterior:
 
-`CP173`
+`CP174`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -389,3 +389,6 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 
 
 - **CP174 — 2027-01-02:** 48 células adjudicadas conforme CP90, 6/6 testes, exposição e reset por ilha verificados; prontidão analítica dirigida pendente, sem execução formal ou novos gates.
+
+
+- **CP175 — 2027-01-02:** admissão read-only 48/48, 8/8 testes, capacidade sintética amostral; proposta rota local isolada DEV única, sem execução real/freeze/lock, decisão do proprietário pendente.
