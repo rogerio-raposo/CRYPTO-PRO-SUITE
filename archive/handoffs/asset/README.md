@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP187 — 2027-01-02**
+**CP188 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP187.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP188.md`
 
 Checkpoint anterior:
 
-`CP186`
+`CP187`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -422,3 +422,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP186 — 2027-01-02:** exame funcional CP185 passos 1–2 concluído, utilidade/contraprovas/cobertura e lacunas M01–M06; leitura limitada RESULT CP178 a autorizar, sem teste novo ou alteração metodológica; CP184 suspenso.
 
 - **CP187 — 2027-01-02:** diagnóstico limitado autorizado do RESULT CP178 verificado, relatório privado de deliberação das seis questões CP179 entregue; decisão do proprietário pendente. Sem nova execução, parâmetros, seleção, gates ou acesso a candles/VAL/HOLDOUT.
+
+- **CP188 — 2027-01-02:** investigação funcional CP179 dirigida concluída; replay diagnóstico autorizado 8 células/24 aplicações únicas, reconciliação PASS; relatório e evidências privados; desenho não alterado, B pendente, próximo especificação funcional direcionada após revisão.
