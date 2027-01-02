@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP178 — 2027-01-02**
+**CP179 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP178.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP179.md`
 
 Checkpoint anterior:
 
-`CP177`
+`CP178`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -401,3 +401,6 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 
 
 - **CP178 — 2027-01-02:** execução local DEV expandido única COMPLETE, readback reconciliado e RESULT privado preservado; seleção global INCONCLUSIVE, sem lock, stop rule A/revisão prospectiva recomendadas, decisão do proprietário pendente.
+
+
+- **CP179 — 2027-01-02:** revisão prospectiva focalizada após stop rule A; proposta primário por timeframe/core estrutural comum + challengers em revisão (M3 referência conceitual CP05, não seleção), critérios, evidências e gates preservados; decisão do proprietário pendente.
