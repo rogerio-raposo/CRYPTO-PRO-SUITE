@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP170 — 2027-01-01**
+**CP171 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-01_CP170.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP171.md`
 
 Checkpoint anterior:
 
-`CP169`
+`CP170`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -380,3 +380,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP169 — 2027-01-01:** Rota 2 aprovada; prova de artefato privado sintético PASS, tentativa real única falhou fechada (ContractError, zero artefatos); diagnóstico dirigido e eventual nova autorização necessários; gates preservados.
 
 - **CP170 — 2027-01-01:** recorrência LL-042 reproduzida offline; transporte corrigido CP79/89 reaproveitado, 22/22 testes dirigidos PASS; nova tentativa real exige autorização própria, gates preservados.
+
+- **CP171 — 2027-01-02:** tentativa corrigida 96/132 pares verificados, par 97 SOLUSDT 2021-12 rejeitado, nenhum artefato; proposta raw-first e 4/4 testes offline, nova captura exige autorização própria, gates preservados.

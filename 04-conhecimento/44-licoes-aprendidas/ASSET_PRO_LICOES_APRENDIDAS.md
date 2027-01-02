@@ -466,6 +466,7 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 - **Situação:** CP83 falhou em novo ARCHIVE_TIMESTAMP (BTCUSDT fev/2021); CP84 mostrou close antecipado dentro da hora (03:40:54.773 vs 03:59:59.999), não coberto por CP82.
 - **Tratamento / resultado:** CP85 inventário forense autorizado dos 124 pares/248 requests revelou 90.572 linhas, 4 close-before-open, 12 early-close, 52 aberturas ausentes. CP86 aprovou SOURCE_EARLY_CLOSE estrito e registro hash-bound dos 124 ZIPs/checksums; manter demais erros fatais; drift bloqueia antes do parsing.
 - **Lição reutilizável:** Depois de falhas da mesma família, inventariar universo DEV autorizado sem publicar dataset, sem tocar fases futuras e sem aceitar linhas inválidas; decidir política única e prospectiva com evidência.
+- **Atualização CP171 (2027-01-02):** transporte corrigido retornou 194 corpos, 96 pares verificados, par 97 SOLUSDT 2021-12 rejeitado por PAIR_CONTRACT (invariante/validade do checksum não demonstrados). Workflow acoplado descartou os corpos ao falhar e não reutilizou a estratégia de inventário CP85. Preferir captura raw-first privada e limitada, com hash e custódia durável antes de validação local completa, preservando evidência parcial em falha de transporte sem aceitar dados. Não repetir aquisição por anomalia; não alterar parser sem evidência. Candidato 4/4 offline, sem nova aquisição. [CP171](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP171.md).
 - **Evidência:** [CP83](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP83.md), [CP84](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP84.md), [CP85](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP85.md), [CP86](../../archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2026-12-30_CP86.md).
 
 ### LL-045
@@ -745,3 +746,5 @@ Cada lição contém a situação, a resposta registrada, a aprendizagem reutili
 | 2027-01-01 | LL-056 | CP155: síntese semântica condicional 16/16 PASS, lineage/gates/conflitos e abstinência, não P6 formal nem classificação real. |
 
 | 2027-01-01 | LL-042 | CP170: recorrência do socket pós-Content-Length, versão corrigida CP79/CP89 reutilizada, 22/22 testes dirigidos, nova tentativa exige autorização própria. |
+
+| 2027-01-02 | LL-044 | CP171: falha no par 97 após 96 verificações; proposta raw-first para evitar perda de evidência e inventário iterativo. |
