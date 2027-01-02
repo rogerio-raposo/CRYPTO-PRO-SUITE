@@ -9,18 +9,18 @@
 
 ## Checkpoint vigente
 
-**CP188 — 2027-01-02**
+**CP189 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP188.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP189.md`
 
 Checkpoint anterior:
 
-`CP187`
+`CP188`
 
 Status:
-> vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
+> vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico. **PAUSADO — aguardar instruções do proprietário.**
 
 ## Referência ao template canônico
 
@@ -39,6 +39,10 @@ em **Modo Continuidade**.
 5. apresentar o **Diagnóstico de Continuidade** antes de retomar desenvolvimento;
 6. se não houver alteração material, retomar exatamente do **Ponto exato de retomada** registrado no checkpoint vigente;
 7. se houver alteração material, registrar divergências e ajustar o ponto de retomada conforme a hierarquia documental do projeto.
+
+## Referência permanente de acompanhamento — D1 / CP179
+
+Por decisão do proprietário CP189, o relatório de avaliação CP179 (pp.14–17) é a referência permanente para acompanhar o D1. Consultar o [registro vivo de acompanhamento CP179](../../../04-conhecimento/44-licoes-aprendidas/ASSET_PRO_ACOMPANHAMENTO_PERMANENTE_CP179.md) em toda retomada e entrega material relacionada à avaliação: identificar a lacuna que a atividade resolve, preservar evidência válida e atualizar o estado com justificação. Não antecipar proposta de mudança de desenho nem abrir frente paralela enquanto não concluída a avaliação funcional; qualquer mudança de trajetória ou encerramento depende de deliberação explícita. CP188 preservado, seu encaminhamento supersedido pelo CP189. Esta regra integra o procedimento existente e não cria microgate.
 
 ## Registro vivo de lições aprendidas
 
@@ -424,3 +428,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP187 — 2027-01-02:** diagnóstico limitado autorizado do RESULT CP178 verificado, relatório privado de deliberação das seis questões CP179 entregue; decisão do proprietário pendente. Sem nova execução, parâmetros, seleção, gates ou acesso a candles/VAL/HOLDOUT.
 
 - **CP188 — 2027-01-02:** investigação funcional CP179 dirigida concluída; replay diagnóstico autorizado 8 células/24 aplicações únicas, reconciliação PASS; relatório e evidências privados; desenho não alterado, B pendente, próximo especificação funcional direcionada após revisão.
+
+- **CP189 — 2027-01-02:** CP179 instituído como referência permanente e registro vivo de lacunas; correção do ponto de retomada CP188 sem sobrescrever snapshot/evidências; avaliação ainda não concluída, estado PAUSADO por determinação do proprietário. Nenhuma execução ou alteração metodológica.
