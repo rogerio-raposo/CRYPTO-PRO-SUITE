@@ -9,15 +9,15 @@
 
 ## Checkpoint vigente
 
-**CP183 — 2027-01-02**
+**CP184 — 2027-01-02**
 
 Arquivo:
 
-`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP183.md`
+`archive/handoffs/asset/CPS_Asset_PRO_Continuidade_Metodologica_2027-01-02_CP184.md`
 
 Checkpoint anterior:
 
-`CP182`
+`CP183`
 
 Status:
 > vigente para continuidade operacional, sujeito ao Freshness Gate do template canônico.
@@ -414,3 +414,5 @@ Consultar [Asset PRO — Lições aprendidas](../../../04-conhecimento/44-licoes
 - **CP182 — 2027-01-02:** execução dirigida exclusivamente sintética CP181; resultados e lacunas registrados, sem seleção/lock/alteração de critérios. Evidência em ZIP privado; A/B ainda não conclusivo.
 
 - **CP183 — 2027-01-02:** conclusão comparativa sintética dirigida A/B e testes complementares; evidência arquivada, sem adoção B/seleção/alteração dos critérios; próximo plano de qualificação independente documental.
+
+- **CP184 — 2027-01-02:** plano documental de qualificação independente; exposição CP178 invalida janela candidata antiga; nenhuma amostra independente certificada; NO-GO execução, direção prospectiva/adiamento para deliberação.
